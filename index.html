@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maya Gurevich — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Header: logo + name ===== -->
+  <header class="site-header">
+    <div class="brand">
+      <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
+      <div class="logo logo--placeholder" aria-hidden="true">logo</div>
+      <h1 class="name">Maya Gurevich</h1>
+    </div>
+    <p class="intro">I'm a designer creating clear, thoughtful visual identities, editorial layouts and digital experiences.</p>
+  </header>
+
+  <main>
+    <!-- ===== Projects as a sketchbook ===== -->
+    <section class="sketchbook" aria-labelledby="sketchbook-title">
+      <div class="sketchbook-page">
+        <h2 class="sketchbook-title" id="sketchbook-title">my sketchbook <span>— selected projects</span></h2>
+
+        <div class="projects">
+          <article class="project">
+            <div class="project-image" role="img" aria-label="Naru project image placeholder"></div>
+            <h3 class="project-title">Naru</h3>
+            <p class="project-year">2026</p>
+          </article>
+
+          <article class="project">
+            <img class="project-image project-image--contain" src="images/ecoocean.png" alt="Ecoocean logo: a teal circle with two wave lines, next to the name in Hebrew and English">
+            <h3 class="project-title">Ecoocean</h3>
+            <p class="project-year">2026</p>
+          </article>
+
+          <article class="project">
+            <div class="project-image" role="img" aria-label="Reef Hotel project image placeholder"></div>
+            <h3 class="project-title">Reef Hotel</h3>
+            <p class="project-year">2026</p>
+          </article>
+
+          <article class="project">
+            <img class="project-image" src="images/petnet.png" alt="PetNet logo: a paw print inside a heart drawn with a single line, on a turquoise background">
+            <h3 class="project-title">PetNet</h3>
+            <p class="project-year">2026</p>
+          </article>
+
+          <article class="project">
+            <div class="project-image" role="img" aria-label="Snowbombing Festival project image placeholder"></div>
+            <h3 class="project-title">Snowbombing Festival</h3>
+            <p class="project-year">2026</p>
+          </article>
+
+          <article class="project">
+            <div class="project-image" role="img" aria-label="Podcast cover project image placeholder"></div>
+            <h3 class="project-title">Podcast Cover</h3>
+            <p class="project-year">2026</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About: photo + short text + tools ===== -->
+    <section class="about" aria-labelledby="about-title">
+      <figure class="about-photo">
+        <!-- Photo placeholder: replace with <img src="images/maya.jpg" alt="Maya Gurevich"> -->
+        <div class="about-photo-placeholder" role="img" aria-label="Photo of Maya placeholder"></div>
+      </figure>
+
+      <div class="about-text">
+        <h2 class="about-title" id="about-title">hi, I'm Maya!</h2>
+        <!-- Placeholder text: replace with your own -->
+        <p>I'm a graphic designer who loves building brands, and drawing is my favorite way to start: in a sketchbook or in Procreate. When I'm not designing, I'm probably doodling.</p>
+
+        <h3 class="tools-title">Tools I use</h3>
+        <!-- Tool icons: replace each <svg> with your own drawn icon later -->
+        <ul class="tools" aria-label="Tools I use">
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="10" fill="#1e1e1e"/>
+              <g transform="translate(14.5 9.75) scale(0.5)">
+                <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+              </g>
+            </svg>
+            <span class="tool-name">Figma</span>
+          </li>
+
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="10" fill="#330000"/>
+              <text x="24" y="31.5" text-anchor="middle" fill="#FF9A00" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ai</text>
+            </svg>
+            <span class="tool-name">Illustrator</span>
+          </li>
+
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="10" fill="#001E36"/>
+              <text x="24" y="31.5" text-anchor="middle" fill="#31A8FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ps</text>
+            </svg>
+            <span class="tool-name">Photoshop</span>
+          </li>
+
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="procreate-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3a3a3c"/>
+                  <stop offset="1" stop-color="#111113"/>
+                </linearGradient>
+                <linearGradient id="procreate-stroke" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ff5e8a"/>
+                  <stop offset="0.5" stop-color="#ffb347"/>
+                  <stop offset="1" stop-color="#5ac8fa"/>
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="10" fill="url(#procreate-bg)"/>
+              <path d="M13 34c4-1 6-4 8-8s5-9 9-11c2-1 4 0 4 2 0 3-4 6-8 9s-7 6-9 9" fill="none" stroke="url(#procreate-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="tool-name">Procreate</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Maya Gurevich</p>
+  </footer>
+</body>
+</html>
