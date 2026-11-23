@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="notebook">
   <!-- ===== Header: logo + name ===== -->
-  <header class="site-header">
+  <header class="site-header page">
+    <span class="page-number" aria-hidden="true">p. 1</span>
     <div class="brand">
       <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
       <div class="logo logo--placeholder" aria-hidden="true">logo</div>
@@ -22,7 +24,8 @@
 
   <main>
     <!-- ===== Projects as a sketchbook ===== -->
-    <section class="sketchbook" aria-labelledby="sketchbook-title">
+    <section class="sketchbook page" aria-labelledby="sketchbook-title">
+      <span class="page-number" aria-hidden="true">p. 2</span>
       <div class="sketchbook-page">
         <h2 class="sketchbook-title" id="sketchbook-title">my sketchbook <span>— selected projects</span></h2>
 
@@ -67,7 +70,8 @@
     </section>
 
     <!-- ===== About: photo + short text + tools ===== -->
-    <section class="about" aria-labelledby="about-title">
+    <section class="about page" aria-labelledby="about-title">
+      <span class="page-number" aria-hidden="true">p. 3</span>
       <figure class="about-photo">
         <!-- Photo placeholder: replace with <img src="images/maya.jpg" alt="Maya Gurevich"> -->
         <div class="about-photo-placeholder" role="img" aria-label="Photo of Maya placeholder"></div>
@@ -137,5 +141,6 @@
   <footer class="site-footer">
     <p>© 2026 Maya Gurevich</p>
   </footer>
+  </div>
 </body>
 </html>
