@@ -10,57 +10,62 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="notebook">
-  <!-- ===== Header: logo + name ===== -->
-  <header class="site-header page">
-    <span class="page-number" aria-hidden="true">p. 1</span>
-    <div class="brand">
-      <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
-      <div class="logo logo--placeholder" aria-hidden="true">logo</div>
-      <h1 class="name">Maya Gurevich</h1>
+  <!-- ===== Top: name + logo on moving dots (above the notebook) ===== -->
+  <header class="site-header">
+    <!-- Notebook dots drifting diagonally, right to left, in an endless loop -->
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="brand">
+        <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
+        <div class="logo logo--placeholder" aria-hidden="true">logo</div>
+        <h1 class="name">Maya Gurevich</h1>
+      </div>
+      <p class="intro">I'm a designer creating clear, thoughtful visual identities, editorial layouts and digital experiences.</p>
     </div>
-    <p class="intro">I'm a designer creating clear, thoughtful visual identities, editorial layouts and digital experiences.</p>
   </header>
+
+  <div class="notebook">
 
   <main>
     <!-- ===== Projects as a sketchbook ===== -->
     <section class="sketchbook page" aria-labelledby="sketchbook-title">
-      <span class="page-number" aria-hidden="true">p. 2</span>
+      <span class="page-number" aria-hidden="true">p. 1</span>
       <div class="sketchbook-page">
         <h2 class="sketchbook-title" id="sketchbook-title">my sketchbook <span>— selected projects</span></h2>
 
+        <!-- Each project is a polaroid photo: picture on top, hand-written caption below -->
         <div class="projects">
-          <article class="project">
+          <article class="project polaroid">
             <div class="project-image" role="img" aria-label="Naru project image placeholder"></div>
             <h3 class="project-title">Naru</h3>
             <p class="project-year">2026</p>
           </article>
 
-          <article class="project">
+          <article class="project polaroid">
             <img class="project-image project-image--contain" src="images/ecoocean.png" alt="Ecoocean logo: a teal circle with two wave lines, next to the name in Hebrew and English">
             <h3 class="project-title">Ecoocean</h3>
             <p class="project-year">2026</p>
           </article>
 
-          <article class="project">
+          <article class="project polaroid">
             <div class="project-image" role="img" aria-label="Reef Hotel project image placeholder"></div>
             <h3 class="project-title">Reef Hotel</h3>
             <p class="project-year">2026</p>
           </article>
 
-          <article class="project">
+          <article class="project polaroid">
             <img class="project-image" src="images/petnet.png" alt="PetNet logo: a paw print inside a heart drawn with a single line, on a turquoise background">
             <h3 class="project-title">PetNet</h3>
             <p class="project-year">2026</p>
           </article>
 
-          <article class="project">
+          <article class="project polaroid">
             <div class="project-image" role="img" aria-label="Snowbombing Festival project image placeholder"></div>
             <h3 class="project-title">Snowbombing Festival</h3>
             <p class="project-year">2026</p>
           </article>
 
-          <article class="project">
+          <article class="project polaroid">
             <div class="project-image" role="img" aria-label="Podcast cover project image placeholder"></div>
             <h3 class="project-title">Podcast Cover</h3>
             <p class="project-year">2026</p>
@@ -71,7 +76,7 @@
 
     <!-- ===== About: photo + short text + tools ===== -->
     <section class="about page" aria-labelledby="about-title">
-      <span class="page-number" aria-hidden="true">p. 3</span>
+      <span class="page-number" aria-hidden="true">p. 2</span>
       <figure class="about-photo">
         <!-- Photo placeholder: replace with <img src="images/maya.jpg" alt="Maya Gurevich"> -->
         <div class="about-photo-placeholder" role="img" aria-label="Photo of Maya placeholder"></div>
