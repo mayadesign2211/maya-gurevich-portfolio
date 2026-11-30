@@ -910,6 +910,11 @@ img.project-image--contain {
   .record-poster { transition: none !important; }
 }
 
+/* Smaller single image (e.g. a square cover) */
+.gallery--one.gallery--small {
+  grid-template-columns: minmax(0, 380px);
+}
+
 /* Short line under a section title */
 .section-note {
   max-width: 62ch;
