@@ -307,10 +307,18 @@ img.project-image--contain {
 
 /* ===== Projects as folders (home) ===== */
 .projects:has(.folder) {
-  /* two folders in each row (one on phones) */
-  grid-template-columns: repeat(2, 1fr);
-  gap: 64px var(--gap);
+  /* two folders in each row (one on phones); 300px = folder size, change to resize */
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  justify-content: center;
+  gap: 64px 72px;
   padding-top: 18px; /* room for the folder tabs */
+}
+
+/* Too narrow for two folders side by side: one per row */
+@media (max-width: 720px) {
+  .projects:has(.folder) {
+    grid-template-columns: minmax(0, 300px);
+  }
 }
 
 /* Folder back panel + its tab */
@@ -929,7 +937,6 @@ img.project-image--contain {
   }
 
   .projects:has(.folder) {
-    grid-template-columns: 1fr;
     gap: 56px;
   }
 
