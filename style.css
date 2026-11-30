@@ -910,6 +910,14 @@ img.project-image--contain {
   .record-poster { transition: none !important; }
 }
 
+/* Short line under a section title */
+.section-note {
+  max-width: 62ch;
+  margin: -16px 0 32px;
+  font-size: 1.0625rem;
+  color: var(--muted);
+}
+
 /* Small credit line under a caption, e.g. "Original cover by ..." */
 .image-credit {
   display: block;
