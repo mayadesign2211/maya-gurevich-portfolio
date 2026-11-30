@@ -785,6 +785,144 @@ img.project-image--contain {
   justify-content: center;
 }
 
+/* ===== Spinning record: three posters on one disc (Snowbombing) =====
+   Each poster is turned around a pivot far below the frame, 120° apart,
+   like three slices of one record. --turn spins the whole record clockwise. */
+.record {
+  --turn: 0deg;
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.record-pick {               /* the radio buttons stay hidden; the zones work them */
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.record-frame {
+  position: relative;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(70, 50, 105, 0.18);
+  transform: rotate(-1deg);
+}
+
+.record-stage {
+  position: relative;
+  aspect-ratio: 1000 / 1420;
+  overflow: hidden;
+  background: #2b2635;
+}
+
+/* the vinyl itself: grooves around the same center the posters turn on,
+   seen between the posters while the record spins */
+.record-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 150%;
+  width: 340%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: repeating-radial-gradient(circle,
+    #2b2635 0 3px, #3a3347 3px 4px, #2b2635 4px 7px);
+}
+
+.record-poster {
+  --i: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 150%;   /* the record's center, below the poster */
+  transform: rotate(calc(var(--turn) - var(--i) * 120deg));
+  /* the long delay keeps the record where it is when the mouse leaves */
+  transition: transform 0.9s cubic-bezier(0.55, 0, 0.25, 1) 99999s;
+}
+
+.record-poster:nth-child(2) { --i: 1; }
+.record-poster:nth-child(3) { --i: 2; }
+
+.record-zones {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  z-index: 1;
+}
+
+.record-zone { cursor: pointer; }
+
+.record-titles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 22px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-family: var(--hand);
+  font-size: 1.375rem;
+  color: var(--text);
+}
+
+.record-titles li {
+  opacity: 0.35;
+  transition: opacity 0.3s 99999s;
+}
+
+.record-titles li:first-child { opacity: 1; }
+
+.record-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Mouse: the area under the pointer picks the poster */
+@media (hover: hover) {
+  .record-hint--touch { display: none; }
+
+  .record:has(.record-zone:hover) .record-poster,
+  .record:has(.record-zone:hover) .record-titles li {
+    transition-delay: 0s;
+  }
+  .record:has(.record-zone:hover) .record-titles li { opacity: 0.35; }
+
+  .record:has(.record-zone:nth-child(1):hover) { --turn: 0deg; }
+  .record:has(.record-zone:nth-child(2):hover) { --turn: 120deg; }
+  .record:has(.record-zone:nth-child(3):hover) { --turn: 240deg; }
+
+  .record:has(.record-zone:nth-child(1):hover) .record-titles li:nth-child(1),
+  .record:has(.record-zone:nth-child(2):hover) .record-titles li:nth-child(2),
+  .record:has(.record-zone:nth-child(3):hover) .record-titles li:nth-child(3) { opacity: 1; }
+}
+
+/* Touch: a tap picks the poster */
+@media (hover: none) {
+  .record-hint--mouse { display: none; }
+
+  .record-poster,
+  .record-titles li { transition-delay: 0s; }
+
+  .record:has(#record-2:checked) { --turn: 120deg; }
+  .record:has(#record-3:checked) { --turn: 240deg; }
+
+  .record:has(.record-pick:checked) .record-titles li { opacity: 0.35; }
+  .record:has(#record-1:checked) .record-titles li:nth-child(1),
+  .record:has(#record-2:checked) .record-titles li:nth-child(2),
+  .record:has(#record-3:checked) .record-titles li:nth-child(3) { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-poster { transition: none !important; }
+}
+
 /* Small credit line under a caption, e.g. "Original cover by ..." */
 .image-credit {
   display: block;

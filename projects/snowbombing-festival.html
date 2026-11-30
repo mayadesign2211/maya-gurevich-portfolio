@@ -93,19 +93,37 @@
     <!-- ===== The three posters (tall images) ===== -->
     <section class="project-section page" aria-labelledby="final-title">
       <h2 class="section-title" id="final-title">the poster series</h2>
-      <div class="gallery">
-        <figure class="polaroid">
-          <img class="project-image project-image--poster" src="../images/snowbombing-poster-1.jpg" alt="Poster “Freeze the moment”: a snowman in a pink hat holding a snowboard, on light blue, with the mountains in a round window">
-          <figcaption class="project-title">freeze the moment</figcaption>
-        </figure>
-        <figure class="polaroid">
-          <img class="project-image project-image--poster" src="../images/snowbombing-poster-2.jpg" alt="Poster “The peak of partying”: a snowman with glow sticks on purple, with the party crowd in a round window">
-          <figcaption class="project-title">the peak of partying</figcaption>
-        </figure>
-        <figure class="polaroid">
-          <img class="project-image project-image--poster" src="../images/snowbombing-poster-3.jpg" alt="Poster “Between silence and bass”: a snowman in a top hat holding a cocktail on pink, with the cabins and hot tub in a round window">
-          <figcaption class="project-title">between silence &amp; bass</figcaption>
-        </figure>
+      <!-- The three posters sit on one record. Moving the mouse across the poster
+           (left / middle / right) turns the record to poster 1 / 2 / 3, in order.
+           On phones, tapping left / middle / right does the same. -->
+      <div class="record">
+        <input class="record-pick" type="radio" name="record" id="record-1" aria-label="Poster 1: Freeze the moment">
+        <input class="record-pick" type="radio" name="record" id="record-2" aria-label="Poster 2: The peak of partying">
+        <input class="record-pick" type="radio" name="record" id="record-3" aria-label="Poster 3: Between silence and bass">
+
+        <div class="record-frame">
+          <div class="record-stage">
+            <img class="record-poster" src="../images/snowbombing-poster-1.jpg" alt="Poster “Freeze the moment”: a snowman in a pink hat holding a snowboard, on light blue, with the mountains in a round window">
+            <img class="record-poster" src="../images/snowbombing-poster-2.jpg" alt="Poster “The peak of partying”: a snowman with glow sticks on purple, with the party crowd in a round window">
+            <img class="record-poster" src="../images/snowbombing-poster-3.jpg" alt="Poster “Between silence and bass”: a snowman in a top hat holding a cocktail on pink, with the cabins and hot tub in a round window">
+          </div>
+          <!-- invisible left / middle / right areas that turn the record -->
+          <div class="record-zones" aria-hidden="true">
+            <label class="record-zone" for="record-1"></label>
+            <label class="record-zone" for="record-2"></label>
+            <label class="record-zone" for="record-3"></label>
+          </div>
+        </div>
+
+        <ol class="record-titles">
+          <li>freeze the moment</li>
+          <li>the peak of partying</li>
+          <li>between silence &amp; bass</li>
+        </ol>
+        <p class="record-hint">
+          <span class="record-hint--mouse">move your mouse ← → to spin the record</span>
+          <span class="record-hint--touch">tap left, middle or right to spin the record</span>
+        </p>
       </div>
     </section>
 
