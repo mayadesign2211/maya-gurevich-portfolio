@@ -786,9 +786,9 @@ img.project-image--contain {
 }
 
 /* ===== Poster slider: the three Snowbombing posters =====
-   Laid out like the series: poster 1 and 2 side by side, the pink poster 3
-   under poster 2. --x / --y is the spot in view: 1 → 2 slides right to left,
-   2 → 3 slides down. */
+   Laid out exactly like the series in the deck (slide 8): poster 1 and 2 side
+   by side, the pink poster 3 below, centered under both, so the round windows
+   form one disc. --x / --y is the spot in view, so every move follows that layout. */
 .record {
   --x: 0;
   --y: 0;
@@ -833,7 +833,7 @@ img.project-image--contain {
 }
 
 .record-poster:nth-child(2) { --col: 1; }
-.record-poster:nth-child(3) { --col: 1; --row: 1; } /* pink poster: below poster 2 */
+.record-poster:nth-child(3) { --col: 0.5; --row: 1; } /* pink poster: below, centered under 1 and 2 */
 
 .record-zones {
   position: absolute;
@@ -883,7 +883,7 @@ img.project-image--contain {
 
   .record:has(.record-zone:nth-child(1):hover) { --x: 0; --y: 0; }
   .record:has(.record-zone:nth-child(2):hover) { --x: 1; --y: 0; }
-  .record:has(.record-zone:nth-child(3):hover) { --x: 1; --y: 1; }
+  .record:has(.record-zone:nth-child(3):hover) { --x: 0.5; --y: 1; }
 
   .record:has(.record-zone:nth-child(1):hover) .record-titles li:nth-child(1),
   .record:has(.record-zone:nth-child(2):hover) .record-titles li:nth-child(2),
@@ -898,7 +898,7 @@ img.project-image--contain {
   .record-titles li { transition-delay: 0s; }
 
   .record:has(#record-2:checked) { --x: 1; --y: 0; }
-  .record:has(#record-3:checked) { --x: 1; --y: 1; }
+  .record:has(#record-3:checked) { --x: 0.5; --y: 1; }
 
   .record:has(.record-pick:checked) .record-titles li { opacity: 0.35; }
   .record:has(#record-1:checked) .record-titles li:nth-child(1),
