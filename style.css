@@ -144,7 +144,7 @@ body {
   padding-left: calc(76px + var(--gutter));
 }
 
-/* Moving dots: a large dotted sheet, tilted, sliding right-to-left forever.
+/* Moving dots: a large dotted sheet, tilted, drifting right-to-left and upward forever.
    It moves exactly one dot-spacing per cycle, so the loop is seamless. */
 .hero-dots {
   --dot-gap: 22px;
@@ -152,15 +152,15 @@ body {
   inset: -60%;
   background-image: radial-gradient(rgba(84, 72, 106, 0.2) 1.5px, transparent 2px);
   background-size: var(--dot-gap) var(--dot-gap);
-  transform: rotate(-18deg);
+  transform: rotate(18deg);
   animation: dots-drift 1.8s linear infinite;
   pointer-events: none;
   will-change: transform;
 }
 
 @keyframes dots-drift {
-  from { transform: rotate(-18deg) translateX(0); }
-  to   { transform: rotate(-18deg) translateX(calc(var(--dot-gap) * -1)); }
+  from { transform: rotate(18deg) translateX(0); }
+  to   { transform: rotate(18deg) translateX(calc(var(--dot-gap) * -1)); }
 }
 
 /* keep the header content above the dots */
