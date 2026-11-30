@@ -785,10 +785,13 @@ img.project-image--contain {
   justify-content: center;
 }
 
-/* ===== Poster slider: the three Snowbombing posters in a row =====
-   --pos is the poster in view (0, 1, 2); the row slides right to left. */
+/* ===== Poster slider: the three Snowbombing posters =====
+   Laid out like the series: poster 1 and 2 side by side, the pink poster 3
+   under poster 2. --x / --y is the spot in view: 1 → 2 slides right to left,
+   2 → 3 slides down. */
 .record {
-  --pos: 0;
+  --x: 0;
+  --y: 0;
   position: relative;
   max-width: 400px;
   margin: 0 auto;
@@ -816,19 +819,21 @@ img.project-image--contain {
 }
 
 .record-poster {
-  --i: 0;
+  --col: 0;
+  --row: 0;
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: translateX(calc((var(--i) - var(--pos)) * 100%));
+  transform: translate(calc((var(--col) - var(--x)) * 100%),
+                       calc((var(--row) - var(--y)) * 100%));
   /* the long delay keeps the slider where it is when the mouse leaves */
   transition: transform 0.7s cubic-bezier(0.55, 0, 0.25, 1) 99999s;
 }
 
-.record-poster:nth-child(2) { --i: 1; }
-.record-poster:nth-child(3) { --i: 2; }
+.record-poster:nth-child(2) { --col: 1; }
+.record-poster:nth-child(3) { --col: 1; --row: 1; } /* pink poster: below poster 2 */
 
 .record-zones {
   position: absolute;
@@ -876,9 +881,9 @@ img.project-image--contain {
   }
   .record:has(.record-zone:hover) .record-titles li { opacity: 0.35; }
 
-  .record:has(.record-zone:nth-child(1):hover) { --pos: 0; }
-  .record:has(.record-zone:nth-child(2):hover) { --pos: 1; }
-  .record:has(.record-zone:nth-child(3):hover) { --pos: 2; }
+  .record:has(.record-zone:nth-child(1):hover) { --x: 0; --y: 0; }
+  .record:has(.record-zone:nth-child(2):hover) { --x: 1; --y: 0; }
+  .record:has(.record-zone:nth-child(3):hover) { --x: 1; --y: 1; }
 
   .record:has(.record-zone:nth-child(1):hover) .record-titles li:nth-child(1),
   .record:has(.record-zone:nth-child(2):hover) .record-titles li:nth-child(2),
@@ -892,8 +897,8 @@ img.project-image--contain {
   .record-poster,
   .record-titles li { transition-delay: 0s; }
 
-  .record:has(#record-2:checked) { --pos: 1; }
-  .record:has(#record-3:checked) { --pos: 2; }
+  .record:has(#record-2:checked) { --x: 1; --y: 0; }
+  .record:has(#record-3:checked) { --x: 1; --y: 1; }
 
   .record:has(.record-pick:checked) .record-titles li { opacity: 0.35; }
   .record:has(#record-1:checked) .record-titles li:nth-child(1),
