@@ -730,6 +730,11 @@ img.project-image--contain {
   display: block;
 }
 
+/* Image shapes for different kinds of work (default is square) */
+.project-image--poster { aspect-ratio: 2 / 3; }   /* posters */
+.project-image--screen { aspect-ratio: 16 / 10; } /* website and system screens */
+.project-image--phone  { aspect-ratio: 9 / 16; }  /* app screens */
+
 /* Small credit line under a caption, e.g. "Original cover by ..." */
 .image-credit {
   display: block;
