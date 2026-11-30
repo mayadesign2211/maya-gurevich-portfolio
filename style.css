@@ -721,8 +721,21 @@ img.project-image--contain {
   grid-template-columns: repeat(2, 1fr);
 }
 
-.gallery figcaption.project-title {
+.gallery figcaption.project-title,
+.gallery figcaption .project-title {
   font-size: 1.5rem;
+}
+
+.gallery figcaption .project-title {
+  display: block;
+}
+
+/* Small credit line under a caption, e.g. "Original cover by ..." */
+.image-credit {
+  display: block;
+  margin: 4px 4px 0;
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* Previous / next */
