@@ -767,6 +767,15 @@ img.project-image--contain {
 .project-image--poster { aspect-ratio: 2 / 3; }   /* posters */
 .project-image--screen { aspect-ratio: 16 / 10; } /* website and system screens */
 .project-image--phone  { aspect-ratio: 9 / 16; }  /* app screens */
+.project-image--wide   { aspect-ratio: 3 / 2; }   /* mockup photos */
+
+.project-image--top { object-position: top; } /* when cropped, keep the top */
+
+/* One big image, centered */
+.gallery--one {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
 
 /* Small credit line under a caption, e.g. "Original cover by ..." */
 .image-credit {
@@ -836,6 +845,9 @@ img.project-image--contain {
 
   .gallery {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery--one {
+    grid-template-columns: minmax(0, 720px);
   }
 }
 
@@ -966,7 +978,8 @@ img.project-image--contain {
   }
 
   .gallery,
-  .gallery--two {
+  .gallery--two,
+  .gallery--one {
     grid-template-columns: 1fr;
     padding: 0 8px;
   }
