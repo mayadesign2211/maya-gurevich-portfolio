@@ -785,11 +785,10 @@ img.project-image--contain {
   justify-content: center;
 }
 
-/* ===== Spinning record: three posters on one disc (Snowbombing) =====
-   Each poster is turned around a pivot far below the frame, 120° apart,
-   like three slices of one record. --turn spins the whole record clockwise. */
+/* ===== Poster slider: the three Snowbombing posters in a row =====
+   --pos is the poster in view (0, 1, 2); the row slides right to left. */
 .record {
-  --turn: 0deg;
+  --pos: 0;
   position: relative;
   max-width: 400px;
   margin: 0 auto;
@@ -814,22 +813,6 @@ img.project-image--contain {
   position: relative;
   aspect-ratio: 1000 / 1420;
   overflow: hidden;
-  background: #2b2635;
-}
-
-/* the vinyl itself: grooves around the same center the posters turn on,
-   seen between the posters while the record spins */
-.record-stage::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 150%;
-  width: 340%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: repeating-radial-gradient(circle,
-    #2b2635 0 3px, #3a3347 3px 4px, #2b2635 4px 7px);
 }
 
 .record-poster {
@@ -839,10 +822,9 @@ img.project-image--contain {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform-origin: 50% 150%;   /* the record's center, below the poster */
-  transform: rotate(calc(var(--turn) - var(--i) * 120deg));
-  /* the long delay keeps the record where it is when the mouse leaves */
-  transition: transform 0.9s cubic-bezier(0.55, 0, 0.25, 1) 99999s;
+  transform: translateX(calc((var(--i) - var(--pos)) * 100%));
+  /* the long delay keeps the slider where it is when the mouse leaves */
+  transition: transform 0.7s cubic-bezier(0.55, 0, 0.25, 1) 99999s;
 }
 
 .record-poster:nth-child(2) { --i: 1; }
@@ -894,9 +876,9 @@ img.project-image--contain {
   }
   .record:has(.record-zone:hover) .record-titles li { opacity: 0.35; }
 
-  .record:has(.record-zone:nth-child(1):hover) { --turn: 0deg; }
-  .record:has(.record-zone:nth-child(2):hover) { --turn: 120deg; }
-  .record:has(.record-zone:nth-child(3):hover) { --turn: 240deg; }
+  .record:has(.record-zone:nth-child(1):hover) { --pos: 0; }
+  .record:has(.record-zone:nth-child(2):hover) { --pos: 1; }
+  .record:has(.record-zone:nth-child(3):hover) { --pos: 2; }
 
   .record:has(.record-zone:nth-child(1):hover) .record-titles li:nth-child(1),
   .record:has(.record-zone:nth-child(2):hover) .record-titles li:nth-child(2),
@@ -910,8 +892,8 @@ img.project-image--contain {
   .record-poster,
   .record-titles li { transition-delay: 0s; }
 
-  .record:has(#record-2:checked) { --turn: 120deg; }
-  .record:has(#record-3:checked) { --turn: 240deg; }
+  .record:has(#record-2:checked) { --pos: 1; }
+  .record:has(#record-3:checked) { --pos: 2; }
 
   .record:has(.record-pick:checked) .record-titles li { opacity: 0.35; }
   .record:has(#record-1:checked) .record-titles li:nth-child(1),
