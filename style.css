@@ -65,9 +65,8 @@ body {
   margin: 0 auto;
   padding-left: var(--spiral-space);
   background-color: var(--paper);
-  /* dotted paper */
-  background-image: radial-gradient(var(--paper-dot) 1.2px, transparent 1.6px);
-  background-size: 22px 22px;
+  /* plain paper for now; a background pattern can go here later
+     (the old dots were: radial-gradient(var(--paper-dot) 1.2px, transparent 1.6px) at 22px 22px) */
   border-radius: 6px 18px 18px 6px;
   box-shadow:
     0 1px 0 rgba(0, 0, 0, 0.04),
