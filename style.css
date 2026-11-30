@@ -301,6 +301,8 @@ img.project-image--contain {
 
 /* ===== Projects as folders (home) ===== */
 .projects:has(.folder) {
+  /* folders never get narrower than 240px: the grid drops a column instead */
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 64px var(--gap);
   padding-top: 18px; /* room for the folder tabs */
 }
@@ -310,6 +312,7 @@ img.project-image--contain {
   --folder-back: #b79fe0;
   --folder-front: #d8c8f1;
   --front: 0.44; /* front flap height, as a share of the folder */
+  container-type: inline-size; /* lets the title size itself to the folder width */
   position: relative;
   aspect-ratio: 5 / 4;
   background: var(--folder-back);
@@ -370,6 +373,9 @@ img.project-image--contain {
 
 .folder-front .project-title {
   margin: 0;
+  /* scales with the folder so long names like "Snowbombing Festival" stay on the flap */
+  font-size: clamp(1.2rem, 9cqi, 1.75rem);
+  overflow-wrap: anywhere;
 }
 
 .folder-front .project-year {
