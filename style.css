@@ -400,6 +400,39 @@ img.project-image--contain {
   transform: translateY(-22%) rotate(-2.5deg);
 }
 
+/* Sketch → final: the sheet shows the sketch, and on hover the final design
+   is "drawn" over it with quick back-and-forth pencil strokes.
+   The strokes are a thick zigzag line inside an SVG mask; it draws itself in. */
+.folder-reveal {
+  position: absolute;
+  inset: 6px; /* same as the sheet's white border */
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+}
+
+.reveal-stroke {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 17;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;   /* not drawn yet */
+  transition: stroke-dashoffset 0.45s ease-in;
+}
+
+.folder:hover .reveal-stroke,
+.folder:focus-within .reveal-stroke {
+  stroke-dashoffset: 0;   /* drawn in */
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.1s;
+}
+
+/* Phones and tablets have no hover: show the final design right away */
+@media (hover: none) {
+  .reveal-stroke { stroke-dashoffset: 0; }
+}
+
 /* ===== About ===== */
 .about {
   padding: 72px var(--gutter) 88px;
@@ -761,7 +794,10 @@ img.project-image--contain {
   .hero-dots {
     animation: none;
   }
-  .polaroid {
+  .polaroid,
+  .reveal-stroke,
+  .folder:hover .reveal-stroke,
+  .folder:focus-within .reveal-stroke {
     transition: none;
   }
   .polaroid:hover,

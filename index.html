@@ -87,8 +87,17 @@
           </article>
 
           <article class="project folder">
+            <!-- Sketch first; on hover the final design is drawn over it.
+                 To use this on another folder: copy the <img> + <svg>, change both image paths,
+                 and give the mask a new id (reveal-...) in both places. -->
             <div class="folder-paper">
-              <img class="project-image" src="images/podcast-cover.jpg" alt="Cover for the podcast חור בהשכלה: a yellow single-line brain on a purple and white background, with the title in white Hebrew letters">
+              <img class="project-image" src="images/podcast-sketch-1.png" alt="Cover for the podcast חור בהשכלה: first sketch of a brain in blue pencil, and the final cover with a yellow single-line brain on purple">
+              <svg class="folder-reveal" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <mask id="reveal-podcast">
+                  <path class="reveal-stroke" pathLength="1" d="M-12 -6 L112 2 L-12 10 L112 18 L-12 26 L112 34 L-12 42 L112 50 L-12 58 L112 66 L-12 74 L112 82 L-12 90"/>
+                </mask>
+                <image href="images/podcast-cover.jpg" width="100" height="80" preserveAspectRatio="xMidYMid slice" mask="url(#reveal-podcast)"/>
+              </svg>
             </div>
             <div class="folder-front">
               <h3 class="project-title"><a href="projects/podcast-cover.html">Podcast Cover</a></h3>
