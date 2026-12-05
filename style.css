@@ -1139,43 +1139,43 @@ img.project-image--contain {
   }
 }
 
-/* ===== Home page: no notebook, the moving dots cover the whole page ===== */
-.home {
+/* ===== No notebook: the moving dots cover every page ===== */
+body {
   background: var(--paper);
 }
 
 /* the dots sit behind everything and stay put while the page scrolls */
-.home > .hero-dots {
+body > .hero-dots {
   position: fixed;
   --sheet: calc(max(100vw, 100vh) * 1.5 + 360px);
   z-index: 0;
 }
 
-.home .site-header,
-.home .notebook {
+.site-header,
+.notebook {
   position: relative;
   z-index: 1;
 }
 
-.home .site-header {
+.site-header {
   overflow: visible;
   background: none;
   box-shadow: none;
 }
 
-.home .hero-inner {
+.hero-inner {
   padding-left: var(--gutter);
 }
 
-.home .notebook {
+.notebook {
   padding-left: 0;
   background: none;
   border-radius: 0;
   box-shadow: none;
 }
 
-.home .notebook::before,
-.home .notebook::after,
-.home .page-number {
+.notebook::before,
+.notebook::after,
+.page-number {
   display: none;
 }
