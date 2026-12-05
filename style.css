@@ -307,17 +307,17 @@ img.project-image--contain {
 
 /* ===== Projects as folders (home) ===== */
 .projects:has(.folder) {
-  /* two folders in each row (one on phones); 300px = folder size, change to resize */
-  grid-template-columns: repeat(2, minmax(0, 300px));
+  /* two folders in each row (one on phones); 230px = folder size, change to resize */
+  grid-template-columns: repeat(2, minmax(0, 230px));
   justify-content: center;
-  gap: 64px 72px;
+  gap: 48px 56px;
   padding-top: 18px; /* room for the folder tabs */
 }
 
 /* Too narrow for two folders side by side: one per row */
 @media (max-width: 720px) {
   .projects:has(.folder) {
-    grid-template-columns: minmax(0, 300px);
+    grid-template-columns: minmax(0, 240px);
   }
 }
 
@@ -1137,4 +1137,45 @@ img.project-image--contain {
   .project-nav {
     padding: 28px var(--gutter);
   }
+}
+
+/* ===== Home page: no notebook, the moving dots cover the whole page ===== */
+.home {
+  background: var(--paper);
+}
+
+/* the dots sit behind everything and stay put while the page scrolls */
+.home > .hero-dots {
+  position: fixed;
+  --sheet: calc(max(100vw, 100vh) * 1.5 + 360px);
+  z-index: 0;
+}
+
+.home .site-header,
+.home .notebook {
+  position: relative;
+  z-index: 1;
+}
+
+.home .site-header {
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.home .hero-inner {
+  padding-left: var(--gutter);
+}
+
+.home .notebook {
+  padding-left: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.home .notebook::before,
+.home .notebook::after,
+.home .page-number {
+  display: none;
 }
