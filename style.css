@@ -1896,3 +1896,54 @@ html:has(.project-window[open]) {
     transition: none;
   }
 }
+
+/* ----- Dragging a folder (mouse): it lifts, follows the mouse, and its sheet slides out ----- */
+@media (hover: hover) and (pointer: fine) {
+  .folder {
+    cursor: grab;
+  }
+}
+
+body.is-dragging-folder {
+  cursor: grabbing;
+  user-select: none;
+}
+
+body.is-dragging-folder .folder {
+  cursor: grabbing;
+}
+
+/* while dragging, the book doesn't trim the folder at its edges */
+body.is-dragging-folder .tab-pick ~ main {
+  clip-path: none;
+}
+
+.folder.is-dragging {
+  z-index: 10;
+  transform: translate(var(--drag-x, 0), var(--drag-y, 0)) rotate(var(--drag-tilt, 0deg)) scale(1.06);
+  box-shadow: 0 30px 40px -18px rgba(70, 50, 105, 0.55);
+}
+
+/* the further you pull, the further the sheet comes out */
+.folder.is-dragging .folder-paper {
+  transform: translateY(calc(var(--pull, 0) * -42%)) rotate(-2.5deg);
+  transition: none;
+}
+
+/* far enough: the sheet pops right out, "let go to open" */
+.folder.will-open .folder-paper {
+  transform: translateY(-50%) rotate(-4deg) scale(1.04);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+}
+
+/* let go: it springs back into its place */
+.folder.is-returning {
+  z-index: 10;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.25), box-shadow 0.45s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder.is-returning {
+    transition: none;
+  }
+}

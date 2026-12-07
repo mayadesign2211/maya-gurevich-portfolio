@@ -46,7 +46,7 @@
 
   // history: "push" when the window opens, "replace" when moving to another project inside it
   // (so one "close" always closes), nothing when the browser itself changed the address
-  async function open(name, from, history_) {
+  async function open(name, from, history_, fromRect) {
     let project;
     try {
       project = await load(name);
@@ -66,7 +66,7 @@
     if (!dialog.open) {
       if (from) openedFrom = from;
       dialog.showModal();
-      growFrom(from);
+      growFrom(from, fromRect);
     }
   }
 
@@ -112,12 +112,12 @@
   }
 
   // the window grows out of the folder that was clicked
-  function growFrom(from) {
+  function growFrom(from, fromRect) {
     if (reduceMotion.matches) return;
     const folder = from && from.closest('.folder');
     let start = 'translateY(40px) scale(0.96)';
     if (folder) {
-      const a = folder.getBoundingClientRect();
+      const a = fromRect || folder.getBoundingClientRect(); // fromRect: where a dragged folder was let go
       const b = dialog.getBoundingClientRect();
       const dx = a.left + a.width / 2 - (b.left + b.width / 2);
       const dy = a.top + a.height / 2 - (b.top + b.height / 2);
@@ -186,4 +186,71 @@
   // opened from a shared link like index.html#naru
   const startName = location.hash.slice(1);
   if (projects.has(startName)) open(startName, null, null);
+
+  // ----- Drag a folder (mouse only) -----
+  // The folder lifts and follows the mouse, and its sheet slides out the further you pull.
+  // Pull far enough and let go: the project opens. Let go sooner: the folder springs back.
+  // A plain click still opens the project; on phones, dragging stays scrolling.
+  const DRAG_STARTS_AT = 6;  // px of movement before it counts as a drag
+  const OPENS_AT = 90;       // px of pulling before letting go opens the project
+  let drag = null;
+  let ignoreNextClick = false;
+
+  document.querySelectorAll('.folder').forEach((folder) => {
+    folder.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || dialog.open) return;
+      drag = { folder, startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moving: false };
+    });
+    // no ghost image from the browser's own link/image dragging
+    folder.addEventListener('dragstart', (event) => event.preventDefault());
+  });
+
+  window.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    drag.dx = event.clientX - drag.startX;
+    drag.dy = event.clientY - drag.startY;
+    const distance = Math.hypot(drag.dx, drag.dy);
+    if (!drag.moving) {
+      if (distance < DRAG_STARTS_AT) return;
+      drag.moving = true;
+      drag.folder.classList.remove('is-returning');
+      drag.folder.classList.add('is-dragging');
+      document.body.classList.add('is-dragging-folder');
+    }
+    const style = drag.folder.style;
+    style.setProperty('--drag-x', drag.dx + 'px');
+    style.setProperty('--drag-y', drag.dy + 'px');
+    style.setProperty('--drag-tilt', Math.max(-10, Math.min(10, drag.dx / 18)) + 'deg');
+    style.setProperty('--pull', Math.min(distance / OPENS_AT, 1));
+    drag.folder.classList.toggle('will-open', distance >= OPENS_AT);
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const { folder, moving, dx, dy } = drag;
+    drag = null;
+    if (!moving) return; // just a click: the link opens the project as usual
+
+    document.body.classList.remove('is-dragging-folder');
+    ignoreNextClick = true; // the click that follows a drag shouldn't open anything by itself
+    setTimeout(() => { ignoreNextClick = false; }, 0);
+
+    if (Math.hypot(dx, dy) >= OPENS_AT) {
+      const link = folder.querySelector('.project-title a');
+      open(projectName(link.href), link, "push", folder.getBoundingClientRect()); // grows out of the folder where you let go
+    }
+
+    // spring back into place
+    folder.classList.remove('is-dragging', 'will-open');
+    folder.classList.add('is-returning');
+    ['--drag-x', '--drag-y', '--drag-tilt', '--pull'].forEach((name) => folder.style.removeProperty(name));
+    setTimeout(() => folder.classList.remove('is-returning'), 600);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!ignoreNextClick) return;
+    ignoreNextClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
 })();
