@@ -364,7 +364,8 @@ img.project-image--contain {
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(var(--front) * 100%);
+  /* at least this tall; a long name on two lines makes the flap grow upward, so it never covers the text */
+  min-height: calc(var(--front) * 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -376,19 +377,26 @@ img.project-image--contain {
 
 .folder-front .project-title {
   margin: 0;
-  /* scales with the folder so long names like "Snowbombing Festival" stay on the flap */
-  font-size: clamp(1.2rem, 9cqi, 1.75rem);
-  overflow-wrap: anywhere;
+  /* scales with the folder; long names wrap onto two even lines */
+  font-size: clamp(1.15rem, 8.5cqi, 1.625rem);
+  line-height: 0.95;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
+/* the year: small and quiet, so the name leads */
 .folder-front .project-year {
-  margin: 0;
+  margin: 5px 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
-/* The title link covers the whole folder (front flap + everything above it + the tab) */
+/* The title link covers the whole folder (front flap + everything above it + the tab).
+   80cqi = the folder's height (it is 5:4), whatever the flap's height. */
 .folder .project-title a::after {
-  top: calc((1 - var(--front)) / var(--front) * -100% - 18px);
+  top: auto;
+  height: calc(80cqi + 18px);
 }
 
 /* Hover / keyboard focus: the sheet slides up out of the folder */
