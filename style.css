@@ -54,7 +54,7 @@ body {
     var(--lilac-white) 100%
   );
   color: var(--text);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   line-height: 1.5;
 }
 
@@ -191,9 +191,10 @@ body {
 
 .name {
   margin: 0;
+  font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
   font-size: clamp(2.25rem, 4.5vw, 3.25rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1.05;
 }
 
