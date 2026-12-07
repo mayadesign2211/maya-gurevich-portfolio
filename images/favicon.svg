@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Tab icon: a hand-drawn "M" on a lilac sticker. Replace with your own logo later. -->
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="#d8c8f1"/>
+  <path d="M15 47 L19 18 L32 37 L45 18 L49 47" fill="none" stroke="#7347a8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

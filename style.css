@@ -27,6 +27,7 @@
   --gap: 40px;
   --gutter: 48px;
   --max-width: 1000px; /* notebook width: smaller = more space on the sides */
+  --page-turn: 0.85s;  /* how long a page takes to turn when you switch tabs */
 }
 
 *,
@@ -1121,7 +1122,7 @@ img.project-image--contain {
 }
 
 /* =========================================================
-   Hand-made touches (home): tabs, tape, stickers, doodles, marker
+   Hand-made touches (home): tabs, tape, a doodle, marker
    ========================================================= */
 
 /* ----- Tabs on the side of the notebook (3) ----- */
@@ -1222,7 +1223,7 @@ img.project-image--contain {
   @media (prefers-reduced-motion: no-preference) {
     /* the page you leave stays visible (left half) until the turning sheet has landed on it */
     .tab-pick ~ main .page {
-      transition: visibility 0s 1.06s;
+      transition: visibility 0s calc(var(--page-turn) * 0.88);  /* when the sheet lands */
     }
 
     /* the new page: right half right away, left half only once the sheet has landed */
@@ -1230,7 +1231,7 @@ img.project-image--contain {
     #tab-about:checked ~ main .about,
     #tab-contact:checked ~ main .contact {
       transition: none;
-      animation: page-in 1.2s linear;
+      animation: page-in var(--page-turn) linear;
     }
 
     /* the hand-made touches draw again every time their page opens, after the turn */
@@ -1254,13 +1255,13 @@ img.project-image--contain {
     #tab-about:checked ~ main .about .highlight,
     #tab-contact:checked ~ main .contact .highlight {
       animation-name: highlight-swipe;
-      animation-delay: 1.15s;
+      animation-delay: calc(var(--page-turn) - 0.05s);
       background-size: 0% 100%;
     }
 
     #tab-projects:checked ~ main .sketchbook .doodle-text {
       animation-name: fade-in;
-      animation-delay: 1.1s;
+      animation-delay: calc(var(--page-turn) - 0.1s);
       opacity: 0;
     }
 
@@ -1268,20 +1269,20 @@ img.project-image--contain {
     #tab-about:checked ~ main .about .doodle path,
     #tab-contact:checked ~ main .contact .doodle path {
       animation-name: draw-line;
-      animation-delay: 1.4s;
+      animation-delay: calc(var(--page-turn) + 0.2s);
       stroke-dashoffset: 1;
     }
 
     #tab-projects:checked ~ main .sketchbook .doodle path:nth-child(2),
     #tab-about:checked ~ main .about .doodle path:nth-child(2),
     #tab-contact:checked ~ main .contact .doodle path:nth-child(2) {
-      animation-delay: 2.5s;
+      animation-delay: calc(var(--page-turn) + 1.3s);
     }
 
     #tab-projects:checked ~ main .sketchbook .doodle path:nth-child(3),
     #tab-about:checked ~ main .about .doodle path:nth-child(3),
     #tab-contact:checked ~ main .contact .doodle path:nth-child(3) {
-      animation-delay: 2.9s;
+      animation-delay: calc(var(--page-turn) + 1.7s);
     }
   }
 
@@ -1473,19 +1474,19 @@ img.project-image--contain {
 
   /* a different animation name per tab, so it plays again on every switch */
   /* "forwards" keeps the page hidden once it has landed, until the next turn */
-  #tab-projects:checked ~ main .flip-sheet { animation: page-turn-1 1.2s linear forwards; }
-  #tab-about:checked ~ main .flip-sheet    { animation: page-turn-2 1.2s linear forwards; }
-  #tab-contact:checked ~ main .flip-sheet  { animation: page-turn-3 1.2s linear forwards; }
+  #tab-projects:checked ~ main .flip-sheet { animation: page-turn-1 var(--page-turn) linear forwards; }
+  #tab-about:checked ~ main .flip-sheet    { animation: page-turn-2 var(--page-turn) linear forwards; }
+  #tab-contact:checked ~ main .flip-sheet  { animation: page-turn-3 var(--page-turn) linear forwards; }
 
-  #tab-projects:checked ~ main .flip-seg::after { animation: page-shade-1 1.2s linear forwards; }
-  #tab-about:checked ~ main .flip-seg::after    { animation: page-shade-2 1.2s linear forwards; }
-  #tab-contact:checked ~ main .flip-seg::after  { animation: page-shade-3 1.2s linear forwards; }
+  #tab-projects:checked ~ main .flip-seg::after { animation: page-shade-1 var(--page-turn) linear forwards; }
+  #tab-about:checked ~ main .flip-seg::after    { animation: page-shade-2 var(--page-turn) linear forwards; }
+  #tab-contact:checked ~ main .flip-seg::after  { animation: page-shade-3 var(--page-turn) linear forwards; }
 
   /* the bend: every joint between strips bends a little, so together the page curves.
      The outer edge trails behind as the page lifts, then catches up and the page lands flat. */
-  #tab-projects:checked ~ main .flip-seg .flip-seg { animation: page-bend-1 1.2s ease-in-out forwards; }
-  #tab-about:checked ~ main .flip-seg .flip-seg    { animation: page-bend-2 1.2s ease-in-out forwards; }
-  #tab-contact:checked ~ main .flip-seg .flip-seg  { animation: page-bend-3 1.2s ease-in-out forwards; }
+  #tab-projects:checked ~ main .flip-seg .flip-seg { animation: page-bend-1 var(--page-turn) ease-in-out forwards; }
+  #tab-about:checked ~ main .flip-seg .flip-seg    { animation: page-bend-2 var(--page-turn) ease-in-out forwards; }
+  #tab-contact:checked ~ main .flip-seg .flip-seg  { animation: page-bend-3 var(--page-turn) ease-in-out forwards; }
 
   @keyframes page-bend-1 {
     0%   { transform: rotateY(0deg); }
@@ -1583,28 +1584,6 @@ img.project-image--contain {
   transform: rotate(38deg);
 }
 
-/* ----- Stickers (5) ----- */
-.sticker {
-  position: absolute;
-  z-index: 2;
-  paint-order: stroke;
-  stroke: #fff;
-  stroke-width: 3.5;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 2px 2px rgba(70, 50, 105, 0.25));
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.4);
-}
-
-.sticker:hover {
-  transform: rotate(-10deg) scale(1.15);
-}
-
-.sticker--star    { top: 24px;    right: 96px; width: 34px; fill: #f6d36b; rotate: 12deg; }
-.sticker--heart   { bottom: 34px; left: 22px;  width: 30px; fill: #f4a7c0; rotate: -10deg; }
-.sticker--sparkle { top: 30px;    right: 74px; width: 34px; fill: #b9a2e6; rotate: 8deg; }
-.sticker--flower  { top: 30px;    right: 110px; width: 40px; fill: #9fd0e3; rotate: -6deg; }
-.sticker-center   { fill: #f6d36b; }
-
 /* ----- Doodles in the margins that draw themselves (6) ----- */
 .doodle {
   position: absolute;
@@ -1656,8 +1635,6 @@ img.project-image--contain {
   margin: 2px 0 0 18px;
 }
 
-.doodle--swirl { bottom: 34px; right: 44px; width: 72px; }
-.doodle--stars { bottom: 26px; right: 48px; width: 90px; }
 
 @keyframes fade-in {
   to { opacity: 1; }
@@ -1717,15 +1694,9 @@ img.project-image--contain {
 
 /* small screens: fewer decorations so nothing covers the content */
 @media (max-width: 900px) {
-  .doodle-note,
-  .doodle--swirl,
-  .doodle--stars {
+  .doodle-note {
     display: none;
   }
-
-  .sticker--star    { right: 64px; }
-  .sticker--sparkle { right: 40px; }
-  .sticker--flower  { right: 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1743,10 +1714,6 @@ img.project-image--contain {
   .doodle-text {
     animation: none;
     opacity: 1;
-  }
-
-  .sticker {
-    transition: none;
   }
 
   .flip-sheet {
