@@ -790,6 +790,12 @@ img.project-image--app {
 
 .project-image--top { object-position: top; } /* when cropped, keep the top */
 
+/* a little room between a section's text and the pictures or swatches after it */
+.project-prose + .palette,
+.project-prose + .gallery {
+  margin-top: 36px;
+}
+
 /* A brand palette: round swatches with a white ring, a name and the color code.
    Each <li> sets its color with style="--swatch: #..." */
 .palette {
