@@ -2177,3 +2177,84 @@ body.is-dragging-folder .drop-zone {
     opacity: 1;
   }
 }
+
+/* =====================================================================
+   Projects as taped polaroids.
+   Turned on by class="look-polaroid" on <html> in index.html:
+   remove that class to go back to the folders.
+   ===================================================================== */
+
+/* ----- Taped polaroids ----- */
+.look-polaroid .folder {
+  aspect-ratio: auto;
+  padding: 10px 10px 0;
+  background: #fff;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(70, 50, 105, 0.12), 0 14px 24px -14px rgba(70, 50, 105, 0.45);
+  transform: rotate(-2deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2), box-shadow 0.35s ease;
+}
+
+.look-polaroid .folder:nth-child(even) { transform: rotate(2.2deg); }
+.look-polaroid .folder:nth-child(3n)   { transform: rotate(-0.8deg); }
+
+.look-polaroid .folder::before { display: none; } /* no folder tab */
+
+/* the photo */
+.look-polaroid .folder-paper {
+  position: relative;
+  inset: auto;
+  height: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.look-polaroid .folder-paper .project-image {
+  height: auto;
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 0 1px rgba(84, 72, 106, 0.08);
+}
+
+.look-polaroid .folder-reveal {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* a strip of washi tape across the top edge of the polaroid */
+.look-polaroid .folder-paper::before {
+  top: -22px;
+  width: 70px;
+  margin-left: -35px;
+  height: 20px;
+}
+
+/* the white strip at the bottom, with the name written on it */
+.look-polaroid .folder-front {
+  position: static;
+  min-height: 0;
+  padding: 12px 4px 14px;
+  background: none;
+  box-shadow: none;
+}
+
+.look-polaroid .folder .project-title a::after {
+  top: 0;
+  height: auto;
+}
+
+/* hover: it straightens up and lifts a little off the page */
+.look-polaroid .folder:hover,
+.look-polaroid .folder:focus-within {
+  transform: translateY(-6px) rotate(0deg);
+  box-shadow: 0 1px 2px rgba(70, 50, 105, 0.12), 0 26px 34px -16px rgba(70, 50, 105, 0.5);
+}
+
+.look-polaroid .folder:hover .folder-paper,
+.look-polaroid .folder:focus-within .folder-paper,
+.look-polaroid .folder.is-dragging .folder-paper,
+.look-polaroid .folder.will-open .folder-paper {
+  transform: none;
+}
