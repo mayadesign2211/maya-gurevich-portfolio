@@ -192,7 +192,7 @@
   // Pull far enough and let go: the project opens. Let go sooner: the folder springs back.
   // A plain click still opens the project; on phones, dragging stays scrolling.
   const DRAG_STARTS_AT = 6;  // px of movement before it counts as a drag
-  const OPENS_AT = 90;       // px of pulling before letting go opens the project
+  const PULL_FULL_AT = 160;  // px of pulling until the sheet is all the way out
   let drag = null;
   let ignoreNextClick = false;
 
@@ -206,10 +206,39 @@
     if (localStorage.getItem(DRAGGED_KEY)) document.documentElement.classList.add('has-dragged-folder');
   } catch (error) { /* private mode: fine */ }
 
+  // the dashed tray that slides up while you drag: drop a folder on it to open the project
+  const dropZone = document.createElement('div');
+  dropZone.className = 'drop-zone';
+  dropZone.setAttribute('aria-hidden', 'true');
+  dropZone.innerHTML = '<span class="drop-zone-idle">drop it here to open</span><span class="drop-zone-hot">let go!</span>';
+  document.body.append(dropZone);
+
+  function overDropZone(x, y) {
+    const r = dropZone.getBoundingClientRect();
+    const slack = 24; // a little forgiving around the edges
+    return x > r.left - slack && x < r.right + slack && y > r.top - slack && y < r.bottom + slack;
+  }
+
+  // the folder swings like paper on a spring: fast moves tip it over, then it settles
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function swing() {
+    if (!drag || !drag.moving) return;
+    const target = Math.max(-18, Math.min(18, drag.speed * 9));
+    drag.spin += (target - drag.tilt) * 0.12; // spring pulls toward the target
+    drag.spin *= 0.8;                          // and friction calms it down
+    drag.tilt += drag.spin;
+    drag.speed *= 0.85;                        // a still hand means no lean
+    drag.folder.style.setProperty('--drag-tilt', drag.tilt.toFixed(2) + 'deg');
+    drag.frame = requestAnimationFrame(swing);
+  }
+
   document.querySelectorAll('.folder').forEach((folder) => {
     folder.addEventListener('pointerdown', (event) => {
       if (event.pointerType !== 'mouse' || event.button !== 0 || dialog.open) return;
-      drag = { folder, startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moving: false };
+      drag = {
+        folder, startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moving: false,
+        lastX: event.clientX, lastTime: event.timeStamp, speed: 0, tilt: 0, spin: 0, hot: false,
+      };
     });
     // no ghost image from the browser's own link/image dragging
     folder.addEventListener('dragstart', (event) => event.preventDefault());
@@ -227,26 +256,37 @@
       drag.folder.classList.remove('is-returning');
       drag.folder.classList.add('is-dragging');
       document.body.classList.add('is-dragging-folder');
+      if (!calm.matches) drag.frame = requestAnimationFrame(swing);
     }
+    // how fast the hand moves sideways (px per ms), smoothed
+    const dt = Math.max(event.timeStamp - drag.lastTime, 1);
+    drag.speed = drag.speed * 0.6 + ((event.clientX - drag.lastX) / dt) * 0.4;
+    drag.lastX = event.clientX;
+    drag.lastTime = event.timeStamp;
+
     const style = drag.folder.style;
     style.setProperty('--drag-x', drag.dx + 'px');
     style.setProperty('--drag-y', drag.dy + 'px');
-    style.setProperty('--drag-tilt', Math.max(-10, Math.min(10, drag.dx / 18)) + 'deg');
-    style.setProperty('--pull', Math.min(distance / OPENS_AT, 1));
-    drag.folder.classList.toggle('will-open', distance >= OPENS_AT);
+    style.setProperty('--pull', Math.min(distance / PULL_FULL_AT, 1));
+
+    drag.hot = overDropZone(event.clientX, event.clientY);
+    dropZone.classList.toggle('is-hot', drag.hot);
+    drag.folder.classList.toggle('will-open', drag.hot);
   });
 
-  window.addEventListener('pointerup', () => {
+  function endDrag() {
     if (!drag) return;
-    const { folder, moving, dx, dy } = drag;
+    const { folder, moving, hot, frame } = drag;
     drag = null;
     if (!moving) return; // just a click: the link opens the project as usual
+    cancelAnimationFrame(frame);
 
     document.body.classList.remove('is-dragging-folder');
+    dropZone.classList.remove('is-hot');
     ignoreNextClick = true; // the click that follows a drag shouldn't open anything by itself
     setTimeout(() => { ignoreNextClick = false; }, 0);
 
-    if (Math.hypot(dx, dy) >= OPENS_AT) {
+    if (hot) {
       const link = folder.querySelector('.project-title a');
       open(projectName(link.href), link, "push", folder.getBoundingClientRect()); // grows out of the folder where you let go
     }
@@ -256,7 +296,10 @@
     folder.classList.add('is-returning');
     ['--drag-x', '--drag-y', '--drag-tilt', '--pull'].forEach((name) => folder.style.removeProperty(name));
     setTimeout(() => folder.classList.remove('is-returning'), 600);
-  });
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
 
   document.addEventListener('click', (event) => {
     if (!ignoreNextClick) return;

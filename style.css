@@ -2038,6 +2038,7 @@ body.is-dragging-folder .folder {
 /* while dragging, the book doesn't trim the folder at its edges */
 body.is-dragging-folder .tab-pick ~ main {
   clip-path: none;
+  perspective: none; /* the page-turn 3D layer would keep the folder under the drop tray */
 }
 
 .folder.is-dragging {
@@ -2064,8 +2065,68 @@ body.is-dragging-folder .tab-pick ~ main {
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.25), box-shadow 0.45s ease;
 }
 
+/* the dashed tray that slides up from the bottom while you drag:
+   drop a folder on it to open the project */
+.drop-zone {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: min(320px, calc(100vw - 40px));
+  height: 104px;
+  border: 2.5px dashed rgba(115, 71, 168, 0.55);
+  border-radius: 20px;
+  background: rgba(254, 252, 255, 0.92);
+  box-shadow: 0 18px 40px -20px rgba(70, 50, 105, 0.45);
+  font-family: var(--hand);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 160%) rotate(-1.5deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.2), opacity 0.25s ease,
+    background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.drop-zone > span {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s ease, transform 0.2s ease;
+}
+
+.drop-zone-hot {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+body.is-dragging-folder .drop-zone {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(-1.5deg);
+}
+
+/* the folder is over it: it fills up and says "let go!" */
+.drop-zone.is-hot {
+  background: var(--lilac);
+  border-color: var(--accent);
+  border-style: solid;
+  transform: translate(-50%, 0) rotate(1deg) scale(1.06);
+}
+
+.drop-zone.is-hot .drop-zone-idle {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.drop-zone.is-hot .drop-zone-hot {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .folder.is-returning {
+  .folder.is-returning,
+  .drop-zone {
     transition: none;
   }
 }
