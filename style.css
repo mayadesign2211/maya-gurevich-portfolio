@@ -778,6 +778,14 @@ img.project-image--contain {
 .project-image--phone  { aspect-ratio: 9 / 16; }  /* app screens */
 .project-image--wide   { aspect-ratio: 3 / 2; }   /* mockup photos */
 
+/* a full phone screen (iPhone size, 390×844), with the phone's round corners;
+   a longer screen shows its top */
+img.project-image--app {
+  aspect-ratio: 390 / 844;
+  object-position: top;
+  border-radius: 16px;
+}
+
 .project-image--top { object-position: top; } /* when cropped, keep the top */
 
 /* A brand palette: round swatches with a white ring, a name and the color code.
