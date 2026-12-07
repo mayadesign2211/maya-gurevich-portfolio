@@ -780,6 +780,44 @@ img.project-image--contain {
 
 .project-image--top { object-position: top; } /* when cropped, keep the top */
 
+/* A brand palette: round swatches with a white ring, a name and the color code.
+   Each <li> sets its color with style="--swatch: #..." */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 28px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+
+.palette li::before {
+  content: "";
+  display: block;
+  width: min(100%, 96px);
+  aspect-ratio: 1;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 7px #fff, 0 0 0 8px rgba(84, 72, 106, 0.12), 0 12px 22px -10px rgba(70, 50, 105, 0.35);
+}
+
+.palette-name {
+  display: block;
+  font-family: var(--hand);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.palette code {
+  font-family: inherit;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
 /* One big image, centered */
 .gallery--one {
   grid-template-columns: minmax(0, 720px);
