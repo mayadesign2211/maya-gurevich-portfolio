@@ -2258,6 +2258,22 @@ body.is-dragging-folder .drop-zone {
   box-shadow: 0 1px 2px rgba(70, 50, 105, 0.12), 0 26px 34px -16px rgba(70, 50, 105, 0.5);
 }
 
+/* dragging: the polaroid follows the mouse (this has to win over the tilt and the hover above) */
+.look-polaroid .folder.folder.is-dragging {
+  transform: translate(var(--drag-x, 0), var(--drag-y, 0)) rotate(var(--drag-tilt, 0deg)) scale(1.06);
+  box-shadow: 0 1px 2px rgba(70, 50, 105, 0.12), 0 32px 40px -18px rgba(70, 50, 105, 0.55);
+  transition: box-shadow 0.2s ease;
+}
+
+/* over the drop tray: it lifts a little more, ready to open */
+.look-polaroid .folder.folder.will-open {
+  transform: translate(var(--drag-x, 0), var(--drag-y, 0)) rotate(var(--drag-tilt, 0deg)) scale(1.1);
+}
+
+.look-polaroid .folder.folder.is-returning {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.25), box-shadow 0.45s ease;
+}
+
 .look-polaroid .folder:hover .folder-paper,
 .look-polaroid .folder:focus-within .folder-paper,
 .look-polaroid .folder.is-dragging .folder-paper,
