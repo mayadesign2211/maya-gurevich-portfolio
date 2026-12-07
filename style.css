@@ -130,22 +130,25 @@ body {
   padding-left: calc(76px + var(--gutter));
 }
 
-/* Moving dots: a large dotted sheet, tilted, drifting right-to-left and upward forever.
-   It moves exactly one dot-spacing per cycle, so the loop is seamless.
+/* Moving grid: a large sheet of graph paper, tilted, drifting right-to-left and upward forever.
+   It moves exactly one square per cycle, so the loop is seamless.
    The sheet is a square centred on the band and wider than the screen, so after tilting
-   it still covers every corner, whether the band is tall (home) or thin (project pages). */
+   it still covers every corner, whether the band is tall (home) or thin (project pages).
+   (The class is still called hero-dots: it used to be dots.) */
 .hero-dots {
-  --dot-gap: 22px;
+  --dot-gap: 26px;   /* size of a square */
   --sheet: calc(100vw + 360px);
   position: absolute;
   left: 50%;
   top: 50%;
   width: var(--sheet);
   height: var(--sheet);
-  background-image: radial-gradient(rgba(84, 72, 106, 0.2) 1.5px, transparent 2px);
+  background-image:
+    linear-gradient(to right, rgba(115, 85, 170, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(115, 85, 170, 0.1) 1px, transparent 1px);
   background-size: var(--dot-gap) var(--dot-gap);
   transform: translate(-50%, -50%) rotate(18deg);
-  animation: dots-drift 1.8s linear infinite;
+  animation: dots-drift 4.2s linear infinite;
   pointer-events: none;
   will-change: transform;
 }
