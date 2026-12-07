@@ -75,36 +75,21 @@ body {
     0 30px 60px -24px rgba(90, 65, 140, 0.45);
 }
 
-/* Spiral rings down the left edge */
+/* No spiral: the page is bound on the left, so a soft shadow runs down the binding */
 .notebook::before {
-  content: "";
-  position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: -16px;
-  width: 44px;
-  background-image:
-    /* punched hole in the paper */
-    radial-gradient(circle at 34px 15px, rgba(49, 44, 59, 0.55) 0 4px, transparent 4.5px),
-    /* wire ring: a rounded loop wrapping the edge */
-    radial-gradient(ellipse 17px 4px at 17px 15px, var(--ring) 0 99%, transparent 100%);
-  background-size: 44px 30px, 44px 30px;
-  background-position: 0 0, 0 0;
-  background-repeat: repeat-y;
-  border-radius: 2px;
-  pointer-events: none;
-}
-
-/* Notebook margin line */
-.notebook::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--spiral-space) - 16px);
-  width: 2px;
-  background: rgba(150, 115, 210, 0.45);
+  left: 0;
+  width: 46px;
+  border-radius: 6px 0 0 6px;
+  background: linear-gradient(to right, rgba(84, 62, 120, 0.16), rgba(84, 62, 120, 0.05) 45%, transparent);
   pointer-events: none;
+}
+
+.notebook::after {
+  content: none;
 }
 
 /* Each section is a "page" of the notebook */
@@ -307,7 +292,7 @@ img.project-image--contain {
 
 /* ===== Projects as folders (home) ===== */
 .projects:has(.folder) {
-  /* two folders in each row (one on phones); 230px = folder size, change to resize */
+  /* two folders in each row (one on phones); 300px = folder size, change to resize */
   grid-template-columns: repeat(2, minmax(0, 230px));
   justify-content: center;
   gap: 48px 56px;
@@ -1014,16 +999,8 @@ img.project-image--contain {
   }
 
   .notebook::before {
-    left: -12px;
-    width: 30px;
-    background-size: 30px 26px, 30px 26px;
-    background-image:
-      radial-gradient(circle at 23px 13px, rgba(49, 44, 59, 0.55) 0 3px, transparent 3.5px),
-      radial-gradient(ellipse 12px 3px at 12px 13px, var(--ring) 0 99%, transparent 100%);
-  }
-
-  .notebook::after {
-    left: calc(var(--spiral-space) - 6px);
+    width: 28px;
+    border-radius: 4px 0 0 4px;
   }
 
   .page-number {
@@ -1139,43 +1116,877 @@ img.project-image--contain {
   }
 }
 
-/* ===== No notebook: the moving dots cover every page ===== */
-body {
-  background: var(--paper);
-}
+/* =========================================================
+   Hand-made touches (home): tabs, tape, stickers, doodles, marker
+   ========================================================= */
 
-/* the dots sit behind everything and stay put while the page scrolls */
-body > .hero-dots {
+/* ----- Tabs on the side of the notebook (3) ----- */
+/* hidden radio buttons; "fixed" keeps them always on screen,
+   so clicking a tab doesn't make the browser scroll up to find them */
+.tab-pick {
   position: fixed;
-  --sheet: calc(max(100vw, 100vh) * 1.5 + 360px);
-  z-index: 0;
+  top: 50%;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
-.site-header,
-.notebook {
-  position: relative;
-  z-index: 1;
-}
-
-.site-header {
-  overflow: visible;
-  background: none;
-  box-shadow: none;
-}
-
-.hero-inner {
-  padding-left: var(--gutter);
-}
-
-.notebook {
-  padding-left: 0;
-  background: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.notebook::before,
-.notebook::after,
-.page-number {
+.nb-tabs {
   display: none;
+}
+
+/* tabs need room beside the notebook, so they start from 1240px wide screens */
+@media (min-width: 1240px) {
+  /* tabs stick out of the notebook's right edge, with the words written straight across */
+  .nb-tabs {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    position: absolute;
+    top: 96px;
+    left: 100%;
+  }
+
+  .nb-tab {
+    display: block;
+    padding: 9px 16px 9px 14px;
+    border-radius: 0 16px 16px 0;
+    white-space: nowrap;
+    font-family: var(--hand);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: rgba(49, 44, 59, 0.72);
+    cursor: pointer;
+    box-shadow: 4px 5px 10px -6px rgba(90, 65, 140, 0.5);
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  }
+
+  a.nb-tab { text-decoration: none; }   /* the bookmark on project pages is a link */
+
+  .nb-tab--projects { background: #d8c8f1; }
+  .nb-tab--about    { background: #f6e0a6; }
+  .nb-tab--contact  { background: #c2e1ec; }
+
+  .nb-tab:hover {
+    transform: translateX(5px);
+  }
+
+  /* the open page's tab is white like the paper and sticks out a bit more */
+  #tab-projects:checked ~ .nb-tabs .nb-tab--projects,
+  #tab-about:checked ~ .nb-tabs .nb-tab--about,
+  #tab-contact:checked ~ .nb-tabs .nb-tab--contact {
+    background: var(--paper);
+    color: var(--accent);
+    transform: translateX(8px);
+  }
+
+  #tab-projects:focus-visible ~ .nb-tabs .nb-tab--projects,
+  #tab-about:focus-visible ~ .nb-tabs .nb-tab--about,
+  #tab-contact:focus-visible ~ .nb-tabs .nb-tab--contact {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* only the chosen page shows. All pages sit in the same spot, one on top of the other,
+     so the old page can stay on the left side until the turning page covers it. */
+  .tab-pick ~ main {
+    display: grid;
+    min-height: 560px;
+  }
+
+  .tab-pick ~ main .page {
+    grid-area: 1 / 1;
+    border-top: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* the page you're leaving: its right half goes at once (the new page is under the turning sheet),
+       its left half stays until the sheet lands on it */
+    clip-path: inset(-200px 50% -200px -200px);
+  }
+
+  #tab-projects:checked ~ main .sketchbook,
+  #tab-about:checked ~ main .about,
+  #tab-contact:checked ~ main .contact {
+    visibility: visible;
+    pointer-events: auto;
+    clip-path: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* the page you leave stays visible (left half) until the turning sheet has landed on it */
+    .tab-pick ~ main .page {
+      transition: visibility 0s 1.06s;
+    }
+
+    /* the new page: right half right away, left half only once the sheet has landed */
+    #tab-projects:checked ~ main .sketchbook,
+    #tab-about:checked ~ main .about,
+    #tab-contact:checked ~ main .contact {
+      transition: none;
+      animation: page-in 1.2s linear;
+    }
+
+    /* the hand-made touches draw again every time their page opens, after the turn */
+    /* (a page you're leaving keeps them fully drawn while it turns away) */
+    .tab-pick ~ main .page .highlight {
+      animation-name: none;
+      background-size: 100% 100%;
+    }
+
+    .tab-pick ~ main .page .doodle path {
+      animation-name: none;
+      stroke-dashoffset: 0;
+    }
+
+    .tab-pick ~ main .page .doodle-text {
+      animation-name: none;
+      opacity: 1;
+    }
+
+    #tab-projects:checked ~ main .sketchbook .highlight,
+    #tab-about:checked ~ main .about .highlight,
+    #tab-contact:checked ~ main .contact .highlight {
+      animation-name: highlight-swipe;
+      animation-delay: 1.15s;
+      background-size: 0% 100%;
+    }
+
+    #tab-projects:checked ~ main .sketchbook .doodle-text {
+      animation-name: fade-in;
+      animation-delay: 1.1s;
+      opacity: 0;
+    }
+
+    #tab-projects:checked ~ main .sketchbook .doodle path,
+    #tab-about:checked ~ main .about .doodle path,
+    #tab-contact:checked ~ main .contact .doodle path {
+      animation-name: draw-line;
+      animation-delay: 1.4s;
+      stroke-dashoffset: 1;
+    }
+
+    #tab-projects:checked ~ main .sketchbook .doodle path:nth-child(2),
+    #tab-about:checked ~ main .about .doodle path:nth-child(2),
+    #tab-contact:checked ~ main .contact .doodle path:nth-child(2) {
+      animation-delay: 2.5s;
+    }
+
+    #tab-projects:checked ~ main .sketchbook .doodle path:nth-child(3),
+    #tab-about:checked ~ main .about .doodle path:nth-child(3),
+    #tab-contact:checked ~ main .contact .doodle path:nth-child(3) {
+      animation-delay: 2.9s;
+    }
+  }
+
+  @keyframes page-in {
+    0%, 87.9% { clip-path: inset(-200px -200px -200px 50%); }
+    88%, 100% { clip-path: inset(-200px); }
+  }
+
+  /* ----- Open book: two pages side by side, with the spine down the middle ----- */
+  .notebook:has(.tab-pick),
+  .notebook.book {
+    --spine: 120px;               /* empty room around the spine, so nothing sits in the fold */
+    max-width: min(1120px, 100vw - 280px);   /* leaves room for the tabs on the right */
+    padding-left: 0;
+    border-radius: 10px;
+    box-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.04),
+      -6px 6px 0 -1px #ede7f5,          /* page edges peeking out on both sides */
+      -6px 6px 0 0 rgba(84, 62, 120, 0.08),
+      6px 6px 0 -1px #ede7f5,
+      6px 6px 0 0 rgba(84, 62, 120, 0.08),
+      0 30px 60px -24px rgba(90, 65, 140, 0.45);
+  }
+
+  /* the fold: a soft shadow on both sides of the middle */
+  .notebook:has(.tab-pick)::before,
+  .notebook.book::before {
+    left: calc(50% - 60px);
+    width: 120px;
+    border-radius: 0;
+    z-index: 6;
+    background: linear-gradient(to right,
+      transparent,
+      rgba(84, 62, 120, 0.05) 30%,
+      rgba(84, 62, 120, 0.2) 49%,
+      rgba(84, 62, 120, 0.26) 50%,
+      rgba(84, 62, 120, 0.2) 51%,
+      rgba(84, 62, 120, 0.05) 70%,
+      transparent);
+  }
+
+  /* the name and intro line up with the text on the book's left page */
+  body:has(.tab-pick) .hero-inner,
+  body:has(.notebook.book) .hero-inner {
+    max-width: min(1120px, 100vw - 280px);
+    padding-left: 56px;
+  }
+
+  .notebook:has(.tab-pick) .site-footer,
+  .notebook.book .site-footer {
+    border-top: 0;
+    padding: 0 56px 24px;
+  }
+
+  /* every page uses two columns: left page | spine | right page */
+  .tab-pick ~ main .sketchbook,
+  .tab-pick ~ main .about,
+  .tab-pick ~ main .contact {
+    padding: 48px 56px 40px;
+  }
+
+  /* projects: two folders on each page, then one more centered on each page */
+  .tab-pick ~ main .sketchbook-title span:last-child {
+    display: block;
+    font-size: 0.7em;
+  }
+
+  .tab-pick ~ main .projects:has(.folder) {
+    grid-template-columns: repeat(2, minmax(0, 200px)) minmax(var(--spine), 1fr) repeat(2, minmax(0, 200px));
+    justify-content: center;
+    gap: 40px 28px;
+  }
+
+  .tab-pick ~ main .projects .folder:nth-child(1) { grid-area: 1 / 1; }
+  .tab-pick ~ main .projects .folder:nth-child(2) { grid-area: 1 / 2; }
+  .tab-pick ~ main .projects .folder:nth-child(3) { grid-area: 1 / 4; }
+  .tab-pick ~ main .projects .folder:nth-child(4) { grid-area: 1 / 5; }
+  .tab-pick ~ main .projects .folder:nth-child(5),
+  .tab-pick ~ main .projects .folder:nth-child(6) {
+    width: calc(50% - 14px);
+    justify-self: center;
+  }
+  .tab-pick ~ main .projects .folder:nth-child(5) { grid-area: 2 / 1 / 3 / 3; }
+  .tab-pick ~ main .projects .folder:nth-child(6) { grid-area: 2 / 4 / 3 / 6; }
+
+  /* about: photo on the left page, text on the right page */
+  .tab-pick ~ main .about {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--spine);
+  }
+
+  .tab-pick ~ main .about-photo {
+    width: min(100%, 300px);
+    justify-self: center;
+  }
+
+  /* contact: hello on the left page, the links on the right page */
+  .tab-pick ~ main .contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--spine);
+    align-content: center;
+    min-height: 420px;
+  }
+
+  .tab-pick ~ main .contact-title,
+  .tab-pick ~ main .contact-text {
+    grid-column: 1;
+  }
+
+  .tab-pick ~ main .contact-links {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: center;
+  }
+
+  /* ----- Page turn: like a real book, the right page lifts at the spine,
+     curves over and lays down on the left page ----- */
+  .tab-pick ~ main {
+    position: relative;
+    perspective: 3400px;
+    /* the turning page may bulge a little above and below the book */
+    clip-path: inset(-90px -20px);
+  }
+
+  /* the sheet is the right-hand page, and turns around the spine */
+  .flip-sheet {
+    position: absolute;
+    inset: 0 0 0 50%;
+    z-index: 5;
+    transform-origin: 0 50%;     /* the spine */
+    /* a faint hint of what's printed on the page (title, two pictures, a few lines of text),
+       so the turning sheet isn't a blank white page */
+    --ghost: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 560' preserveAspectRatio='none'%3E%3Cg fill='rgb(150,115,210)' fill-opacity='.16'%3E%3Crect x='60' y='58' width='190' height='22' rx='11'/%3E%3Crect x='60' y='92' width='120' height='10' rx='5'/%3E%3Crect x='60' y='150' width='196' height='156' rx='12'/%3E%3Crect x='290' y='150' width='196' height='156' rx='12'/%3E%3Crect x='60' y='344' width='400' height='8' rx='4'/%3E%3Crect x='60' y='366' width='420' height='8' rx='4'/%3E%3Crect x='60' y='388' width='360' height='8' rx='4'/%3E%3Crect x='60' y='410' width='240' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E");
+    transform-style: preserve-3d;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 8 strips, each hanging off the right edge of the one before, so the page can curve */
+  .flip-seg {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% - 1px);      /* 1px overlap hides the seams */
+    width: calc(100% + 1px);
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    /* each strip shows its own slice of the hint picture, so together they make one page */
+    background: var(--ghost) var(--gx, 0%) 0 / 800% 100% no-repeat, var(--seg-tint, none);
+    background-color: var(--paper);
+  }
+
+  /* first strip: starts at the spine, a little shaded from the fold */
+  .flip-sheet > .flip-seg {
+    left: 0;
+    width: 12.5%;
+    --seg-tint: linear-gradient(to right, rgba(84, 62, 120, 0.14), transparent 70%);
+  }
+
+  /* (the strips sit inside each other, so stop the fold shading from passing down to the rest) */
+  .flip-sheet > .flip-seg > .flip-seg {
+    --seg-tint: none;
+  }
+
+  /* last strip: the page's rounded outer edge, a little shadow at the edge */
+  .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg {
+    border-radius: 0 10px 10px 0;
+    --seg-tint: linear-gradient(to left, rgba(90, 65, 140, 0.14), transparent 60%);
+  }
+
+  /* darker as it turns away from the light; each strip a bit darker than the last,
+     so the curve reads like light running over a bent page */
+  .flip-seg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to right, rgba(60, 40, 90, var(--shade-a, 0.06)), rgba(60, 40, 90, var(--shade-b, 0.1)));
+    opacity: 0;
+  }
+
+  .flip-sheet > .flip-seg                                         { --shade-a: 0.02; --shade-b: 0.05; --gx: 0%; }
+  .flip-sheet > .flip-seg > .flip-seg                             { --shade-a: 0.05; --shade-b: 0.08; --gx: 14.2857%; }
+  .flip-sheet > .flip-seg > .flip-seg > .flip-seg                 { --shade-a: 0.08; --shade-b: 0.12; --gx: 28.5714%; }
+  .flip-sheet > .flip-seg > .flip-seg > .flip-seg > .flip-seg     { --shade-a: 0.12; --shade-b: 0.17; --gx: 42.8571%; }
+  .flip-sheet > .flip-seg > .flip-seg > .flip-seg > .flip-seg > .flip-seg                         { --shade-a: 0.17; --shade-b: 0.23; --gx: 57.1429%; }
+  .flip-sheet > .flip-seg > .flip-seg > .flip-seg > .flip-seg > .flip-seg > .flip-seg             { --shade-a: 0.23; --shade-b: 0.3; --gx: 71.4286%; }
+  .flip-sheet > .flip-seg > .flip-seg > .flip-seg > .flip-seg > .flip-seg > .flip-seg > .flip-seg { --shade-a: 0.3; --shade-b: 0.36; --gx: 85.7143%; }
+  .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg .flip-seg                 { --shade-a: 0.36; --shade-b: 0.42; --gx: 100%; }
+
+  /* a different animation name per tab, so it plays again on every switch */
+  /* "forwards" keeps the page hidden once it has landed, until the next turn */
+  #tab-projects:checked ~ main .flip-sheet { animation: page-turn-1 1.2s linear forwards; }
+  #tab-about:checked ~ main .flip-sheet    { animation: page-turn-2 1.2s linear forwards; }
+  #tab-contact:checked ~ main .flip-sheet  { animation: page-turn-3 1.2s linear forwards; }
+
+  #tab-projects:checked ~ main .flip-seg::after { animation: page-shade-1 1.2s linear forwards; }
+  #tab-about:checked ~ main .flip-seg::after    { animation: page-shade-2 1.2s linear forwards; }
+  #tab-contact:checked ~ main .flip-seg::after  { animation: page-shade-3 1.2s linear forwards; }
+
+  /* the bend: every joint between strips bends a little, so together the page curves.
+     The outer edge trails behind as the page lifts, then catches up and the page lands flat. */
+  #tab-projects:checked ~ main .flip-seg .flip-seg { animation: page-bend-1 1.2s ease-in-out forwards; }
+  #tab-about:checked ~ main .flip-seg .flip-seg    { animation: page-bend-2 1.2s ease-in-out forwards; }
+  #tab-contact:checked ~ main .flip-seg .flip-seg  { animation: page-bend-3 1.2s ease-in-out forwards; }
+
+  @keyframes page-bend-1 {
+    0%   { transform: rotateY(0deg); }
+    22%  { transform: rotateY(10deg); }
+    60%  { transform: rotateY(-8deg); }
+    88%  { transform: rotateY(-2deg); }
+    100% { transform: rotateY(0deg); }
+  }
+  @keyframes page-bend-2 {
+    0%   { transform: rotateY(0deg); }
+    22%  { transform: rotateY(10deg); }
+    60%  { transform: rotateY(-8deg); }
+    88%  { transform: rotateY(-2deg); }
+    100% { transform: rotateY(0deg); }
+  }
+  @keyframes page-bend-3 {
+    0%   { transform: rotateY(0deg); }
+    22%  { transform: rotateY(10deg); }
+    60%  { transform: rotateY(-8deg); }
+    88%  { transform: rotateY(-2deg); }
+    100% { transform: rotateY(0deg); }
+  }
+
+  /* lifts at the spine, turns all the way over, lays down on the left page and melts into it */
+  @keyframes page-turn-1 {
+    0%   { opacity: 1; transform: rotateY(0deg);    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+    88%  { opacity: 1; transform: rotateY(-179deg); }
+    100% { opacity: 0; transform: rotateY(-180deg); }
+  }
+  @keyframes page-turn-2 {
+    0%   { opacity: 1; transform: rotateY(0deg);    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+    88%  { opacity: 1; transform: rotateY(-179deg); }
+    100% { opacity: 0; transform: rotateY(-180deg); }
+  }
+  @keyframes page-turn-3 {
+    0%   { opacity: 1; transform: rotateY(0deg);    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+    88%  { opacity: 1; transform: rotateY(-179deg); }
+    100% { opacity: 0; transform: rotateY(-180deg); }
+  }
+
+  /* light on the front, darker edge-on, light again as it lies down on the left page */
+  @keyframes page-shade-1 { 0% { opacity: 0; } 45% { opacity: 0.8; } 100% { opacity: 0.1; } }
+  @keyframes page-shade-2 { 0% { opacity: 0; } 45% { opacity: 0.8; } 100% { opacity: 0.1; } }
+  @keyframes page-shade-3 { 0% { opacity: 0; } 45% { opacity: 0.8; } 100% { opacity: 0.1; } }
+
+  /* ===== Project pages as an open book (book.js groups the sections into spreads) ===== */
+  .book main {
+    display: grid;
+    position: relative;
+    perspective: 3400px;
+    clip-path: inset(-90px -20px);
+  }
+
+  /* every spread sits in the same spot; only the current one shows */
+  .book .spread {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--spine);
+    align-content: start;
+    padding: 48px 56px 72px;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .book .spread.is-current {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* while a page turns: the spread you leave keeps one side until the sheet covers it,
+     the new spread shows only the side the sheet has uncovered */
+  .book .spread.keep-left,
+  .book .spread.show-left {
+    visibility: visible;
+    clip-path: inset(-200px 50% -200px -200px);
+  }
+
+  .book .spread.keep-right,
+  .book .spread.show-right {
+    visibility: visible;
+    clip-path: inset(-200px -200px -200px 50%);
+  }
+
+  .book .spread.keep-left,
+  .book .spread.keep-right {
+    pointer-events: none;
+  }
+
+  /* the intro spread: picture on the left page, title and facts on the right */
+  .book .spread--hero {
+    display: block;
+    padding: 0 0 40px;
+  }
+
+  .book .spread--hero > .project-hero.page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--spine);
+    padding: 56px 56px 32px;
+  }
+
+  .book .project-hero-photo {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+
+  .book .project-page-title {
+    font-size: clamp(2.75rem, 4.4vw, 4rem);
+  }
+
+  /* each section fills one page */
+  .book .spread > .page {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .book .spread .section-title {
+    font-size: 2.375rem;
+    margin-bottom: 22px;
+  }
+
+  /* two pictures in a row on a page (tall posters: three) */
+  .book .spread .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 22px;
+  }
+
+  .book .spread .gallery:has(.project-image--poster) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+
+  .book .spread .gallery figcaption.project-title,
+  .book .spread .gallery figcaption .project-title {
+    font-size: 1.25rem;
+  }
+
+  .book .spread .gallery--one {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book .spread .gallery--one.gallery--small {
+    grid-template-columns: minmax(0, 300px);
+  }
+
+  .book .spread .record {
+    max-width: 290px;
+  }
+
+  /* links to the other projects: across the bottom of the last spread */
+  .book .spread > .project-nav {
+    grid-column: 1 / -1;
+    padding: 40px 0 0;
+  }
+
+  /* a last spread with only a left page: a little sign-off on the right page */
+  .book .spread--half::after {
+    content: "the end ♡";
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    font-family: var(--hand);
+    font-size: 2.25rem;
+    color: var(--muted);
+    opacity: 0.55;
+    transform: rotate(-4deg);
+  }
+
+  /* ----- Folded page corners: click to turn ----- */
+  .book .page-corner {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    z-index: 7;
+    width: 110px;
+    height: 100px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .book .page-corner[hidden] {
+    display: none;
+  }
+
+  .page-corner--next { right: 0; }
+  .page-corner--prev { left: 0; }
+
+  /* the folded-over corner of the paper */
+  .page-corner::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 46px;
+    height: 46px;
+    filter: drop-shadow(-3px -3px 4px rgba(84, 62, 120, 0.22));
+    transition: width 0.25s ease, height 0.25s ease;
+  }
+
+  .page-corner--next::before {
+    right: 0;
+    border-radius: 0 0 10px 0;
+    background: linear-gradient(to top left, var(--lilac-mist) 50%, #e8def6 50%);
+  }
+
+  .page-corner--prev::before {
+    left: 0;
+    border-radius: 0 0 0 10px;
+    background: linear-gradient(to top right, var(--lilac-mist) 50%, #e8def6 50%);
+  }
+
+  .page-corner:hover::before,
+  .page-corner:focus-visible::before {
+    width: 62px;
+    height: 62px;
+  }
+
+  .page-corner-text {
+    position: absolute;
+    bottom: 54px;
+    font-family: var(--hand);
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+    transition: transform 0.25s ease;
+  }
+
+  .page-corner--next .page-corner-text { right: 18px; }
+  .page-corner--prev .page-corner-text { left: 18px; }
+
+  .page-corner--next:hover .page-corner-text { transform: translateX(4px); }
+  .page-corner--prev:hover .page-corner-text { transform: translateX(-4px); }
+
+  .page-corner:focus-visible {
+    outline: none;
+  }
+
+  .page-corner:focus-visible .page-corner-text {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ----- The turning sheet on project pages ----- */
+  .flip-sheet.turn-next { animation: page-turn-1 1.2s linear forwards; }
+  .flip-sheet.turn-prev { animation: book-turn-back 1.2s linear forwards; }
+
+  .flip-sheet.turn-next .flip-seg::after,
+  .flip-sheet.turn-prev .flip-seg::after { animation: page-shade-1 1.2s linear forwards; }
+
+  .flip-sheet.turn-next .flip-seg .flip-seg { animation: page-bend-1 1.2s ease-in-out forwards; }
+  .flip-sheet.turn-prev .flip-seg .flip-seg { animation: book-bend-back 1.2s ease-in-out forwards; }
+
+  /* turning back: the left page lifts and lays down on the right */
+  @keyframes book-turn-back {
+    0%   { opacity: 1; transform: rotateY(-180deg); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
+    88%  { opacity: 1; transform: rotateY(-1deg); }
+    100% { opacity: 0; transform: rotateY(0deg); }
+  }
+
+  @keyframes book-bend-back {
+    0%   { transform: rotateY(0deg); }
+    22%  { transform: rotateY(-10deg); }
+    60%  { transform: rotateY(8deg); }
+    88%  { transform: rotateY(2deg); }
+    100% { transform: rotateY(0deg); }
+  }
+}
+
+/* project pages: the spreads only matter on big screens; elsewhere the sections simply scroll */
+.spread {
+  display: contents;
+}
+
+.page-corner {
+  display: none;
+}
+
+/* moving between the home page and a project page fades softly instead of flashing */
+@view-transition {
+  navigation: auto;
+}
+
+/* ----- Washi tape (5) ----- */
+.folder-paper::before,
+.about-photo::before,
+.about-photo::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  height: 16px;
+  background: var(--tape-lilac);
+  /* torn ends */
+  clip-path: polygon(0 12%, 4% 0, 50% 6%, 96% 0, 100% 14%, 97% 50%, 100% 88%, 95% 100%, 50% 94%, 5% 100%, 0 86%, 3% 50%);
+  pointer-events: none;
+}
+
+.folder-paper::before {
+  top: -9px;
+  left: 50%;
+  width: 54px;
+  margin-left: -27px;
+  transform: rotate(-4deg);
+}
+
+.folder:nth-child(3n + 2) .folder-paper::before { background: var(--tape-yellow); transform: rotate(3deg); }
+.folder:nth-child(3n + 3) .folder-paper::before { background: var(--tape-blue);   transform: rotate(-2deg); }
+
+.about-photo {
+  position: relative;
+}
+
+.about-photo::before {
+  top: 4px;
+  left: -18px;
+  width: 78px;
+  background: var(--tape-yellow);
+  transform: rotate(-38deg);
+}
+
+.about-photo::after {
+  top: 4px;
+  right: -18px;
+  width: 78px;
+  background: var(--tape-blue);
+  transform: rotate(38deg);
+}
+
+/* ----- Stickers (5) ----- */
+.sticker {
+  position: absolute;
+  z-index: 2;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(70, 50, 105, 0.25));
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+}
+
+.sticker:hover {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+.sticker--star    { top: 24px;    right: 96px; width: 34px; fill: #f6d36b; rotate: 12deg; }
+.sticker--heart   { bottom: 34px; left: 22px;  width: 30px; fill: #f4a7c0; rotate: -10deg; }
+.sticker--sparkle { top: 30px;    right: 74px; width: 34px; fill: #b9a2e6; rotate: 8deg; }
+.sticker--flower  { top: 30px;    right: 110px; width: 40px; fill: #9fd0e3; rotate: -6deg; }
+.sticker-center   { fill: #f6d36b; }
+
+/* ----- Doodles in the margins that draw themselves (6) ----- */
+.doodle {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(115, 71, 168, 0.75);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.doodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1.3s 0.5s ease-out forwards;
+}
+
+.doodle path:nth-child(2) { animation-delay: 1.6s; animation-duration: 0.5s; }
+.doodle path:nth-child(3) { animation-delay: 2s;   animation-duration: 0.5s; }
+
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+
+.doodle-note {
+  position: absolute;
+  top: 20px;
+  right: 150px;
+  width: 110px;
+  pointer-events: none;
+}
+
+.doodle-text {
+  display: block;
+  font-family: var(--hand);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--accent);
+  transform: rotate(-8deg);
+  opacity: 0;
+  animation: fade-in 0.6s 0.2s ease-out forwards;
+}
+
+.doodle--arrow {
+  position: relative;
+  display: block;
+  width: 64px;
+  margin: 2px 0 0 18px;
+}
+
+.doodle--swirl { bottom: 34px; right: 44px; width: 72px; }
+.doodle--stars { bottom: 26px; right: 48px; width: 90px; }
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+/* ----- Marker circle and highlighter (7) ----- */
+.marker {
+  position: relative;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.marker-circle {
+  position: absolute;
+  left: -14%;
+  top: -34%;
+  width: 128%;
+  height: 168%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.marker-circle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1s 0.7s ease-out forwards;
+}
+
+.highlight {
+  padding: 0 0.12em;
+  background-image: linear-gradient(transparent 52%, rgba(247, 214, 120, 0.65) 52%, rgba(247, 214, 120, 0.65) 90%, transparent 90%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: highlight-swipe 0.8s 0.4s ease-out forwards;
+}
+
+.highlight--pink { background-image: linear-gradient(transparent 52%, rgba(244, 167, 192, 0.5) 52%, rgba(244, 167, 192, 0.5) 90%, transparent 90%); }
+.highlight--blue { background-image: linear-gradient(transparent 52%, rgba(140, 200, 220, 0.55) 52%, rgba(140, 200, 220, 0.55) 90%, transparent 90%); }
+
+@keyframes highlight-swipe {
+  to { background-size: 100% 100%; }
+}
+
+/* the title's grey "— selected projects" style shouldn't hit the highlight */
+.sketchbook-title .highlight {
+  display: inline;
+  font-size: inherit;
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* small screens: fewer decorations so nothing covers the content */
+@media (max-width: 900px) {
+  .doodle-note,
+  .doodle--swirl,
+  .doodle--stars {
+    display: none;
+  }
+
+  .sticker--star    { right: 64px; }
+  .sticker--sparkle { right: 40px; }
+  .sticker--flower  { right: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle path,
+  .marker-circle path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .highlight {
+    animation: none;
+    background-size: 100% 100%;
+  }
+
+  .doodle-text {
+    animation: none;
+    opacity: 1;
+  }
+
+  .sticker {
+    transition: none;
+  }
+
+  .flip-sheet {
+    display: none;
+  }
 }

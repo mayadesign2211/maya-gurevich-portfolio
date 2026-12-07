@@ -10,29 +10,47 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Notebook dots drifting diagonally, right to left, in an endless loop, behind the whole page -->
-  <div class="hero-dots" aria-hidden="true"></div>
-
-  <!-- ===== Top: name + logo ===== -->
+  <!-- ===== Top: name + logo on moving dots (above the notebook) ===== -->
   <header class="site-header">
+    <!-- Notebook dots drifting diagonally, right to left, in an endless loop -->
+    <div class="hero-dots" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="brand">
         <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
         <div class="logo logo--placeholder" aria-hidden="true">logo</div>
         <h1 class="name">Maya</h1>
       </div>
-      <p class="intro">I'm a designer creating clear, thoughtful visual identities, editorial layouts and digital experiences.</p>
+      <p class="intro">I'm a <span class="marker">designer<svg class="marker-circle" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M104 7C46 3 7 15 8 31C9 49 68 56 120 54C170 52 197 41 193 25C189 9 142 2 76 9"/></svg></span> creating clear, thoughtful visual identities, editorial layouts and digital experiences.</p>
     </div>
   </header>
 
   <div class="notebook">
+  <!-- Tabs on the side of the notebook (big screens): switch pages without scrolling -->
+  <input class="tab-pick" type="radio" name="page" id="tab-projects" aria-label="Projects" checked>
+  <input class="tab-pick" type="radio" name="page" id="tab-about" aria-label="About me">
+  <input class="tab-pick" type="radio" name="page" id="tab-contact" aria-label="Contact">
+  <nav class="nb-tabs" aria-hidden="true">
+    <label class="nb-tab nb-tab--projects" for="tab-projects">projects</label>
+    <label class="nb-tab nb-tab--about" for="tab-about">about me</label>
+    <label class="nb-tab nb-tab--contact" for="tab-contact">contact</label>
+  </nav>
 
   <main>
+    <!-- A blank sheet that turns over like a real page whenever you switch tabs.
+         It's made of 8 joined strips, each bending a little, so the page curves. -->
+    <div class="flip-sheet" aria-hidden="true"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"></div></div></div></div></div></div></div></div></div>
     <!-- ===== Projects as a sketchbook ===== -->
     <section class="sketchbook page" aria-labelledby="sketchbook-title">
       <span class="page-number" aria-hidden="true">p. 1</span>
+      <!-- Stickers (5) and margin doodles that draw themselves (6). Replace with your own drawings later. -->
+      <svg class="sticker sticker--star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.6 11.4 1-8.7 7.6 2.6 11.3L20 27.6l-9.9 5.9 2.6-11.3L4 14.6l11.4-1z"/></svg>
+      <svg class="sticker sticker--heart" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34C8 26 3 19 5 12c2-6 10-7 15-1 5-6 13-5 15 1 2 7-3 14-15 22z"/></svg>
+      <div class="doodle-note" aria-hidden="true">
+        <span class="doodle-text">pick one!</span>
+        <svg class="doodle doodle--arrow" viewBox="0 0 120 90"><path pathLength="1" d="M8 12C52 0 96 22 74 46S36 70 62 84"/><path pathLength="1" d="M50 80l12 4 4-12"/></svg>
+      </div>
       <div class="sketchbook-page">
-        <h2 class="sketchbook-title" id="sketchbook-title">my sketchbook <span>— selected projects</span></h2>
+        <h2 class="sketchbook-title" id="sketchbook-title"><span class="highlight">my sketchbook</span> <span>— selected projects</span></h2>
 
         <!-- Each project is a folder: the image is a sheet tucked inside, the title is on the front flap.
              The whole folder links to the project's page. -->
@@ -118,13 +136,15 @@
     <!-- ===== About: photo + short text + tools ===== -->
     <section class="about page" aria-labelledby="about-title">
       <span class="page-number" aria-hidden="true">p. 2</span>
+      <svg class="sticker sticker--sparkle" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2c1.2 9 4.5 13.6 16 18-11.5 4.4-14.8 9-16 18-1.2-9-4.5-13.6-16-18 11.5-4.4 14.8-9 16-18z"/></svg>
+      <svg class="doodle doodle--swirl" viewBox="0 0 70 50" aria-hidden="true"><path pathLength="1" d="M4 40C10 12 30 4 36 18S20 36 24 26 44 6 66 12"/></svg>
       <figure class="about-photo">
         <!-- Photo placeholder: replace with <img src="images/maya.jpg" alt="Maya Gurevich"> -->
         <div class="about-photo-placeholder" role="img" aria-label="Photo of Maya placeholder"></div>
       </figure>
 
       <div class="about-text">
-        <h2 class="about-title" id="about-title">hi, I'm Maya!</h2>
+        <h2 class="about-title" id="about-title"><span class="highlight highlight--pink">hi, I'm Maya!</span></h2>
         <!-- Placeholder text: replace with your own -->
         <p>I'm a graphic designer who loves building brands, and drawing is my favorite way to start: in a sketchbook or in Procreate. When I'm not designing, I'm probably doodling.</p>
 
@@ -186,7 +206,9 @@
     <!-- ===== Contact: email + LinkedIn ===== -->
     <section class="contact page" aria-labelledby="contact-title">
       <span class="page-number" aria-hidden="true">p. 3</span>
-      <h2 class="contact-title" id="contact-title">let's talk!</h2>
+      <svg class="sticker sticker--flower" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 15c-2-7 0-12 0-12s2 5 0 12c4-6 9-8 9-8s-2 6-7 10c7-1 11 2 11 2s-5 2-11 1c6 3 7 9 7 9s-5-2-9-7c1 7-1 12-1 12s-2-5-1-12c-4 5-9 7-9 7s1-6 7-9c-6 1-11-1-11-1s4-3 11-2c-5-4-7-10-7-10s5 2 9 8z"/><circle cx="20" cy="20" r="4" class="sticker-center"/></svg>
+      <svg class="doodle doodle--stars" viewBox="0 0 90 60" aria-hidden="true"><path pathLength="1" d="M20 6l3 9 9 1-7 6 2 9-7-5-8 5 2-9-7-6 9-1z"/><path pathLength="1" d="M66 30l2 6 6 1-5 4 1 6-4-3-5 3 1-6-4-4 6-1z"/><path pathLength="1" d="M44 48c2-3 6-3 8 0"/></svg>
+      <h2 class="contact-title" id="contact-title"><span class="highlight highlight--blue">let's talk!</span></h2>
       <p class="contact-text">Have a project in mind, or just want to say hi? I'd love to hear from you.</p>
 
       <ul class="contact-links">
