@@ -1166,8 +1166,6 @@ img.project-image--contain {
     transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
   }
 
-  a.nb-tab { text-decoration: none; }   /* the bookmark on project pages is a link */
-
   .nb-tab--projects { background: #d8c8f1; }
   .nb-tab--about    { background: #f6e0a6; }
   .nb-tab--contact  { background: #c2e1ec; }
@@ -1289,8 +1287,7 @@ img.project-image--contain {
   }
 
   /* ----- Open book: two pages side by side, with the spine down the middle ----- */
-  .notebook:has(.tab-pick),
-  .notebook.book {
+  .notebook:has(.tab-pick) {
     --spine: 120px;               /* empty room around the spine, so nothing sits in the fold */
     max-width: min(1120px, 100vw - 280px);   /* leaves room for the tabs on the right */
     padding-left: 0;
@@ -1305,8 +1302,7 @@ img.project-image--contain {
   }
 
   /* the fold: a soft shadow on both sides of the middle */
-  .notebook:has(.tab-pick)::before,
-  .notebook.book::before {
+  .notebook:has(.tab-pick)::before {
     left: calc(50% - 60px);
     width: 120px;
     border-radius: 0;
@@ -1322,14 +1318,12 @@ img.project-image--contain {
   }
 
   /* the name and intro line up with the text on the book's left page */
-  body:has(.tab-pick) .hero-inner,
-  body:has(.notebook.book) .hero-inner {
+  body:has(.tab-pick) .hero-inner {
     max-width: min(1120px, 100vw - 280px);
     padding-left: 56px;
   }
 
-  .notebook:has(.tab-pick) .site-footer,
-  .notebook.book .site-footer {
+  .notebook:has(.tab-pick) .site-footer {
     border-top: 0;
     padding: 0 56px 24px;
   }
@@ -1533,244 +1527,9 @@ img.project-image--contain {
   @keyframes page-shade-2 { 0% { opacity: 0; } 45% { opacity: 0.8; } 100% { opacity: 0.1; } }
   @keyframes page-shade-3 { 0% { opacity: 0; } 45% { opacity: 0.8; } 100% { opacity: 0.1; } }
 
-  /* ===== Project pages as an open book (book.js groups the sections into spreads) ===== */
-  .book main {
-    display: grid;
-    position: relative;
-    perspective: 3400px;
-    clip-path: inset(-90px -20px);
-  }
-
-  /* every spread sits in the same spot; only the current one shows */
-  .book .spread {
-    grid-area: 1 / 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--spine);
-    align-content: start;
-    padding: 48px 56px 72px;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .book .spread.is-current {
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  /* while a page turns: the spread you leave keeps one side until the sheet covers it,
-     the new spread shows only the side the sheet has uncovered */
-  .book .spread.keep-left,
-  .book .spread.show-left {
-    visibility: visible;
-    clip-path: inset(-200px 50% -200px -200px);
-  }
-
-  .book .spread.keep-right,
-  .book .spread.show-right {
-    visibility: visible;
-    clip-path: inset(-200px -200px -200px 50%);
-  }
-
-  .book .spread.keep-left,
-  .book .spread.keep-right {
-    pointer-events: none;
-  }
-
-  /* the intro spread: picture on the left page, title and facts on the right */
-  .book .spread--hero {
-    display: block;
-    padding: 0 0 40px;
-  }
-
-  .book .spread--hero > .project-hero.page {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--spine);
-    padding: 56px 56px 32px;
-  }
-
-  .book .project-hero-photo {
-    width: min(100%, 360px);
-    justify-self: center;
-  }
-
-  .book .project-page-title {
-    font-size: clamp(2.75rem, 4.4vw, 4rem);
-  }
-
-  /* each section fills one page */
-  .book .spread > .page {
-    padding: 0;
-    border-top: 0;
-  }
-
-  .book .spread .section-title {
-    font-size: 2.375rem;
-    margin-bottom: 22px;
-  }
-
-  /* two pictures in a row on a page (tall posters: three) */
-  .book .spread .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 22px;
-  }
-
-  .book .spread .gallery:has(.project-image--poster) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px 16px;
-  }
-
-  .book .spread .gallery figcaption.project-title,
-  .book .spread .gallery figcaption .project-title {
-    font-size: 1.25rem;
-  }
-
-  .book .spread .gallery--one {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .book .spread .gallery--one.gallery--small {
-    grid-template-columns: minmax(0, 300px);
-  }
-
-  .book .spread .record {
-    max-width: 290px;
-  }
-
-  /* links to the other projects: across the bottom of the last spread */
-  .book .spread > .project-nav {
-    grid-column: 1 / -1;
-    padding: 40px 0 0;
-  }
-
-  /* a last spread with only a left page: a little sign-off on the right page */
-  .book .spread--half::after {
-    content: "the end ♡";
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    justify-self: center;
-    font-family: var(--hand);
-    font-size: 2.25rem;
-    color: var(--muted);
-    opacity: 0.55;
-    transform: rotate(-4deg);
-  }
-
-  /* ----- Folded page corners: click to turn ----- */
-  .book .page-corner {
-    display: block;
-    position: absolute;
-    bottom: 0;
-    z-index: 7;
-    width: 110px;
-    height: 100px;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    font: inherit;
-  }
-
-  .book .page-corner[hidden] {
-    display: none;
-  }
-
-  .page-corner--next { right: 0; }
-  .page-corner--prev { left: 0; }
-
-  /* the folded-over corner of the paper */
-  .page-corner::before {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    width: 46px;
-    height: 46px;
-    filter: drop-shadow(-3px -3px 4px rgba(84, 62, 120, 0.22));
-    transition: width 0.25s ease, height 0.25s ease;
-  }
-
-  .page-corner--next::before {
-    right: 0;
-    border-radius: 0 0 10px 0;
-    background: linear-gradient(to top left, var(--lilac-mist) 50%, #e8def6 50%);
-  }
-
-  .page-corner--prev::before {
-    left: 0;
-    border-radius: 0 0 0 10px;
-    background: linear-gradient(to top right, var(--lilac-mist) 50%, #e8def6 50%);
-  }
-
-  .page-corner:hover::before,
-  .page-corner:focus-visible::before {
-    width: 62px;
-    height: 62px;
-  }
-
-  .page-corner-text {
-    position: absolute;
-    bottom: 54px;
-    font-family: var(--hand);
-    font-size: 1.375rem;
-    font-weight: 700;
-    color: var(--accent);
-    white-space: nowrap;
-    transition: transform 0.25s ease;
-  }
-
-  .page-corner--next .page-corner-text { right: 18px; }
-  .page-corner--prev .page-corner-text { left: 18px; }
-
-  .page-corner--next:hover .page-corner-text { transform: translateX(4px); }
-  .page-corner--prev:hover .page-corner-text { transform: translateX(-4px); }
-
-  .page-corner:focus-visible {
-    outline: none;
-  }
-
-  .page-corner:focus-visible .page-corner-text {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
-
-  /* ----- The turning sheet on project pages ----- */
-  .flip-sheet.turn-next { animation: page-turn-1 1.2s linear forwards; }
-  .flip-sheet.turn-prev { animation: book-turn-back 1.2s linear forwards; }
-
-  .flip-sheet.turn-next .flip-seg::after,
-  .flip-sheet.turn-prev .flip-seg::after { animation: page-shade-1 1.2s linear forwards; }
-
-  .flip-sheet.turn-next .flip-seg .flip-seg { animation: page-bend-1 1.2s ease-in-out forwards; }
-  .flip-sheet.turn-prev .flip-seg .flip-seg { animation: book-bend-back 1.2s ease-in-out forwards; }
-
-  /* turning back: the left page lifts and lays down on the right */
-  @keyframes book-turn-back {
-    0%   { opacity: 1; transform: rotateY(-180deg); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
-    88%  { opacity: 1; transform: rotateY(-1deg); }
-    100% { opacity: 0; transform: rotateY(0deg); }
-  }
-
-  @keyframes book-bend-back {
-    0%   { transform: rotateY(0deg); }
-    22%  { transform: rotateY(-10deg); }
-    60%  { transform: rotateY(8deg); }
-    88%  { transform: rotateY(2deg); }
-    100% { transform: rotateY(0deg); }
-  }
 }
 
-/* project pages: the spreads only matter on big screens; elsewhere the sections simply scroll */
-.spread {
-  display: contents;
-}
-
-.page-corner {
-  display: none;
-}
-
-/* moving between the home page and a project page fades softly instead of flashing */
+/* moving between pages fades softly instead of flashing */
 @view-transition {
   navigation: auto;
 }
@@ -1988,5 +1747,105 @@ img.project-image--contain {
 
   .flip-sheet {
     display: none;
+  }
+}
+
+/* ===== Project window: a project opens over the sketchbook as a sheet you scroll through ===== */
+.project-window {
+  width: min(1000px, 100vw - 48px);
+  max-width: none;
+  height: min(88vh, 100dvh - 48px);
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: visible;           /* lets the tape and the close button stick out */
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 40px 80px -30px rgba(60, 40, 100, 0.55);
+}
+
+.project-window::backdrop {
+  background: rgba(70, 52, 110, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.project-window[open]::backdrop {
+  animation: backdrop-in 0.35s ease-out;
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+
+/* the page behind stays put while you scroll the project */
+html:has(.project-window[open]) {
+  overflow: hidden;
+}
+
+.project-window-body {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+}
+
+/* two strips of washi tape holding the sheet */
+.project-window::before,
+.project-window::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -12px;
+  width: 110px;
+  height: 26px;
+  background: var(--tape-yellow);
+  clip-path: polygon(0 12%, 4% 0, 50% 6%, 96% 0, 100% 14%, 97% 50%, 100% 88%, 95% 100%, 50% 94%, 5% 100%, 0 86%, 3% 50%);
+  pointer-events: none;
+}
+
+.project-window::before { left: 40px;  transform: rotate(-4deg); }
+.project-window::after  { left: 50%; margin-left: -55px; background: var(--tape-lilac); transform: rotate(2deg); }
+
+.project-window-close {
+  position: absolute;
+  z-index: 2;
+  top: -20px;
+  right: 28px;
+  padding: 6px 18px 8px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--accent);
+  font-family: var(--hand);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -8px rgba(70, 50, 105, 0.5);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-window-close:hover,
+.project-window-close:focus-visible {
+  background: var(--lilac-mist);
+  border-color: var(--violet);
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.project-window-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .project-window {
+    width: calc(100vw - 16px);
+    height: calc(100dvh - 40px);
+    margin-top: 28px;
+  }
+
+  .project-window-close {
+    right: 14px;
   }
 }
