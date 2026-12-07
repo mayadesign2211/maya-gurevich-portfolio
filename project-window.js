@@ -196,6 +196,16 @@
   let drag = null;
   let ignoreNextClick = false;
 
+  // the "psst… try dragging one" hint shows until the visitor has dragged a folder once
+  const DRAGGED_KEY = 'maya-portfolio-dragged-folder';
+  function rememberDragged() {
+    document.documentElement.classList.add('has-dragged-folder');
+    try { localStorage.setItem(DRAGGED_KEY, '1'); } catch (error) { /* private mode: fine */ }
+  }
+  try {
+    if (localStorage.getItem(DRAGGED_KEY)) document.documentElement.classList.add('has-dragged-folder');
+  } catch (error) { /* private mode: fine */ }
+
   document.querySelectorAll('.folder').forEach((folder) => {
     folder.addEventListener('pointerdown', (event) => {
       if (event.pointerType !== 'mouse' || event.button !== 0 || dialog.open) return;
@@ -213,6 +223,7 @@
     if (!drag.moving) {
       if (distance < DRAG_STARTS_AT) return;
       drag.moving = true;
+      rememberDragged();
       drag.folder.classList.remove('is-returning');
       drag.folder.classList.add('is-dragging');
       document.body.classList.add('is-dragging-folder');
