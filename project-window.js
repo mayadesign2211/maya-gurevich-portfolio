@@ -56,6 +56,7 @@
     }
 
     content.innerHTML = project.html;
+    addNextCard();
     content.scrollTop = 0;
     dialog.setAttribute('aria-label', project.title);
     document.title = project.title;
@@ -67,6 +68,47 @@
       dialog.showModal();
       growFrom(from);
     }
+  }
+
+  // the folder of a project on the sketchbook page
+  function folderOf(name) {
+    return [...document.querySelectorAll('.folder')].find((folder) => {
+      const link = folder.querySelector('a[href]');
+      return link && projectName(link.href) === name;
+    });
+  }
+
+  // At the end of a project: a big "up next" card with the next project's picture,
+  // taken from its folder, in place of the small "next" link.
+  function addNextCard() {
+    const nextLink = content.querySelector('.project-nav-link--next');
+    const name = nextLink && projectName(nextLink.href);
+    const folder = name && folderOf(name);
+    if (!folder) return;
+
+    const card = document.createElement('a');
+    card.className = 'next-project';
+    card.href = nextLink.getAttribute('href');
+    card.innerHTML =
+      '<span class="next-project-picture" aria-hidden="true"></span>' +
+      '<span class="next-project-text">' +
+        '<span class="next-project-label">up next</span>' +
+        '<span class="next-project-name"></span>' +
+        '<span class="next-project-arrow" aria-hidden="true">→</span>' +
+      '</span>';
+    card.querySelector('.next-project-name').textContent = folder.querySelector('.project-title').textContent.trim();
+
+    const picture = folder.querySelector('.folder-paper .project-image');
+    if (picture) {
+      const copy = picture.cloneNode(true);
+      copy.removeAttribute('role');
+      copy.removeAttribute('aria-label');
+      if (copy.tagName === 'IMG') copy.alt = '';
+      card.querySelector('.next-project-picture').append(copy);
+    }
+
+    nextLink.closest('.project-nav').before(card);
+    nextLink.remove();
   }
 
   // the window grows out of the folder that was clicked

@@ -1849,3 +1849,95 @@ html:has(.project-window[open]) {
     right: 14px;
   }
 }
+
+/* ----- "Up next" at the end of a project in the window ----- */
+.next-project {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 0 var(--gutter);
+  padding: 48px 8px 16px;
+  border-top: 2px dashed var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* the next project's picture as a polaroid */
+.next-project-picture {
+  flex: 0 0 210px;
+  padding: 10px 10px 30px;
+  background: #fff;
+  box-shadow: 0 12px 26px -14px rgba(70, 50, 105, 0.45);
+  transform: rotate(-3deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.next-project-picture .project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--placeholder);
+}
+
+.next-project-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.next-project-name {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--hand);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+.next-project-arrow {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 1.75rem;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.next-project:hover .next-project-picture,
+.next-project:focus-visible .next-project-picture {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 18px 30px -14px rgba(70, 50, 105, 0.5);
+}
+
+.next-project:hover .next-project-arrow,
+.next-project:focus-visible .next-project-arrow {
+  transform: translateX(10px);
+}
+
+.next-project:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 12px;
+}
+
+@media (max-width: 560px) {
+  .next-project {
+    gap: 20px;
+    padding-top: 36px;
+  }
+
+  .next-project-picture {
+    flex-basis: 120px;
+    padding: 6px 6px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-project-picture,
+  .next-project-arrow {
+    transition: none;
+  }
+}
