@@ -1386,6 +1386,7 @@ img.project-image--contain {
   /* ----- Open book: two pages side by side, with the spine down the middle ----- */
   .notebook:has(.tab-pick) {
     --spine: 120px;               /* empty room around the spine, so nothing sits in the fold */
+    --footer-h: 52px;             /* the strip under the pages with the copyright line */
     max-width: min(1120px, 100vw - 280px);   /* leaves room for the tabs on the right */
     padding-left: 0;
     border-radius: 10px;
@@ -1421,6 +1422,8 @@ img.project-image--contain {
   }
 
   .notebook:has(.tab-pick) .site-footer {
+    box-sizing: border-box;
+    height: var(--footer-h);
     border-top: 0;
     padding: 0 56px 24px;
   }
@@ -1501,7 +1504,7 @@ img.project-image--contain {
   /* the sheet is the right-hand page, and turns around the spine */
   .flip-sheet {
     position: absolute;
-    inset: 0 0 0 50%;
+    inset: 0 0 calc(-1 * var(--footer-h)) 50%;   /* down to the book's bottom edge, over the footer strip too */
     z-index: 5;
     transform-origin: 0 50%;     /* the spine */
     /* a faint hint of what's printed on the page (title, two pictures, a few lines of text),
