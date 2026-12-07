@@ -198,6 +198,16 @@ body {
   line-height: 1.05;
 }
 
+/* the role, small under the name, so it's the first thing a recruiter reads */
+.role {
+  margin: 4px 0 0;
+  font-size: clamp(0.875rem, 1.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink, inherit);
+  opacity: 0.8;
+}
+
 .intro {
   margin: 0;
   max-width: 36ch;
