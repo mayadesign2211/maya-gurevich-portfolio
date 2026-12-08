@@ -464,7 +464,8 @@ html.has-start { overflow: hidden; }
 }
 .sheet-quest {
   padding: 12px 14px;
-  border: 2px dashed var(--line);
+  border: 2px solid var(--line);
+  background: var(--page);
   border-radius: 14px;
   color: var(--ink-soft);
 }

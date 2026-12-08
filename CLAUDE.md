@@ -35,7 +35,7 @@ The site must prove, in this order:
 - [x] Project order: UI projects first (EcoOcean, PetNet), then the visual work
 - [ ] Case study: PetNet
 - [ ] Case study: EcoOcean
-- [ ] About: replace the "[where you study · what you're looking for]" placeholder
+- [x] About: replace the "[where you study · what you're looking for]" placeholder
 - [ ] Contact
 - [ ] Responsive on mobile
 - [x] Alt text on all images
