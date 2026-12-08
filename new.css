@@ -143,7 +143,134 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 40px var(--gutter) 48px;
 }
-.player { padding: 32px; min-height: 440px; }
+.pill--butter { background: var(--butter); }
+
+/* ----- Player card ----- */
+.player { padding: clamp(24px, 3vw, 36px); }
+
+.player-top {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+/* a soft, slightly lopsided circle for the illustrated portrait */
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(120px, 12vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 52% 48% 46% 54% / 55% 50% 50% 45%;
+  background: var(--lilac);
+  transition: border-radius 0.6s ease, transform 0.3s ease;
+}
+.avatar:hover { border-radius: 48% 52% 54% 46% / 45% 55% 45% 55%; transform: rotate(-2deg); }
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  transition: opacity 0.3s ease;
+}
+.avatar .avatar-photo { opacity: 0; }
+.avatar:hover .avatar-photo { opacity: 1; }
+.avatar-placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  color: var(--plum-soft);
+}
+/* the green "hi!" bubble on the corner */
+.avatar-hi {
+  position: absolute;
+  top: -10px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--lime);
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  transform: rotate(-8deg);
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.avatar:hover .avatar-hi { transform: rotate(6deg) scale(1.1); }
+
+.player-stats {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.player-stats .pill { padding: 5px 10px; }
+.player-class {
+  font-size: 0.7rem;
+  line-height: 1.75;
+  color: var(--plum);
+}
+
+.player-hello {
+  margin: 28px 0 0;
+  font-family: var(--round);
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.player-intro {
+  margin: 14px 0 0;
+  max-width: 36ch;
+  font-size: 1.1rem;
+  color: var(--plum-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  padding: 5px 14px 6px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.chip:hover { transform: translateY(-3px) rotate(-3deg); }
+.chip--lilac { background: var(--lilac); }
+.chip--butter { background: var(--butter); }
+.chip--peach { background: var(--peach); }
+.chip--sage { background: var(--sage); }
+.chip--blush { background: var(--blush); }
+
+/* the name's letters: scattered like fridge magnets; click to tidy, click again to scatter */
+.name-letters {
+  all: unset;
+  display: inline-flex;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.name-letters:focus-visible { outline: 2px dashed var(--plum); outline-offset: 4px; }
+.name-letter {
+  display: inline-block;
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
+  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.name-letter:nth-child(2) { transition-delay: 0.04s; }
+.name-letter:nth-child(3) { transition-delay: 0.08s; }
+.name-letter:nth-child(4) { transition-delay: 0.12s; }
+@media (prefers-reduced-motion: reduce) {
+  .name-letter, .chip, .avatar, .avatar-hi { transition: none; }
+}
 
 .levels-head {
   display: flex;
@@ -184,12 +311,6 @@ a { color: inherit; }
 }
 .socials a { text-decoration: none; }
 .socials a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.signoff {
-  margin: 0;
-  font-family: var(--hand);
-  font-size: 1.75rem;
-  font-weight: 700;
-}
 
 /* ----- Phones and small tablets ----- */
 @media (max-width: 860px) {

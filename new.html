@@ -31,8 +31,32 @@
 
   <main id="top" class="stage">
     <!-- ===== Left: the player card (step 2) ===== -->
-    <section class="player card" aria-label="About Maya">
-      <p class="todo">player card — step 2</p>
+    <section class="player card" aria-labelledby="player-hello">
+      <div class="player-top">
+        <!-- Your illustrated self. When you have the files, replace the placeholder <span> with:
+             <img class="avatar-art" src="images/maya-illustrated.png" alt="">
+             <img class="avatar-photo" src="images/maya-photo.jpg" alt="">
+             (the photo shows when you hover) -->
+        <div class="avatar" role="img" aria-label="Illustration of Maya">
+          <span class="avatar-placeholder" aria-hidden="true">illustrated me<br><small>(photo on hover)</small></span>
+          <span class="avatar-hi" aria-hidden="true">hi!</span>
+        </div>
+        <div class="player-stats">
+          <p class="pill pill--butter pixel-label">Player 1</p>
+          <p class="pixel-label player-class">Class:<br>Illustrator &amp;<br>brand &amp; UX/UI designer</p>
+        </div>
+      </div>
+
+      <h1 class="player-hello" id="player-hello">Hello, I'm <span class="name">Maya</span>!</h1>
+      <p class="player-intro">Creating little worlds through illustration, colors and design.</p>
+
+      <ul class="chips" aria-label="What I do">
+        <li class="chip chip--lilac">Illustration</li>
+        <li class="chip chip--butter">Branding</li>
+        <li class="chip chip--peach">Typography</li>
+        <li class="chip chip--sage">Editorial</li>
+        <li class="chip chip--blush">UX/UI</li>
+      </ul>
     </section>
 
     <!-- ===== Right: the projects as levels (step 3) ===== -->
@@ -59,7 +83,8 @@
       <li><a href="#" target="_blank" rel="noopener">Behance</a></li>
       <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
-    <p class="signoff">xo, Maya</p>
   </footer>
+
+  <script src="new.js" defer></script>
 </body>
 </html>
