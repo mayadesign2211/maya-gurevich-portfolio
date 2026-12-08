@@ -1,0 +1,206 @@
+/* ===== NEW DESIGN: "soft studio with a touch of play" (new.html) ===== */
+
+/* ----- Colors, fonts, sizes: change them here ----- */
+:root {
+  --cream: #faf5ec;      /* the page */
+  --paper: #ffffff;      /* cards */
+  --plum: #4a3848;       /* text */
+  --plum-soft: #6e5a6c;  /* quieter text */
+  --line: #d9cfd6;       /* dashed lines, borders */
+
+  --lime: #c8f03c;       /* the "game" accent: buttons, active menu */
+  --lilac: #dcd6ef;
+  --butter: #f4e6c8;
+  --peach: #f1c7b4;
+  --sage: #dbe6d6;
+  --blush: #f2dde3;
+
+  --round: "Fredoka", "DM Sans", sans-serif;          /* big headlines, the name */
+  --text: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --pixel: "Silkscreen", "Courier New", monospace;     /* small game labels */
+  --hand: "Caveat", "Segoe Print", cursive;            /* handwriting */
+
+  --radius: 28px;
+  --gutter: clamp(20px, 5vw, 70px);
+  --max: 1320px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  color: var(--plum);
+  font-family: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px dashed var(--plum); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  padding: 8px 14px;
+  background: var(--lime);
+  border-radius: 999px;
+  font-weight: 600;
+  z-index: 100;
+}
+.skip-link:focus { top: 12px; }
+
+/* ----- Shared pieces ----- */
+.card {
+  background: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(74, 56, 72, 0.04), 0 24px 50px -30px rgba(74, 56, 72, 0.25);
+}
+
+.pixel-label {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+.pill--lime { background: var(--lime); }
+.pill--lilac { background: var(--lilac); }
+
+/* placeholders for the steps still to come */
+.todo {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 200px;
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  color: var(--plum-soft);
+}
+
+/* ----- Top bar ----- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 32px var(--gutter) 0;
+}
+.wordmark {
+  font-family: var(--round);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.menu {
+  display: flex;
+  gap: 6px;
+}
+.menu-link {
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.menu-link:hover { background: var(--butter); }
+.menu-link.is-active { background: var(--lime); }
+.menu-link:active { transform: translateY(1px); }
+
+/* ----- The stage: player card on the left, levels on the right ----- */
+.stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 40px var(--gutter) 48px;
+}
+.player { padding: 32px; min-height: 440px; }
+
+.levels-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.levels-deck { min-height: 480px; padding: 16px; }
+
+/* ----- Bottom bar ----- */
+.bottombar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max) - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 28px 0 32px;
+  border-top: 2px dashed var(--line);
+}
+.start-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 0;
+}
+.email { font-weight: 500; text-underline-offset: 4px; }
+.email:hover { color: var(--plum-soft); }
+.socials {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.socials a { text-decoration: none; }
+.socials a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.signoff {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+/* ----- Phones and small tablets ----- */
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; padding-top: 28px; }
+  .player { min-height: 0; }
+  .levels-deck { min-height: 380px; }
+}
+@media (max-width: 560px) {
+  .topbar { padding-top: 22px; align-items: center; }
+  .wordmark { font-size: 1.4rem; }
+  .menu-link { padding: 8px 11px; font-size: 0.7rem; letter-spacing: 0.06em; }
+  .bottombar { flex-direction: column; align-items: flex-start; }
+  .socials { gap: 20px; }
+}
