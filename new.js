@@ -79,7 +79,8 @@
   const menuLinks = [...document.querySelectorAll(".menu-link")];
   const narrow = window.matchMedia("(max-width: 860px)");
   function showScreen(id, { scroll = false } = {}) {
-    const target = screens.find((s) => s.id === id) || screens[0];
+    // no (or an unknown) #address: start with ABOUT, the first stop of the journey
+    const target = screens.find((s) => s.id === id) || screens.find((s) => s.id === "about");
     screens.forEach((s) => {
       const on = s === target;
       s.hidden = !on;
@@ -93,7 +94,7 @@
     // on a phone the screen sits under the player card, so bring it into view
     if (scroll && narrow.matches) target.scrollIntoView({ block: "start" });
   }
-  menuLinks.forEach((a) => {
+  [...menuLinks, ...document.querySelectorAll(".go-screen")].forEach((a) => {
     a.addEventListener("click", (e) => {
       e.preventDefault();
       const id = a.getAttribute("href").slice(1);

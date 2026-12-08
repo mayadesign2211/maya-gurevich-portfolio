@@ -137,7 +137,7 @@ a { color: inherit; }
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
+  align-items: start;   /* the player card stays put while the screens on the right change height */
   gap: clamp(32px, 5vw, 64px);
   width: 100%;
   max-width: var(--max);
@@ -147,7 +147,7 @@ a { color: inherit; }
 .pill--butter { background: var(--butter); }
 
 /* ----- Player card ----- */
-.player { padding: clamp(24px, 3vw, 36px); }
+.player { padding: clamp(24px, 3vw, 36px); margin-top: var(--head-h, 47px); }   /* level with the top of the right-hand card */
 
 .player-top {
   display: flex;
@@ -316,7 +316,7 @@ a { color: inherit; }
 /* ----- Phones and small tablets ----- */
 @media (max-width: 860px) {
   .stage { grid-template-columns: 1fr; padding-top: 28px; }
-  .player { min-height: 0; }
+  .player { min-height: 0; margin-top: 0; }
 
 }
 @media (max-width: 560px) {
@@ -790,3 +790,27 @@ html.has-start { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .screen.is-entering { animation: none; }
 }
+
+/* ----- "what's next" at the bottom of a screen: About → Work → Contact ----- */
+.go-next {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  color: var(--plum-soft);
+  text-decoration: none;
+}
+.go-next .pixel-label {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--plum);
+  font-size: 0.75rem;
+  box-shadow: 0 3px 0 rgba(74, 56, 72, 0.25);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.go-next:hover .pixel-label { transform: translateX(3px); }
+.go-next:active .pixel-label { transform: translateY(3px); box-shadow: none; }
