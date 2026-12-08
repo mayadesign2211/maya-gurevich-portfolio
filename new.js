@@ -74,6 +74,58 @@
     });
   });
 
+  /* ---------- little stars, squishy buttons ---------- */
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4-4.7-4.5 6.4-.9z"/></svg>';
+
+  // a handful of hand-drawn stars pop out of a point and fall away
+  function burst(x, y, count = 7) {
+    if (calm.matches) return;
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement("span");
+      s.className = "star-bit";
+      s.innerHTML = STAR;
+      s.style.left = x + "px";
+      s.style.top = y + "px";
+      document.body.appendChild(s);
+      const angle = (-90 + (i - (count - 1) / 2) * (150 / count) + (Math.random() * 16 - 8)) * Math.PI / 180;
+      const dist = 46 + Math.random() * 40;
+      const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
+      const size = 0.6 + Math.random() * 0.6, spin = Math.random() * 280 - 140;
+      s.animate([
+        { transform: "translate(-50%,-50%) scale(0) rotate(0deg)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${size}) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 34}px)) scale(${size * 0.7}) rotate(${spin}deg)`, opacity: 0 }
+      ], { duration: 750 + Math.random() * 250, easing: "cubic-bezier(.2,.8,.4,1)" }).onfinish = () => s.remove();
+    }
+  }
+  const middleOf = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+
+  // stars when an email is copied (the copy code adds .is-on to the "+1 copied!" pop)
+  document.querySelectorAll("[data-copy]").forEach((link) => {
+    link.addEventListener("click", () => setTimeout(() => {
+      if (link.querySelector(".copied-pop.is-on")) burst(...middleOf(link));
+    }, 30));
+  });
+  // stars from the "next" buttons
+  document.querySelectorAll(".go-next").forEach((a) => {
+    a.addEventListener("click", () => burst(...middleOf(a.querySelector(".pixel-label") || a), 6));
+  });
+
+  // the lime buttons squish and puff back when pressed
+  const SQUISHY = ".pill--lime, .contact-email, .go-next .pixel-label, .play, .start-button";
+  document.addEventListener("pointerdown", (e) => {
+    if (calm.matches || !(e.target instanceof Element)) return;
+    const b = e.target.closest(".go-next") ? e.target.closest(".go-next").querySelector(".pixel-label") : e.target.closest(SQUISHY);
+    if (!b) return;
+    b.classList.remove("is-squish");
+    void b.offsetWidth;
+    b.classList.add("is-squish");
+  });
+  document.addEventListener("animationend", (e) => {
+    if (e.animationName === "squish") e.target.classList.remove("is-squish");
+  });
+
   /* ---------- the menu: WORK / ABOUT / CONTACT swap the screen on the right ---------- */
   const screens = [...document.querySelectorAll(".screen")];
   const menuLinks = [...document.querySelectorAll(".menu-link")];
@@ -123,7 +175,50 @@
       '<path pathLength="1" d="M164 6l10 -4M168 12l8 3"/></svg>';
     let current = null;
 
-    function show(row) {
+    let ghost = null;
+
+    // the picture puffs up when it lands in the preview
+    function puff() {
+      if (calm.matches) return;
+      pic.animate([
+        { transform: "scale(0.9, 1.06)" },
+        { transform: "scale(1.05, 0.95)", offset: 0.45 },
+        { transform: "scale(0.98, 1.02)", offset: 0.75 },
+        { transform: "none" }
+      ], { duration: 420, easing: "ease-out" });
+    }
+
+    // the picture gets "inhaled" from the row into the preview
+    function inhale(row, src, fit) {
+      if (ghost) { ghost.remove(); ghost = null; }
+      const from = row.querySelector(".list-title").getBoundingClientRect();
+      const to = pic.getBoundingClientRect();
+      if (!to.width) return false;                         // preview hidden (phone)
+      const g = document.createElement("img");
+      g.src = src;
+      g.alt = "";
+      g.className = "inhale-ghost " + fit;
+      Object.assign(g.style, { left: to.left + "px", top: to.top + "px", width: to.width + "px", height: to.height + "px" });
+      document.body.appendChild(g);
+      ghost = g;
+      const dx = from.left + 40 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      const land = pic.querySelector("img");
+      if (land) land.style.opacity = "0";
+      g.animate([
+        { transform: `translate(${dx}px, ${dy}px) scale(0.12)`, opacity: 0.4 },
+        { transform: `translate(${dx * 0.45}px, ${dy * 0.45}px) scale(0.5, 0.3)`, opacity: 1, offset: 0.45 },
+        { transform: "translate(0, 0) scale(1.06, 0.92)", offset: 0.85 },
+        { transform: "none" }
+      ], { duration: 380, easing: "cubic-bezier(.5,0,.3,1)" }).onfinish = () => {
+        if (land) land.style.opacity = "";
+        g.remove();
+        if (ghost === g) ghost = null;
+        puff();
+      };
+      return true;
+    }
+
+    function show(row, { suck = false } = {}) {
       if (row === current) return;
       current = row;
       rows.forEach((r) => r.classList.toggle("is-on", r === row));
@@ -132,19 +227,58 @@
       const fit = thumb.classList.contains("fit-cover") ? "fit-cover" : "fit-contain";
       pic.className = "preview-picture " + fit;
       pic.innerHTML = (img ? `<img src="${img.getAttribute("src")}" alt="">` : `<span class="soon">picture coming soon</span>`) + doodle;
-      titleEl.textContent = row.querySelector(".list-title").textContent;
+      titleEl.textContent = row.querySelector(".list-title").firstChild.textContent.trim();
       kindEl.textContent = row.querySelector(".list-kind").textContent;
       preview.classList.remove("is-new");
-      void preview.offsetWidth;            // restart the little pop-in
+      void preview.offsetWidth;            // restart the doodle
       preview.classList.add("is-new");
+      if (!(suck && img && !calm.matches && inhale(row, img.getAttribute("src"), fit))) puff();
     }
     rows.forEach((row) => {
-      row.addEventListener("pointerenter", () => show(row));
+      row.addEventListener("pointerenter", (e) => show(row, { suck: e.pointerType === "mouse" }));
       row.addEventListener("focus", () => show(row));
     });
     // clicking the preview opens the project that's showing
     preview.addEventListener("click", () => current && current.click());
     show(rows[0]);
+
+    // a star for every level played (remembered on this device)
+    const counter = work.querySelector(".star-count");
+    let played = [];
+    try { played = JSON.parse(localStorage.getItem("levels-played") || "[]"); } catch (e) {}
+    const keyOf = (row) => row.getAttribute("href");
+    function giveStar(row, fresh) {
+      const title = row.querySelector(".list-title");
+      if (title.querySelector(".list-star")) return;
+      const s = document.createElement("span");
+      s.className = "list-star" + (fresh ? " is-fresh" : "");
+      s.innerHTML = STAR + '<span class="visually-hidden"> (played)</span>';
+      title.appendChild(s);
+    }
+    function updateCounter() {
+      const got = rows.filter((r) => played.includes(keyOf(r))).length;
+      counter.textContent = got === rows.length ? `★ ${got}/${rows.length} all clear!` : `★ ${got}/${rows.length}`;
+      counter.classList.toggle("is-clear", got === rows.length);
+    }
+    let fresh = null;
+    try { fresh = sessionStorage.getItem("new-star"); sessionStorage.removeItem("new-star"); } catch (e) {}
+    rows.forEach((row) => {
+      if (played.includes(keyOf(row))) giveStar(row, keyOf(row) === fresh);
+      row.addEventListener("click", () => {
+        if (played.includes(keyOf(row))) return;
+        played.push(keyOf(row));
+        try {
+          localStorage.setItem("levels-played", JSON.stringify(played));
+          sessionStorage.setItem("new-star", keyOf(row));   // so the star pops when you come back
+        } catch (e) {}
+      });
+    });
+    updateCounter();
+    // coming back from a project: its new star pops, with a little burst
+    const freshStar = work.querySelector(".list-star.is-fresh");
+    if (freshStar && !work.hidden) {
+      window.addEventListener("load", () => setTimeout(() => burst(...middleOf(freshStar), 6), 350), { once: true });
+    }
 
     // filters: matching projects stay, the rest fade back (and can't be tabbed to)
     const filters = work.querySelector(".filters");

@@ -680,7 +680,7 @@ html.has-start { overflow: hidden; }
 .list-thumb { display: none; }
 
 .list-preview { position: sticky; top: 24px; padding: 14px 14px 16px; cursor: pointer; }
-.list-preview.is-new { animation: screen-in 0.4s cubic-bezier(0.3, 1.3, 0.5, 1); }
+/* (the picture inside puffs up instead — see the Playful bits block) */
 .preview-picture {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -776,3 +776,68 @@ html.has-start { overflow: hidden; }
 
 /* On CONTACT the email and socials are already in the screen, so the footer would repeat them */
 body[data-screen="contact"] .bottombar { display: none; }
+
+/* ===== Playful bits: stars, squish, inhale ===== */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* a hand-drawn star: lime inside, plum outline */
+.star-bit svg, .list-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--lime);
+  stroke: var(--plum);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.star-bit {
+  position: fixed;
+  z-index: 60;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+/* the lime buttons squish down and puff back up */
+.is-squish { animation: squish 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes squish {
+  0%   { transform: scale(1, 1); }
+  25%  { transform: scale(1.14, 0.8); }
+  50%  { transform: scale(0.93, 1.1); }
+  75%  { transform: scale(1.03, 0.97); }
+  100% { transform: scale(1, 1); }
+}
+
+/* the picture flying from the row into the preview */
+.inhale-ghost {
+  position: fixed;
+  z-index: 40;
+  border-radius: 16px;
+  pointer-events: none;
+}
+.inhale-ghost.fit-cover { object-fit: cover; }
+.inhale-ghost.fit-contain { object-fit: contain; padding: 2%; }
+
+/* collected stars */
+.head-frames { display: flex; gap: 8px; align-items: center; }
+.star-count { transition: background-color 0.3s ease; }
+.star-count.is-clear { background: var(--lime); }
+.list-star {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.3em;
+  vertical-align: 0.05em;
+}
+.list-star.is-fresh { animation: star-pop 0.7s 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes star-pop {
+  0%   { transform: scale(0) rotate(-90deg); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-squish, .list-star.is-fresh { animation: none; }
+}
