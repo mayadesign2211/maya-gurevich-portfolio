@@ -42,6 +42,7 @@ body {
 
 a { color: inherit; }
 :focus-visible { outline: 2px dashed var(--ink); outline-offset: 3px; }
+[data-input="pointer"] :focus-visible { outline: none; }
 
 .skip-link {
   position: absolute;
@@ -189,7 +190,7 @@ a { color: inherit; }
   gap: 14px;
 }
 .player-class {
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   line-height: 1.75;
   color: var(--ink);
 }
@@ -257,7 +258,7 @@ a { color: inherit; }
 @media (max-width: 560px) {
   .topbar { padding-top: 22px; align-items: center; }
   .wordmark { font-size: 1.4rem; }
-  .menu-link { padding: 8px 11px; font-size: 0.7rem; letter-spacing: 0.06em; }
+  .menu-link { padding: 8px 11px; font-size: 0.76rem; letter-spacing: 0.06em; }
   .bottombar { flex-direction: column; align-items: flex-start; }
   .socials { gap: 20px; }
 }
@@ -286,7 +287,7 @@ a { color: inherit; }
   border-radius: 8px;
   background: var(--ink);
   color: var(--pop);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -346,7 +347,7 @@ html.has-start { overflow: hidden; }
   line-height: 0.95;
   letter-spacing: 0.02em;
 }
-.start-sub { font-size: 0.72rem; color: var(--ink-soft); }
+.start-sub { font-size: 0.78rem; color: var(--ink-soft); }
 
 /* the loading bar: chunky blocks that fill in, like an old game */
 .start-bar {
@@ -405,7 +406,7 @@ html.has-start { overflow: hidden; }
   border-radius: 999px;
   background: none;
   color: var(--ink-soft);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   cursor: pointer;
 }
 .start-skip:hover { background: var(--page-deep); color: var(--ink); }
@@ -450,7 +451,7 @@ html.has-start { overflow: hidden; }
 .sheet-bio { grid-row: span 2; }
 .sheet-label {
   margin-bottom: 10px;
-  font-size: 0.7rem;
+  font-size: 0.76rem;
   color: var(--ink-soft);
 }
 .sheet-block p { margin: 0 0 12px; }
@@ -511,7 +512,7 @@ html.has-start { overflow: hidden; }
 }
 .contact-email:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(43, 45, 92, 0.25); }
 .contact-email:active { transform: translateY(5px); box-shadow: 0 0 0 rgba(43, 45, 92, 0.25); }
-.contact-email-label { font-size: 0.68rem; }
+.contact-email-label { font-size: 0.75rem; }
 .contact-email-address { font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 600; }
 .contact-socials {
   display: flex;
@@ -550,7 +551,7 @@ html.has-start { overflow: hidden; }
   border-radius: 999px;
   background: var(--pop);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   box-shadow: 0 3px 0 rgba(43, 45, 92, 0.25);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
@@ -568,7 +569,7 @@ html.has-start { overflow: hidden; }
   border: 2px solid var(--ink);
   border-radius: 6px;
   box-shadow: 2px 2px 0 var(--ink);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
@@ -606,7 +607,7 @@ html.has-start { overflow: hidden; }
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
 }
 .skills li::before { content: "▸ "; }
 
@@ -624,7 +625,7 @@ html.has-start { overflow: hidden; }
   border-radius: 6px;
   background: none;
   color: var(--ink-soft);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   cursor: pointer;
 }
 .filters button::before { content: "▶ "; visibility: hidden; }
@@ -652,7 +653,7 @@ html.has-start { overflow: hidden; }
   text-decoration: none;
   transition: background-color 0.2s ease, padding 0.25s ease;
 }
-.list-n { grid-area: n; font-size: 0.75rem; color: var(--ink-soft); }
+.list-n { grid-area: n; font-size: 0.8rem; color: var(--ink-soft); }
 .list-title { grid-area: title; font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.1; }
 .list-kind { grid-area: kind; font-size: 0.88rem; color: var(--ink-soft); }
 .list-arrow { grid-area: arrow; font-size: 0.8rem; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.2s ease; }
@@ -881,13 +882,13 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   background: var(--paper);
   box-shadow: 2px 2px 0 var(--ink);
   color: var(--ink);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .level-exit:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 .level-exit:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
-.level-esc { padding: 1px 5px; border-radius: 4px; background: var(--page); color: var(--ink-soft); font-size: 0.62rem; }
+.level-esc { padding: 1px 5px; border-radius: 4px; background: var(--page); color: var(--ink-soft); font-size: 0.7rem; }
 .level-progress {
   position: absolute;
   left: 0;
@@ -933,7 +934,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .level .project-page-meta {
   margin: 12px 0 18px;
   font-family: var(--pixel);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -948,7 +949,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   border: 2px dashed var(--line);
   border-radius: 14px;
 }
-.level .project-facts dt { font-family: var(--pixel); font-size: 0.68rem; text-transform: uppercase; color: var(--ink-soft); }
+.level .project-facts dt { font-family: var(--pixel); font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); }
 .level .project-facts dt::before { content: "▸ "; }
 .level .project-facts dd { margin: 4px 0 0; font-size: 0.95rem; }
 
@@ -975,7 +976,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   border-radius: 6px;
   box-shadow: 2px 2px 0 var(--ink);
   font-family: var(--pixel);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -1047,7 +1048,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   box-shadow: 0 0 0 6px var(--paper), 0 0 0 8px var(--ink);
 }
 .level .palette-name { display: block; font-family: var(--display); font-size: 1rem; font-weight: 600; }
-.level .palette code { font-family: var(--pixel); font-size: 0.7rem; color: var(--ink-soft); }
+.level .palette code { font-family: var(--pixel); font-size: 0.76rem; color: var(--ink-soft); }
 
 /* ----- the Snowbombing poster slider (works by itself, with CSS) ----- */
 .level .record { --x: 0; --y: 0; position: relative; max-width: 400px; margin: 0 auto; text-align: center; }
@@ -1133,7 +1134,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   padding: 6px 12px;
   border-radius: 999px;
   background: var(--pop);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   box-shadow: 0 3px 0 rgba(43, 45, 92, 0.25);
 }
 .level-next-text { display: grid; gap: 10px; }
@@ -1227,7 +1228,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   border-radius: 6px;
   background: var(--paper);
   color: var(--ink);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
 }
 .look-grid .list-n .list-star { position: absolute; top: -8px; right: -12px; width: 18px; height: 18px; }
 /* the bar under the grid: the chosen level's name, kind and PLAY */
@@ -1286,7 +1287,7 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
   background: var(--paper);
 }
 .hud-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hud-tag { background: var(--paper); font-size: 0.66rem; }
+.hud-tag { background: var(--paper); font-size: 0.72rem; }
 .hud-stars { margin-left: 4px; }
 
 @media (max-width: 560px) {
@@ -1295,6 +1296,6 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
   .hud { order: 3; flex-basis: 100%; width: fit-content; margin: 0; padding: 0; gap: 8px; }
   .hud:hover { background: none; }
   .hud-avatar { width: 30px; height: 30px; }
-  .hud-tag { font-size: 0.58rem; padding: 3px 6px 2px; }
+  .hud-tag { font-size: 0.64rem; padding: 3px 6px 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .hud { transition: none; } }

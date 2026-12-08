@@ -1,5 +1,11 @@
 /* NEW DESIGN scripts (new.html) */
 (function () {
+  /* ---------- the dashed focus outline is only for keyboard users: a mouse click or tap hides it, a key press brings it back ---------- */
+  const htmlEl = document.documentElement;
+  htmlEl.dataset.input = "pointer";
+  addEventListener("pointerdown", () => { htmlEl.dataset.input = "pointer"; }, true);
+  addEventListener("keydown", (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) htmlEl.dataset.input = "keyboard"; }, true);
+
   /* ---------- PRESS START / the email: a click copies the address, and "+1 copied!" floats up ---------- */
   document.querySelectorAll("[data-copy]").forEach((link) => {
     const email = link.dataset.copy;
