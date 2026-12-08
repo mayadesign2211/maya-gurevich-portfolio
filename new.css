@@ -13,7 +13,7 @@
   --pop: #ff8fa3;        /* the "game" accent: buttons, active menu (candy pink) */
   --star: #ffd84d;       /* stars (star yellow) */
 
-  --round: "Fredoka", "DM Sans", sans-serif;          /* headlines, the name, small friendly notes */
+  --display: "DM Sans", "Helvetica Neue", Arial, sans-serif;  /* headlines, the name (bold DM Sans) */
   --text: "DM Sans", "Helvetica Neue", Arial, sans-serif;   /* text you read */
   --pixel: "Silkscreen", "Courier New", monospace;     /* small game labels */
 
@@ -86,7 +86,7 @@ a { color: inherit; }
   place-items: center;
   height: 100%;
   min-height: 200px;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1.05rem;
   color: var(--ink-soft);
 }
@@ -103,7 +103,7 @@ a { color: inherit; }
   padding: 32px var(--gutter) 0;
 }
 .wordmark {
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.05;
@@ -196,7 +196,7 @@ a { color: inherit; }
 
 .player-hello {
   margin: 28px 0 0;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: clamp(2.3rem, 4vw, 3.4rem);
   font-weight: 700;
   line-height: 1.05;
@@ -355,7 +355,7 @@ html.has-start { overflow: hidden; }
 
 .start-name {
   margin: 4px 0 0;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: clamp(3.5rem, 12vw, 7.5rem);
   font-weight: 700;
   line-height: 0.95;
@@ -404,7 +404,7 @@ html.has-start { overflow: hidden; }
 
 .start-hint {
   margin: 6px 0 0;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1rem;
   color: var(--ink-soft);
   transition: opacity 0.4s ease;
@@ -470,7 +470,7 @@ html.has-start { overflow: hidden; }
 }
 .sheet-block p { margin: 0 0 12px; }
 .sheet-big {
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: clamp(1.35rem, 2vw, 1.7rem);
   font-weight: 600;
   line-height: 1.25;
@@ -507,7 +507,7 @@ html.has-start { overflow: hidden; }
 .contact-card { padding: clamp(28px, 4vw, 48px); }
 .contact-title {
   margin: 0;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: clamp(2.2rem, 4vw, 3.2rem);
   font-weight: 700;
   line-height: 1.05;
@@ -527,7 +527,7 @@ html.has-start { overflow: hidden; }
 .contact-email:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(43, 45, 92, 0.25); }
 .contact-email:active { transform: translateY(5px); box-shadow: 0 0 0 rgba(43, 45, 92, 0.25); }
 .contact-email-label { font-size: 0.68rem; }
-.contact-email-address { font-family: var(--round); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 600; }
+.contact-email-address { font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 600; }
 .contact-socials {
   display: flex;
   flex-wrap: wrap;
@@ -555,7 +555,7 @@ html.has-start { overflow: hidden; }
   align-items: center;
   gap: 12px;
   margin-top: 18px;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1rem;
   color: var(--ink-soft);
   text-decoration: none;
@@ -592,7 +592,7 @@ html.has-start { overflow: hidden; }
   position: absolute;
   top: -18px;
   right: -34px;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1.35rem;
   font-weight: 600;
   line-height: 1;
@@ -668,7 +668,7 @@ html.has-start { overflow: hidden; }
   transition: background-color 0.2s ease, padding 0.25s ease;
 }
 .list-n { grid-area: n; font-size: 0.75rem; color: var(--ink-soft); }
-.list-title { grid-area: title; font-family: var(--round); font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.1; }
+.list-title { grid-area: title; font-family: var(--display); font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.1; }
 .list-kind { grid-area: kind; font-size: 0.88rem; color: var(--ink-soft); }
 .list-arrow { grid-area: arrow; font-size: 0.8rem; opacity: 0; transform: translateX(-6px); transition: opacity 0.2s ease, transform 0.2s ease; }
 .list-row.is-on, .list-row:hover { background: var(--paper); padding-left: 18px; }
@@ -698,7 +698,7 @@ html.has-start { overflow: hidden; }
   inset: 0;
   display: grid;
   place-items: center;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1.05rem;
   color: var(--ink-soft);
 }
@@ -710,7 +710,7 @@ html.has-start { overflow: hidden; }
   margin-top: 14px;
   padding: 0 6px;
 }
-.preview-title { margin: 0; font-family: var(--round); font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.05; }
+.preview-title { margin: 0; font-family: var(--display); font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 700; line-height: 1.05; }
 .preview-kind { margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
 
 /* the pencil squiggle that draws itself on the preview */
@@ -876,7 +876,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .level-tag { display: flex; align-items: center; gap: 12px; margin: 0; }
 .level-number { background: var(--paper); }
 .level-got {
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1.05rem;
   font-weight: 600;
   opacity: 0;
@@ -940,7 +940,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .level .project-hero-photo .project-image { border-radius: 18px; }
 .level .project-page-title {
   margin: 0;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 3.8rem);
   font-weight: 700;
   line-height: 1;
@@ -975,7 +975,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 }
 .level .section-title {
   margin: 0 0 20px;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: clamp(1.7rem, 3.4vw, 2.4rem);
   font-weight: 700;
   line-height: 1.1;
@@ -1034,7 +1034,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .level .polaroid figcaption.project-title {
   display: block;
   margin: 10px 6px 0;
-  font-family: var(--round);
+  font-family: var(--display);
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.05;
@@ -1061,7 +1061,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   background: var(--swatch);
   box-shadow: 0 0 0 6px var(--paper), 0 0 0 8px var(--ink);
 }
-.level .palette-name { display: block; font-family: var(--round); font-size: 1rem; font-weight: 600; }
+.level .palette-name { display: block; font-family: var(--display); font-size: 1rem; font-weight: 600; }
 .level .palette code { font-family: var(--pixel); font-size: 0.7rem; color: var(--ink-soft); }
 
 /* ----- the Snowbombing poster slider (works by itself, with CSS) ----- */
@@ -1079,7 +1079,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .level .record-poster:nth-child(3) { --col: 0.5; --row: 1; }
 .level .record-zones { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); }
 .level .record-zone { cursor: pointer; }
-.level .record-titles { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 20px 0 4px; padding: 0; list-style: none; font-family: var(--round); font-size: 1.05rem; font-weight: 500; }
+.level .record-titles { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 20px 0 4px; padding: 0; list-style: none; font-family: var(--display); font-size: 1.05rem; font-weight: 500; }
 .level .record-titles li { opacity: 0.35; transition: opacity 0.3s 99999s; }
 .level .record-titles li:first-child { opacity: 1; }
 .level .record-hint { margin: 0; font-size: 0.875rem; color: var(--ink-soft); }
@@ -1152,7 +1152,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   box-shadow: 0 3px 0 rgba(43, 45, 92, 0.25);
 }
 .level-next-text { display: grid; gap: 10px; }
-.level-next-name { font-family: var(--round); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.05; }
+.level-next-name { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.05; }
 .level-back { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
 
 @media (max-width: 860px) {
