@@ -112,8 +112,8 @@
     a.addEventListener("click", () => burst(...middleOf(a.querySelector(".pixel-label") || a), 6));
   });
 
-  // the lime buttons squish and puff back when pressed
-  const SQUISHY = ".pill--lime, .contact-email, .go-next .pixel-label, .play, .start-button";
+  // the pink buttons squish and puff back when pressed
+  const SQUISHY = ".pill--pop, .contact-email, .go-next .pixel-label, .play, .start-button";
   document.addEventListener("pointerdown", (e) => {
     if (calm.matches || !(e.target instanceof Element)) return;
     const b = e.target.closest(".go-next") ? e.target.closest(".go-next").querySelector(".pixel-label") : e.target.closest(SQUISHY);
@@ -420,7 +420,7 @@
         else if (level.open) finishClose(false);
       });
 
-      // the lime bar along the top fills up as you scroll through the level
+      // the pink bar along the top fills up as you scroll through the level
       function updateProgress() {
         const max = level.scrollHeight - level.clientHeight;
         progress.style.transform = `scaleX(${max > 0 ? Math.min(level.scrollTop / max, 1) : 1})`;
@@ -560,7 +560,7 @@
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1], b = points[i];
       const life = 1 - (now - b.t) / LIFE;
-      ctx.strokeStyle = `rgba(74, 56, 72, ${(life * 0.85).toFixed(3)})`;
+      ctx.strokeStyle = `rgba(43, 45, 92, ${(life * 0.85).toFixed(3)})`;
       ctx.lineWidth = 1.4 + life * 2.4;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
