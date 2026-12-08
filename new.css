@@ -825,12 +825,11 @@ body[data-screen="contact"] .bottombar { display: none; }
 .head-frames { display: flex; gap: 8px; align-items: center; }
 .star-count { transition: background-color 0.3s ease; }
 .star-count.is-clear { background: var(--lime); }
+.list-n { display: grid; justify-items: center; gap: 4px; }
 .list-star {
-  display: inline-block;
-  width: 0.7em;
-  height: 0.7em;
-  margin-left: 0.3em;
-  vertical-align: 0.05em;
+  display: block;
+  width: 15px;
+  height: 15px;
 }
 .list-star.is-fresh { animation: star-pop 0.7s 0.35s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
 @keyframes star-pop {
@@ -840,4 +839,432 @@ body[data-screen="contact"] .bottombar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .is-squish, .list-star.is-fresh { animation: none; }
+}
+
+/* ===================================================================
+   LEVEL: a project, opened in a full window over the page.
+   The content comes from projects/<name>.html (same classes as there).
+   =================================================================== */
+.level {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cream);
+  color: var(--plum);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: center;
+}
+.level::backdrop { background: rgba(74, 56, 72, 0.35); }
+html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
+
+/* the bar along the top: level number, the star, EXIT, and a progress line */
+.level-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 18px clamp(20px, 5vw, 56px);
+  background: var(--cream);
+  transition: box-shadow 0.2s ease;
+}
+.level-bar.is-scrolled { box-shadow: 0 2px 0 var(--line); }
+.level-tag { display: flex; align-items: center; gap: 12px; margin: 0; }
+.level-number { background: var(--paper); }
+.level-got {
+  font-family: var(--hand);
+  font-size: 1.35rem;
+  font-weight: 700;
+  opacity: 0;
+}
+.level.is-new-star .level-got { animation: got-it 0.6s 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes got-it {
+  from { opacity: 0; transform: translateY(8px) rotate(-8deg) scale(0.6); }
+  to   { opacity: 1; transform: rotate(-4deg); }
+}
+.level-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 2px solid var(--plum);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 2px 2px 0 var(--plum);
+  color: var(--plum);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.level-exit:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--plum); }
+.level-exit:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--plum); }
+.level-esc { padding: 1px 5px; border-radius: 4px; background: var(--cream); color: var(--plum-soft); font-size: 0.62rem; }
+.level-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  overflow: hidden;
+}
+.level-progress span {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.level-body, .level-end {
+  width: min(100% - 2 * clamp(20px, 5vw, 56px), 1080px);
+  margin: 0 auto;
+}
+
+/* ----- the intro: picture + title + stats, on a white card ----- */
+.level .project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  margin-top: 12px;
+  padding: clamp(18px, 3vw, 32px);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: 0 18px 40px -26px rgba(74, 56, 72, 0.45);
+}
+.level .project-hero-photo { margin: 0; }
+.level .project-hero-photo .project-image { border-radius: 18px; }
+.level .project-page-title {
+  margin: 0;
+  font-family: var(--round);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.level .project-page-meta {
+  margin: 12px 0 18px;
+  font-family: var(--pixel);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--plum-soft);
+}
+.level .project-summary { margin: 0 0 24px; max-width: 46ch; font-size: 1.1rem; line-height: 1.55; }
+/* the facts as a little stats box */
+.level .project-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px 20px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 2px dashed var(--line);
+  border-radius: 14px;
+}
+.level .project-facts dt { font-family: var(--pixel); font-size: 0.68rem; text-transform: uppercase; color: var(--plum-soft); }
+.level .project-facts dt::before { content: "▸ "; }
+.level .project-facts dd { margin: 4px 0 0; font-size: 0.95rem; }
+
+/* ----- sections: numbered like stages 1-1, 1-2… ----- */
+.level-body { counter-reset: stage; }
+.level .project-section {
+  counter-increment: stage;
+  padding: clamp(40px, 6vw, 64px) 0 0;
+}
+.level .section-title {
+  margin: 0 0 20px;
+  font-family: var(--round);
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.level .section-title::before {
+  content: "Stage 1-" counter(stage);
+  display: block;
+  width: fit-content;
+  margin-bottom: 10px;
+  padding: 3px 8px 2px;
+  border: 2px solid var(--plum);
+  border-radius: 6px;
+  box-shadow: 2px 2px 0 var(--plum);
+  font-family: var(--pixel);
+  font-size: 0.68rem;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.level .section-note { margin: -8px 0 24px; max-width: 62ch; color: var(--plum-soft); }
+.level .project-prose { max-width: 64ch; }
+.level .project-prose p { margin: 0 0 14px; font-size: 1.08rem; line-height: 1.65; color: var(--plum-soft); }
+.level .project-prose + .gallery, .level .project-prose + .palette, .level .project-prose + .record { margin-top: 30px; }
+
+/* ----- pictures: white cards, no tilt; the caption is hand-written ----- */
+.level .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.level .gallery--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.level .gallery--one { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.level .gallery--one.gallery--small { grid-template-columns: minmax(0, 380px); }
+.level .polaroid {
+  margin: 0;
+  padding: 10px 10px 12px;
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 14px 30px -22px rgba(74, 56, 72, 0.5);
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.level .gallery .polaroid:hover { transform: translateY(-4px); }
+.level .project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--cream);
+}
+.level img.project-image { object-fit: cover; }
+.level img.project-image--contain { object-fit: contain; padding: 8%; background: var(--paper); }
+.level div.project-image { border: 2px dashed var(--line); }   /* a picture still to come */
+.level .project-image--poster { aspect-ratio: 2 / 3; }
+.level .project-image--screen { aspect-ratio: 16 / 10; }
+.level .project-image--phone  { aspect-ratio: 9 / 16; }
+.level .project-image--wide   { aspect-ratio: 3 / 2; }
+.level .project-image--slide  { aspect-ratio: 16 / 9; }
+.level img.project-image--app { aspect-ratio: 390 / 844; object-position: top; border-radius: 16px; }
+.level .project-image--top { object-position: top; }
+.level .polaroid .project-title,
+.level .polaroid figcaption.project-title {
+  display: block;
+  margin: 10px 6px 0;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.level .image-credit { display: block; margin: 2px 6px 0; font-size: 0.85rem; color: var(--plum-soft); }
+
+/* ----- a brand palette: round swatches ----- */
+.level .palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 24px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.level .palette li::before {
+  content: "";
+  display: block;
+  width: min(100%, 88px);
+  aspect-ratio: 1;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 0 6px var(--paper), 0 0 0 8px var(--plum);
+}
+.level .palette-name { display: block; font-family: var(--hand); font-size: 1.3rem; font-weight: 700; }
+.level .palette code { font-family: var(--pixel); font-size: 0.7rem; color: var(--plum-soft); }
+
+/* ----- the Snowbombing poster slider (works by itself, with CSS) ----- */
+.level .record { --x: 0; --y: 0; position: relative; max-width: 400px; margin: 0 auto; text-align: center; }
+.level .record-pick { position: absolute; opacity: 0; pointer-events: none; }
+.level .record-frame { position: relative; padding: 10px; border-radius: 20px; background: var(--paper); box-shadow: 0 14px 30px -22px rgba(74, 56, 72, 0.5); }
+.level .record-stage { position: relative; aspect-ratio: 1000 / 1420; overflow: hidden; border-radius: 12px; }
+.level .record-poster {
+  --col: 0; --row: 0;
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: translate(calc((var(--col) - var(--x)) * 100%), calc((var(--row) - var(--y)) * 100%));
+  transition: transform 0.7s cubic-bezier(0.55, 0, 0.25, 1) 99999s;
+}
+.level .record-poster:nth-child(2) { --col: 1; }
+.level .record-poster:nth-child(3) { --col: 0.5; --row: 1; }
+.level .record-zones { position: absolute; inset: 0; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); }
+.level .record-zone { cursor: pointer; }
+.level .record-titles { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 20px 0 4px; padding: 0; list-style: none; font-family: var(--hand); font-size: 1.35rem; }
+.level .record-titles li { opacity: 0.35; transition: opacity 0.3s 99999s; }
+.level .record-titles li:first-child { opacity: 1; }
+.level .record-hint { margin: 0; font-size: 0.875rem; color: var(--plum-soft); }
+@media (hover: hover) {
+  .level .record-hint--touch { display: none; }
+  .level .record:has(.record-zone:hover) .record-poster,
+  .level .record:has(.record-zone:hover) .record-titles li { transition-delay: 0s; }
+  .level .record:has(.record-zone:hover) .record-titles li { opacity: 0.35; }
+  .level .record:has(.record-zone:nth-child(1):hover) { --x: 0; --y: 0; }
+  .level .record:has(.record-zone:nth-child(2):hover) { --x: 1; --y: 0; }
+  .level .record:has(.record-zone:nth-child(3):hover) { --x: 0.5; --y: 1; }
+  .level .record:has(.record-zone:nth-child(1):hover) .record-titles li:nth-child(1),
+  .level .record:has(.record-zone:nth-child(2):hover) .record-titles li:nth-child(2),
+  .level .record:has(.record-zone:nth-child(3):hover) .record-titles li:nth-child(3) { opacity: 1; }
+}
+@media (hover: none) {
+  .level .record-hint--mouse { display: none; }
+  .level .record-poster, .level .record-titles li { transition-delay: 0s; }
+  .level .record:has(#record-2:checked) { --x: 1; --y: 0; }
+  .level .record:has(#record-3:checked) { --x: 0.5; --y: 1; }
+  .level .record:has(.record-pick:checked) .record-titles li { opacity: 0.35; }
+  .level .record:has(#record-1:checked) .record-titles li:nth-child(1),
+  .level .record:has(#record-2:checked) .record-titles li:nth-child(2),
+  .level .record:has(#record-3:checked) .record-titles li:nth-child(3) { opacity: 1; }
+}
+
+/* ----- the end: LEVEL CLEAR + the next level ----- */
+.level-end {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-top: clamp(56px, 8vw, 96px);
+  padding: 36px 0 64px;
+  border-top: 2px dashed var(--line);
+  text-align: center;
+}
+.level-clear { margin: 0; font-size: clamp(0.9rem, 2vw, 1.15rem); animation: blink 1.6s steps(2, start) infinite; }
+.level-next {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 460px);
+  padding: 12px 24px 12px 12px;
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 18px 36px -24px rgba(74, 56, 72, 0.55);
+  color: var(--plum);
+  text-align: left;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.level-next:hover { transform: translateY(-4px) rotate(-0.6deg); }
+.level-next-picture {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--cream);
+}
+.level-next-picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.level-next-picture.fit-contain img { object-fit: contain; padding: 8%; }
+.level-next-label {
+  justify-self: start;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  font-size: 0.72rem;
+  box-shadow: 0 3px 0 rgba(74, 56, 72, 0.25);
+}
+.level-next-text { display: grid; gap: 10px; }
+.level-next-name { font-family: var(--round); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; line-height: 1.05; }
+.level-back { margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+
+@media (max-width: 860px) {
+  .level .project-hero { grid-template-columns: 1fr; }
+  .level .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .level .gallery--one, .level .gallery--one.gallery--small { grid-template-columns: minmax(0, 1fr); }
+  .level-esc { display: none; }
+  .level-next { grid-template-columns: 88px minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .level .gallery, .level .gallery--two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .level.is-new-star .level-got { animation: none; opacity: 1; transform: rotate(-4deg); }
+  .level-clear { animation: none; }
+  .level .record-poster { transition: none !important; }
+}
+
+/* ===== Work: the projects as a level-select grid =====
+   Picture tiles in a grid; the chosen one gets a ▼ cursor and a lime ring;
+   its name and PLAY show in a bar under the grid. */
+.work-list.look-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.look-grid .list-names {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 16px;
+  padding-top: 14px;
+  border: 0;
+}
+.look-grid .list-item { position: relative; border: 0; }
+/* the ▼ cursor over the chosen tile */
+.look-grid .list-item::before {
+  content: "▼";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  z-index: 2;
+  font-family: var(--pixel);
+  font-size: 0.8rem;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+.look-grid .list-item:has(.list-row.is-on)::before { visibility: visible; animation: blink 1s steps(2, start) infinite; }
+.look-grid .list-row {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "thumb" "title";
+  row-gap: 8px;
+  padding: 8px 8px 10px;
+  border: 2px solid var(--plum);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--plum);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.look-grid .list-row.is-on,
+.look-grid .list-row:hover {
+  padding-left: 8px;
+  background: var(--paper);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--plum);
+}
+.look-grid .list-row.is-on { box-shadow: 0 0 0 4px var(--lime), 5px 5px 0 4px var(--plum); }
+.look-grid .list-row:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--plum); }
+.look-grid .list-thumb {
+  display: block;
+  position: relative;
+  grid-area: thumb;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 9px;
+  background: var(--cream);
+}
+.look-grid .list-thumb.fit-contain img { padding: 8%; filter: none; }
+.look-grid .list-thumb--soon { position: relative; font-size: 0.95rem; }
+.look-grid .list-title { font-size: clamp(1rem, 1.4vw, 1.2rem); text-align: center; }
+.look-grid .list-kind, .look-grid .list-arrow { display: none; }
+/* the stage tag sits on the picture's corner, with the star under it */
+.look-grid .list-n {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  padding: 3px 6px 2px;
+  border: 2px solid var(--plum);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--plum);
+  font-size: 0.62rem;
+}
+.look-grid .list-n .list-star { position: absolute; top: -8px; right: -12px; width: 18px; height: 18px; }
+/* the bar under the grid: the chosen level's name, kind and PLAY */
+.look-grid .list-preview {
+  position: static;
+  padding: 12px 14px 12px 20px;
+  border: 2px solid var(--plum);
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--plum);
+}
+.look-grid .preview-picture { display: none; }
+.look-grid .preview-foot { margin: 0; padding: 0; }
+.look-grid .preview-title { font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.look-grid .preview-title::before { content: "▶ "; font-family: var(--pixel); font-size: 0.6em; vertical-align: 0.2em; }
+@media (max-width: 860px) {
+  .look-grid .list-names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .look-grid .list-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "title"; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .look-grid .list-item:has(.list-row.is-on)::before { animation: none; }
+  .look-grid .list-row { transition: none; }
 }

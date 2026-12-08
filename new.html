@@ -18,7 +18,9 @@
   <!-- first visit in this tab: hide the page behind a plain screen until new.js puts up the start screen -->
   <script>
     try {
-      if (sessionStorage.getItem("start-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      // (a shared link straight to a project, like new.html#naru, skips the start screen)
+      if (sessionStorage.getItem("start-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches
+          && (!location.hash || /^#(about|work|contact)$/.test(location.hash)))
         document.documentElement.classList.add("start-pending");
     } catch (e) {}
   </script>
@@ -76,8 +78,8 @@
       <div class="screen-head">
         <h2 class="pixel-label" id="levels-title">Select a level</h2>
         <span class="head-frames">
-          <span class="frame pixel-label">06 levels</span>
-          <span class="frame pixel-label star-count" title="A star for every level you play">★ 0/6</span>
+          <span class="frame pixel-label">04 levels</span>
+          <span class="frame pixel-label star-count" title="A star for every level you play">★ 0/4</span>
         </span>
       </div>
 
@@ -93,11 +95,11 @@
            To add a project: copy one <li>, change the link, picture, number, title and kind.
            data-cats = which filters it shows under: branding, illustration, ux (UX/UI & web), editorial.
            On the picture: fit-contain = show the whole picture; fit-cover = fill the frame. -->
-      <div class="work-list">
+      <div class="work-list look-grid">
         <ol class="list-names">
           <li class="list-item" data-cats="illustration editorial">
             <a class="list-row" href="projects/podcast-cover.html">
-              <span class="pixel-label list-n">01</span>
+              <span class="pixel-label list-n">1-1</span>
               <span class="list-thumb fit-contain"><img src="images/podcast-cover.jpg" alt="" loading="lazy"></span>
               <span class="list-title">Podcast Cover</span>
               <span class="list-kind">Editorial design · Illustration</span>
@@ -106,25 +108,19 @@
           </li>
           <li class="list-item" data-cats="branding">
             <a class="list-row" href="projects/naru.html">
-              <span class="pixel-label list-n">02</span>
+              <span class="pixel-label list-n">1-2</span>
               <span class="list-thumb fit-cover"><img src="images/naru.png" alt="" loading="lazy"></span>
               <span class="list-title">Naru</span>
               <span class="list-kind">Brand identity</span>
               <span class="list-arrow" aria-hidden="true">▶</span>
             </a>
           </li>
-          <li class="list-item" data-cats="illustration">
-            <a class="list-row" href="projects/snowbombing-festival.html">
-              <span class="pixel-label list-n">03</span>
-              <span class="list-thumb fit-contain"><img src="images/snowbombing-series.jpg" alt="" loading="lazy"></span>
-              <span class="list-title">Snowbombing</span>
-              <span class="list-kind">Poster series · Illustration</span>
-              <span class="list-arrow" aria-hidden="true">▶</span>
-            </a>
-          </li>
+          <!-- Snowbombing is set aside for now (its page is still in projects/snowbombing-festival.html).
+               To bring it back, add an <li> like the others with href="projects/snowbombing-festival.html",
+               picture images/snowbombing-series.jpg, title Snowbombing, kind Poster series · Illustration. -->
           <li class="list-item" data-cats="ux branding">
             <a class="list-row" href="projects/petnet.html">
-              <span class="pixel-label list-n">04</span>
+              <span class="pixel-label list-n">1-3</span>
               <span class="list-thumb fit-contain"><img src="images/petnet.png" alt="" loading="lazy"></span>
               <span class="list-title">PetNet</span>
               <span class="list-kind">App concept · UX/UI &amp; branding</span>
@@ -133,22 +129,16 @@
           </li>
           <li class="list-item" data-cats="ux">
             <a class="list-row" href="projects/ecoocean.html">
-              <span class="pixel-label list-n">05</span>
+              <span class="pixel-label list-n">1-4</span>
               <span class="list-thumb fit-contain"><img src="images/ecoocean.png" alt="" loading="lazy"></span>
               <span class="list-title">Ecoocean</span>
               <span class="list-kind">Website redesign</span>
               <span class="list-arrow" aria-hidden="true">▶</span>
             </a>
           </li>
-          <li class="list-item" data-cats="ux">
-            <a class="list-row" href="projects/reef-hotel.html">
-              <span class="pixel-label list-n">06</span>
-              <span class="list-thumb list-thumb--soon"></span>
-              <span class="list-title">Reef Hotel</span>
-              <span class="list-kind">UX/UI · management system</span>
-              <span class="list-arrow" aria-hidden="true">▶</span>
-            </a>
-          </li>
+          <!-- Reef Hotel is set aside for now, until it has pictures (its page is still in projects/reef-hotel.html).
+               To bring it back: data-cats="ux", href="projects/reef-hotel.html", kind UX/UI · management system;
+               with no picture yet, use <span class="list-thumb list-thumb--soon"></span>. -->
         </ol>
 
         <!-- the big preview: new.js fills it from the row you're on -->
@@ -274,6 +264,29 @@
       <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </footer>
+
+  <!-- ===== A project opens as a "level" on top of the page.
+       Its content comes from the project's own page (projects/...html), filled in by new.js,
+       so each project is still edited in one place. ===== -->
+  <dialog class="level" aria-label="Project">
+    <div class="level-bar">
+      <p class="level-tag"><span class="frame pixel-label level-number">Level 01</span> <span class="level-got" aria-hidden="true">★ got it!</span></p>
+      <button class="level-exit pixel-label" type="button">✕ Exit <span class="level-esc" aria-hidden="true">esc</span></button>
+      <span class="level-progress" aria-hidden="true"><span></span></span>
+    </div>
+    <div class="level-body"></div>
+    <div class="level-end">
+      <p class="pixel-label level-clear">★ Level clear! ★</p>
+      <a class="level-next" href="#">
+        <span class="level-next-picture" aria-hidden="true"></span>
+        <span class="level-next-text">
+          <span class="pixel-label level-next-label">Next level ▶</span>
+          <span class="level-next-name"></span>
+        </span>
+      </a>
+      <button class="level-back go-next" type="button"><span>or</span> <span class="pixel-label">◀ Level select</span></button>
+    </div>
+  </dialog>
 
   <script src="new.js" defer></script>
 </body>

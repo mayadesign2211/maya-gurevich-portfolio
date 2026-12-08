@@ -87,7 +87,7 @@
       s.innerHTML = STAR;
       s.style.left = x + "px";
       s.style.top = y + "px";
-      document.body.appendChild(s);
+      (document.querySelector("dialog[open]") || document.body).appendChild(s);   // inside an open level, or it hides behind it
       const angle = (-90 + (i - (count - 1) / 2) * (150 / count) + (Math.random() * 16 - 8)) * Math.PI / 180;
       const dist = 46 + Math.random() * 40;
       const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist;
@@ -131,8 +131,9 @@
   const menuLinks = [...document.querySelectorAll(".menu-link")];
   const narrow = window.matchMedia("(max-width: 860px)");
   function showScreen(id, { scroll = false } = {}) {
-    // no (or an unknown) #address: start with ABOUT, the first stop of the journey
-    const target = screens.find((s) => s.id === id) || screens.find((s) => s.id === "about");
+    // a project address (#naru) belongs to WORK; no (or an unknown) #address: start with ABOUT, the first stop of the journey
+    const isProject = id && document.querySelector(`.list-row[href="projects/${id}.html"]`);
+    const target = screens.find((s) => s.id === id) || screens.find((s) => s.id === (isProject ? "work" : "about"));
     // the page knows which screen is open (the footer hides on CONTACT, which already has the email)
     document.body.dataset.screen = target.id;
     screens.forEach((s) => {
@@ -248,7 +249,7 @@
     try { played = JSON.parse(localStorage.getItem("levels-played") || "[]"); } catch (e) {}
     const keyOf = (row) => row.getAttribute("href");
     function giveStar(row, fresh) {
-      const title = row.querySelector(".list-title");
+      const title = row.querySelector(".list-n");   // the star sits under the level number
       if (title.querySelector(".list-star")) return;
       const s = document.createElement("span");
       s.className = "list-star" + (fresh ? " is-fresh" : "");
@@ -260,24 +261,176 @@
       counter.textContent = got === rows.length ? `★ ${got}/${rows.length} all clear!` : `★ ${got}/${rows.length}`;
       counter.classList.toggle("is-clear", got === rows.length);
     }
-    let fresh = null;
-    try { fresh = sessionStorage.getItem("new-star"); sessionStorage.removeItem("new-star"); } catch (e) {}
-    rows.forEach((row) => {
-      if (played.includes(keyOf(row))) giveStar(row, keyOf(row) === fresh);
-      row.addEventListener("click", () => {
-        if (played.includes(keyOf(row))) return;
-        played.push(keyOf(row));
-        try {
-          localStorage.setItem("levels-played", JSON.stringify(played));
-          sessionStorage.setItem("new-star", keyOf(row));   // so the star pops when you come back
-        } catch (e) {}
-      });
-    });
+    rows.forEach((row) => { if (played.includes(keyOf(row))) giveStar(row, false); });
     updateCounter();
-    // coming back from a project: its new star pops, with a little burst
-    const freshStar = work.querySelector(".list-star.is-fresh");
-    if (freshStar && !work.hidden) {
-      window.addEventListener("load", () => setTimeout(() => burst(...middleOf(freshStar), 6), 350), { once: true });
+    function collect(row) {
+      if (played.includes(keyOf(row))) return false;
+      played.push(keyOf(row));
+      try { localStorage.setItem("levels-played", JSON.stringify(played)); } catch (e) {}
+      giveStar(row, true);
+      updateCounter();
+      return true;
+    }
+
+    /* ---------- a project opens as a LEVEL: a full window over the page ---------- */
+    const level = document.querySelector(".level");
+    if (level && typeof level.showModal === "function") {
+      const body = level.querySelector(".level-body");
+      const bar = level.querySelector(".level-bar");
+      const numberEl = level.querySelector(".level-number");
+      const next = level.querySelector(".level-next");
+      const progress = level.querySelector(".level-progress span");
+      const homeTitle = document.title;
+      const cache = new Map();          // project name -> { title, html }
+      let openRow = null;               // the row of the open level
+      let fromRow = null;               // the row it was opened from (focus returns there)
+      let newStar = false;              // did this visit earn a star?
+
+      const nameOf = (row) => row.getAttribute("href").replace(/^projects\/|\.html$/g, "");
+      const rowOf = (name) => rows.find((r) => nameOf(r) === name);
+
+      async function load(name) {
+        if (cache.has(name)) return cache.get(name);
+        const url = new URL("projects/" + name + ".html", location.href);
+        const res = await fetch(url);
+        if (!res.ok) throw new Error("Could not load " + url);
+        const page = new DOMParser().parseFromString(await res.text(), "text/html");
+        const main = page.querySelector("main");
+        // the project file lives in /projects/, so its paths start with "../": fix them
+        main.querySelectorAll("[src]").forEach((el) => el.setAttribute("src", new URL(el.getAttribute("src"), url).href));
+        main.querySelectorAll(".project-nav").forEach((el) => el.remove());   // the level has its own "next"
+        const project = { title: page.title, html: main.innerHTML };
+        cache.set(name, project);
+        return project;
+      }
+
+      // the window grows out of the preview picture (or the row) it was opened from
+      function grow(from) {
+        if (calm.matches) return;
+        let start = "translateY(40px) scale(0.97)";
+        if (from) {
+          const a = from.getBoundingClientRect(), b = level.getBoundingClientRect();
+          if (a.width) {
+            const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+            start = `translate(${dx}px, ${dy}px) scale(${Math.max(a.width / b.width, 0.15)}, ${Math.max(a.height / b.height, 0.1)})`;
+          }
+        }
+        level.animate([
+          { transform: start, opacity: 0.4, borderRadius: "28px" },
+          { transform: "scale(1.01, 0.99)", opacity: 1, offset: 0.8 },
+          { transform: "none", opacity: 1, borderRadius: "0px" }
+        ], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+      }
+
+      // history: "push" when a level opens, "replace" when going to the next level (one Exit always exits)
+      async function open(name, how, from) {
+        const row = rowOf(name);
+        if (!row) return;
+        let project;
+        try { project = await load(name); }
+        catch (e) { location.href = "projects/" + name + ".html"; return; }   // fall back to the page itself
+
+        openRow = row;
+        show(row);
+        body.innerHTML = project.html;
+        const n = rows.indexOf(row);
+        numberEl.textContent = "Level " + String(n + 1).padStart(2, "0");
+        newStar = collect(row);
+        level.classList.toggle("is-new-star", newStar);
+
+        // "next level": the next project in the list (after the last, back to the first)
+        const nextRow = rows[(n + 1) % rows.length];
+        next.href = nextRow.getAttribute("href");
+        next.querySelector(".level-next-name").textContent = nextRow.querySelector(".list-title").firstChild.textContent.trim();
+        const pic = next.querySelector(".level-next-picture");
+        const thumb = nextRow.querySelector(".list-thumb");
+        const img = thumb.querySelector("img");
+        pic.className = "level-next-picture " + (thumb.classList.contains("fit-cover") ? "fit-cover" : "fit-contain");
+        pic.innerHTML = img ? `<img src="${img.getAttribute("src")}" alt="">` : "";
+
+        level.setAttribute("aria-label", project.title);
+        document.title = project.title;
+        if (how === "push") history.pushState({ level: name }, "", "#" + name);
+        if (how === "replace") history.replaceState({ level: name }, "", "#" + name);
+
+        if (!level.open) {
+          fromRow = row;
+          level.showModal();
+          level.scrollTop = 0;
+          grow(from);
+        } else {
+          level.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
+        }
+        updateProgress();
+        if (newStar) setTimeout(() => burst(...middleOf(level.querySelector(".level-got")), 7), calm.matches ? 0 : 600);
+      }
+
+      function finishClose(clearAddress) {
+        const done = () => {
+          level.close();
+          body.innerHTML = "";
+          document.title = homeTitle;
+          if (clearAddress) history.replaceState(null, "", "#work");
+          const back = openRow || fromRow;
+          if (back) {
+            show(back);
+            back.focus({ preventScroll: true });
+            // the star you just earned pops on the list, with a burst
+            const star = back.querySelector(".list-star.is-fresh");
+            if (star) {
+              star.classList.remove("is-fresh");
+              void star.offsetWidth;
+              star.classList.add("is-fresh");
+              setTimeout(() => burst(...middleOf(star), 6), calm.matches ? 0 : 450);
+            }
+          }
+          openRow = fromRow = null;
+        };
+        if (calm.matches) return done();
+        level.animate([
+          { transform: "none", opacity: 1 },
+          { transform: "translateY(30px) scale(0.97)", opacity: 0 }
+        ], { duration: 220, easing: "ease-in" }).finished.then(done);
+      }
+      // exiting goes "back", so the browser's back button and Exit agree
+      function exit() {
+        if (history.state && history.state.level) history.back();
+        else finishClose(true);
+      }
+
+      // clicking a row (or PLAY in the preview) enters the level; ctrl/cmd-click still opens the page in a new tab
+      rows.forEach((row) => row.addEventListener("click", (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(nameOf(row), "push", row);   // the level grows out of the tile
+      }));
+      next.addEventListener("click", (e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(next.getAttribute("href").replace(/^projects\/|\.html$/g, ""), "replace");
+      });
+      level.querySelector(".level-exit").addEventListener("click", exit);
+      level.querySelector(".level-back").addEventListener("click", exit);
+      level.addEventListener("cancel", (e) => { e.preventDefault(); exit(); });   // Esc
+
+      // back / forward buttons
+      window.addEventListener("popstate", () => {
+        const name = location.hash.slice(1);
+        if (rowOf(name)) open(name, null);
+        else if (level.open) finishClose(false);
+      });
+
+      // the lime bar along the top fills up as you scroll through the level
+      function updateProgress() {
+        const max = level.scrollHeight - level.clientHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(level.scrollTop / max, 1) : 1})`;
+        bar.classList.toggle("is-scrolled", level.scrollTop > 8);
+      }
+      level.addEventListener("scroll", updateProgress, { passive: true });
+
+      // opened from a shared link like new.html#naru
+      const startName = location.hash.slice(1);
+      if (rowOf(startName)) open(startName, null);
     }
 
     // filters: matching projects stay, the rest fade back (and can't be tabbed to)
@@ -304,7 +457,8 @@
   const root = document.documentElement;
   let seen = false;
   try { seen = sessionStorage.getItem("start-seen") === "1"; } catch (e) {}
-  if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const toProject = location.hash && !/^#(about|work|contact)$/.test(location.hash);  // a link straight to a project
+  if (seen || toProject || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     root.classList.remove("start-pending");
     return;
   }
