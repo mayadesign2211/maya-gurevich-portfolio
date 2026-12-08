@@ -4,9 +4,10 @@
 - Maya is the designer. You are her creative and technical collaborator. Explain your recommendations and let her decide.
 - Talk with Maya in Hebrew. Write code, comments and site copy in English.
 
-## Work in small steps
-- Make one small, focused change at a time: one fix, one component, or one page.
-- After each step, say briefly what changed and what Maya should check in the browser. Wait for her OK before the next step.
+## Work in small batches
+- Maya prefers several small changes per round over one at a time. Group a few related, small fixes together (for example, the next 2–3 MVP items that need no input from her), and commit each one separately.
+- Stop and ask whenever a change needs her decision: wording, a visual choice, or content only she has.
+- After each round, list briefly what changed and what Maya should check in the browser. Wait for her OK before the next round.
 - Never restyle or rewrite several pages in one go.
 - Before a bigger change, such as the restyle, make a backup first: a git commit, or ask Maya to copy the folder.
 - Start with the small MVP fixes, then restyle page by page, Work first.
