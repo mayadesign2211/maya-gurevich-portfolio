@@ -395,9 +395,9 @@
       if (rowOf(startName)) open(startName, null);
     }
 
-    // filters: matching projects stay, the rest fade back (and can't be tabbed to)
+    // filters (hidden for now in new.html): matching projects stay, the rest fade back (and can't be tabbed to)
     const filters = work.querySelector(".filters");
-    filters.addEventListener("click", (e) => {
+    if (filters) filters.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       const key = b.dataset.filter;
