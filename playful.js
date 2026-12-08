@@ -52,6 +52,37 @@
     });
   }
 
+  /* ---------- 4. Email: a click copies it, and a "copied!" sticker pops up ---------- */
+  document.querySelectorAll('.contact-link[href^="mailto:"]').forEach((link) => {
+    const email = link.getAttribute("href").replace("mailto:", "");
+    link.title = "click to copy";
+    link.setAttribute("aria-label", email + ", click to copy");
+    const sticker = document.createElement("span");
+    sticker.className = "copied-sticker";
+    sticker.setAttribute("role", "status");   // screen readers hear "copied!"
+    link.appendChild(sticker);
+    let timer;
+    link.addEventListener("click", async (e) => {
+      if (!navigator.clipboard) return;       // no clipboard: just open the mail app
+      e.preventDefault();
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (err) {
+        window.location.href = link.href;      // copying was blocked: open the mail app instead
+        return;
+      }
+      sticker.textContent = "copied!";
+      link.classList.remove("is-copied");
+      void link.offsetWidth;                   // restart the pop if clicked again
+      link.classList.add("is-copied");
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        link.classList.remove("is-copied");
+        sticker.textContent = "";
+      }, 1800);
+    });
+  });
+
   /* ---------- 2 + 3. Loading cover with the pencil line ---------- */
   let seen = false;
   try { seen = sessionStorage.getItem("cover-seen") === "1"; } catch (e) {}
