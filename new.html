@@ -47,10 +47,11 @@
              (the photo shows when you hover) -->
         <div class="avatar" role="img" aria-label="Illustration of Maya">
           <span class="avatar-placeholder" aria-hidden="true">illustrated me<br><small>(photo on hover)</small></span>
-          <span class="avatar-hi" aria-hidden="true">hi!</span>
+          <!-- a hand-written "hi!" with a little drawn arrow pointing at the portrait -->
+          <span class="avatar-hi" aria-hidden="true">hi!<svg viewBox="0 0 40 30"><path d="M36 4C26 6 16 12 10 24"/><path d="M8 15l2 10 9-4"/></svg></span>
         </div>
         <div class="player-stats">
-          <p class="pill pill--butter pixel-label">Player 1</p>
+          <p class="frame pixel-label">Player 1</p>
           <p class="pixel-label player-class">Class:<br>Illustrator &amp;<br>brand &amp; UX/UI designer</p>
         </div>
       </div>
@@ -58,12 +59,13 @@
       <h1 class="player-hello" id="player-hello">Hello, I'm <span class="name">Maya</span>!</h1>
       <p class="player-intro">Creating little worlds through illustration, colors and design.</p>
 
-      <ul class="chips" aria-label="What I do">
-        <li class="chip chip--lilac">Illustration</li>
-        <li class="chip chip--butter">Branding</li>
-        <li class="chip chip--peach">Typography</li>
-        <li class="chip chip--sage">Editorial</li>
-        <li class="chip chip--blush">UX/UI</li>
+      <!-- what I do, like a game's list of skills -->
+      <ul class="skills pixel-label" aria-label="What I do">
+        <li>Illustration</li>
+        <li>Branding</li>
+        <li>Typography</li>
+        <li>Editorial</li>
+        <li>UX/UI</li>
       </ul>
     </section>
 
@@ -71,105 +73,91 @@
     <!-- ===== Right: one "screen" at a time — work, about or contact (the menu switches them) ===== -->
     <div class="screens">
     <section class="screen levels" id="work" aria-labelledby="levels-title">
-      <div class="screen-head levels-head">
+      <div class="screen-head">
         <h2 class="pixel-label" id="levels-title">Select a level</h2>
-        <span class="pill pill--lilac pixel-label level-count" aria-hidden="true">LVL 01 / 06</span>
+        <span class="frame pixel-label">06 levels</span>
       </div>
 
-      <!-- Each project is a card ("level"). The first one is on top of the pile.
-           To add a project: copy one <article>, change the colour (--tint), picture, title, kind and link.
-           fit-contain = show the whole picture on the coloured background; fit-cover = fill the frame. -->
-      <div class="levels-deck" role="region" aria-roledescription="carousel" aria-label="Projects">
-        <div class="level-stack">
-          <article class="level-card" style="--tint: var(--butter)">
-            <div class="level-picture fit-contain">
-              <img src="images/podcast-cover.jpg" alt="Cover for the podcast חור בהשכלה: a yellow single-line brain on purple" draggable="false">
-            </div>
-            <div class="level-foot">
-              <div>
-                <h3 class="level-title">Podcast Cover</h3>
-                <p class="level-kind">Editorial design · Illustration</p>
-              </div>
-              <a class="play" href="projects/podcast-cover.html">Play <span aria-hidden="true">▶</span></a>
-            </div>
-          </article>
+      <!-- Filters: a game menu. data-filter must match the words in each project's data-cats. -->
+      <div class="filters" role="group" aria-label="Show projects by type">
+        <button type="button" class="pixel-label" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="pixel-label" data-filter="branding" aria-pressed="false">Branding</button>
+        <button type="button" class="pixel-label" data-filter="illustration" aria-pressed="false">Illustration</button>
+        <button type="button" class="pixel-label" data-filter="ux" aria-pressed="false">UX/UI &amp; web</button>
+      </div>
 
-          <article class="level-card" style="--tint: var(--blush)">
-            <div class="level-picture fit-cover">
-              <img src="images/naru.png" alt="Naru, a ramen restaurant brand" draggable="false">
-            </div>
-            <div class="level-foot">
-              <div>
-                <h3 class="level-title">Naru</h3>
-                <p class="level-kind">Brand identity</p>
-              </div>
-              <a class="play" href="projects/naru.html">Play <span aria-hidden="true">▶</span></a>
-            </div>
-          </article>
+      <!-- The projects. Hovering (or tabbing to) a row shows it big in the preview next to the list.
+           To add a project: copy one <li>, change the link, picture, number, title and kind.
+           data-cats = which filters it shows under: branding, illustration, ux (UX/UI & web), editorial.
+           On the picture: fit-contain = show the whole picture; fit-cover = fill the frame. -->
+      <div class="work-list">
+        <ol class="list-names">
+          <li class="list-item" data-cats="illustration editorial">
+            <a class="list-row" href="projects/podcast-cover.html">
+              <span class="pixel-label list-n">01</span>
+              <span class="list-thumb fit-contain"><img src="images/podcast-cover.jpg" alt="" loading="lazy"></span>
+              <span class="list-title">Podcast Cover</span>
+              <span class="list-kind">Editorial design · Illustration</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
+          </li>
+          <li class="list-item" data-cats="branding">
+            <a class="list-row" href="projects/naru.html">
+              <span class="pixel-label list-n">02</span>
+              <span class="list-thumb fit-cover"><img src="images/naru.png" alt="" loading="lazy"></span>
+              <span class="list-title">Naru</span>
+              <span class="list-kind">Brand identity</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
+          </li>
+          <li class="list-item" data-cats="illustration">
+            <a class="list-row" href="projects/snowbombing-festival.html">
+              <span class="pixel-label list-n">03</span>
+              <span class="list-thumb fit-contain"><img src="images/snowbombing-series.jpg" alt="" loading="lazy"></span>
+              <span class="list-title">Snowbombing</span>
+              <span class="list-kind">Poster series · Illustration</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
+          </li>
+          <li class="list-item" data-cats="ux branding">
+            <a class="list-row" href="projects/petnet.html">
+              <span class="pixel-label list-n">04</span>
+              <span class="list-thumb fit-contain"><img src="images/petnet.png" alt="" loading="lazy"></span>
+              <span class="list-title">PetNet</span>
+              <span class="list-kind">App concept · UX/UI &amp; branding</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
+          </li>
+          <li class="list-item" data-cats="ux">
+            <a class="list-row" href="projects/ecoocean.html">
+              <span class="pixel-label list-n">05</span>
+              <span class="list-thumb fit-contain"><img src="images/ecoocean.png" alt="" loading="lazy"></span>
+              <span class="list-title">Ecoocean</span>
+              <span class="list-kind">Website redesign</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
+          </li>
+          <li class="list-item" data-cats="ux">
+            <a class="list-row" href="projects/reef-hotel.html">
+              <span class="pixel-label list-n">06</span>
+              <span class="list-thumb list-thumb--soon"></span>
+              <span class="list-title">Reef Hotel</span>
+              <span class="list-kind">UX/UI · management system</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
+          </li>
+        </ol>
 
-          <article class="level-card" style="--tint: var(--sage)">
-            <div class="level-picture fit-contain">
-              <img src="images/snowbombing-series.jpg" alt="Snowbombing Festival: the series of three posters" draggable="false">
+        <!-- the big preview: new.js fills it from the row you're on -->
+        <div class="list-preview card" aria-hidden="true">
+          <div class="preview-picture"></div>
+          <div class="preview-foot">
+            <div>
+              <p class="preview-title"></p>
+              <p class="preview-kind"></p>
             </div>
-            <div class="level-foot">
-              <div>
-                <h3 class="level-title">Snowbombing</h3>
-                <p class="level-kind">Poster series · Illustration</p>
-              </div>
-              <a class="play" href="projects/snowbombing-festival.html">Play <span aria-hidden="true">▶</span></a>
-            </div>
-          </article>
-
-          <article class="level-card" style="--tint: var(--lilac)">
-            <div class="level-picture fit-contain">
-              <img src="images/petnet.png" alt="PetNet logo: a paw print inside a heart drawn with a single line, on a turquoise background" draggable="false">
-            </div>
-            <div class="level-foot">
-              <div>
-                <h3 class="level-title">PetNet</h3>
-                <p class="level-kind">App concept · UX/UI &amp; branding</p>
-              </div>
-              <a class="play" href="projects/petnet.html">Play <span aria-hidden="true">▶</span></a>
-            </div>
-          </article>
-
-          <article class="level-card" style="--tint: var(--peach)">
-            <div class="level-picture fit-contain fit-white">
-              <img src="images/ecoocean.png" alt="Ecoocean logo: a teal circle with two wave lines, next to the name in Hebrew and English" draggable="false">
-            </div>
-            <div class="level-foot">
-              <div>
-                <h3 class="level-title">Ecoocean</h3>
-                <p class="level-kind">Website redesign</p>
-              </div>
-              <a class="play" href="projects/ecoocean.html">Play <span aria-hidden="true">▶</span></a>
-            </div>
-          </article>
-
-          <article class="level-card" style="--tint: var(--butter)">
-            <div class="level-picture level-picture--soon">
-              <span>picture coming soon</span>
-            </div>
-            <div class="level-foot">
-              <div>
-                <h3 class="level-title">Reef Hotel</h3>
-                <p class="level-kind">UX/UI · management system</p>
-              </div>
-              <a class="play" href="projects/reef-hotel.html">Play <span aria-hidden="true">▶</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="level-controls">
-          <div class="level-dots" aria-hidden="true"></div>
-          <p class="level-next pixel-label" aria-live="polite"></p>
-          <p class="level-hint" aria-hidden="true">drag to flip</p>
-          <button type="button" class="level-arrow level-prev" aria-label="Previous project">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
-          </button>
-          <button type="button" class="level-arrow level-next-btn" aria-label="Next project">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
+            <span class="play">Play <span>▶</span></span>
+          </div>
         </div>
       </div>
       <a class="go-next go-screen" href="#contact"><span>Seen enough?</span> <span class="pixel-label">Let’s talk ▶</span></a>
@@ -179,7 +167,7 @@
     <section class="screen about" id="about" aria-labelledby="about-title">
       <div class="screen-head">
         <h2 class="pixel-label" id="about-title">Character sheet</h2>
-        <span class="pill pill--blush pixel-label">Save 01</span>
+        <span class="frame pixel-label">Save 01</span>
       </div>
       <div class="sheet card">
         <div class="sheet-block sheet-bio">
@@ -249,7 +237,7 @@
     <section class="screen contact" id="contact" aria-labelledby="contact-title">
       <div class="screen-head">
         <p class="pixel-label">Multiplayer</p>
-        <span class="pill pill--lime pixel-label">Player 2?</span>
+        <span class="frame pixel-label">Player 2?</span>
       </div>
       <div class="contact-card card">
         <h2 class="contact-title" id="contact-title">Let’s play together!</h2>
@@ -259,9 +247,9 @@
           <span class="contact-email-address">Mayag2211@gmail.com</span>
         </a>
         <ul class="contact-socials">
-          <li><a class="chip chip--lilac" href="#" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a class="chip chip--butter" href="#" target="_blank" rel="noopener">Behance</a></li>
-          <li><a class="chip chip--sage" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </section>
