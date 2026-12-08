@@ -81,6 +81,8 @@
   function showScreen(id, { scroll = false } = {}) {
     // no (or an unknown) #address: start with ABOUT, the first stop of the journey
     const target = screens.find((s) => s.id === id) || screens.find((s) => s.id === "about");
+    // the page knows which screen is open (the footer hides on CONTACT, which already has the email)
+    document.body.dataset.screen = target.id;
     screens.forEach((s) => {
       const on = s === target;
       s.hidden = !on;

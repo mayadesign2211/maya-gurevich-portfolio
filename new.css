@@ -773,3 +773,6 @@ html.has-start { overflow: hidden; }
   .list-preview.is-new .doodle path { animation: none; stroke-dashoffset: 0; }
   .filters button[aria-pressed="true"]::before { animation: none; }
 }
+
+/* On CONTACT the email and socials are already in the screen, so the footer would repeat them */
+body[data-screen="contact"] .bottombar { display: none; }
