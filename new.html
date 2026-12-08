@@ -63,10 +63,104 @@
     <section class="levels" id="work" aria-labelledby="levels-title">
       <div class="levels-head">
         <h2 class="pixel-label" id="levels-title">Select a level</h2>
-        <span class="pill pill--lilac pixel-label">LVL 01 / 06</span>
+        <span class="pill pill--lilac pixel-label level-count" aria-hidden="true">LVL 01 / 06</span>
       </div>
-      <div class="levels-deck card">
-        <p class="todo">project cards — step 3</p>
+
+      <!-- Each project is a card ("level"). The first one is on top of the pile.
+           To add a project: copy one <article>, change the colour (--tint), picture, title, kind and link.
+           fit-contain = show the whole picture on the coloured background; fit-cover = fill the frame. -->
+      <div class="levels-deck" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <div class="level-stack">
+          <article class="level-card" style="--tint: var(--butter)">
+            <div class="level-picture fit-contain">
+              <img src="images/podcast-cover.jpg" alt="Cover for the podcast חור בהשכלה: a yellow single-line brain on purple" draggable="false">
+            </div>
+            <div class="level-foot">
+              <div>
+                <h3 class="level-title">Podcast Cover</h3>
+                <p class="level-kind">Editorial design · Illustration</p>
+              </div>
+              <a class="play" href="projects/podcast-cover.html">Play <span aria-hidden="true">▶</span></a>
+            </div>
+          </article>
+
+          <article class="level-card" style="--tint: var(--blush)">
+            <div class="level-picture fit-cover">
+              <img src="images/naru.png" alt="Naru, a ramen restaurant brand" draggable="false">
+            </div>
+            <div class="level-foot">
+              <div>
+                <h3 class="level-title">Naru</h3>
+                <p class="level-kind">Brand identity</p>
+              </div>
+              <a class="play" href="projects/naru.html">Play <span aria-hidden="true">▶</span></a>
+            </div>
+          </article>
+
+          <article class="level-card" style="--tint: var(--sage)">
+            <div class="level-picture fit-contain">
+              <img src="images/snowbombing-series.jpg" alt="Snowbombing Festival: the series of three posters" draggable="false">
+            </div>
+            <div class="level-foot">
+              <div>
+                <h3 class="level-title">Snowbombing</h3>
+                <p class="level-kind">Poster series · Illustration</p>
+              </div>
+              <a class="play" href="projects/snowbombing-festival.html">Play <span aria-hidden="true">▶</span></a>
+            </div>
+          </article>
+
+          <article class="level-card" style="--tint: var(--lilac)">
+            <div class="level-picture fit-contain">
+              <img src="images/petnet.png" alt="PetNet logo: a paw print inside a heart drawn with a single line, on a turquoise background" draggable="false">
+            </div>
+            <div class="level-foot">
+              <div>
+                <h3 class="level-title">PetNet</h3>
+                <p class="level-kind">App concept · UX/UI &amp; branding</p>
+              </div>
+              <a class="play" href="projects/petnet.html">Play <span aria-hidden="true">▶</span></a>
+            </div>
+          </article>
+
+          <article class="level-card" style="--tint: var(--peach)">
+            <div class="level-picture fit-contain fit-white">
+              <img src="images/ecoocean.png" alt="Ecoocean logo: a teal circle with two wave lines, next to the name in Hebrew and English" draggable="false">
+            </div>
+            <div class="level-foot">
+              <div>
+                <h3 class="level-title">Ecoocean</h3>
+                <p class="level-kind">Website redesign</p>
+              </div>
+              <a class="play" href="projects/ecoocean.html">Play <span aria-hidden="true">▶</span></a>
+            </div>
+          </article>
+
+          <article class="level-card" style="--tint: var(--butter)">
+            <div class="level-picture level-picture--soon">
+              <span>picture coming soon</span>
+            </div>
+            <div class="level-foot">
+              <div>
+                <h3 class="level-title">Reef Hotel</h3>
+                <p class="level-kind">UX/UI · management system</p>
+              </div>
+              <a class="play" href="projects/reef-hotel.html">Play <span aria-hidden="true">▶</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="level-controls">
+          <div class="level-dots" aria-hidden="true"></div>
+          <p class="level-next pixel-label" aria-live="polite"></p>
+          <p class="level-hint" aria-hidden="true">drag to flip</p>
+          <button type="button" class="level-arrow level-prev" aria-label="Previous project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+          </button>
+          <button type="button" class="level-arrow level-next-btn" aria-label="Next project">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+        </div>
       </div>
     </section>
   </main>
