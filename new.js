@@ -435,7 +435,7 @@
     <div class="start-content">
       <p class="frame pixel-label">Player 1</p>
       <p class="start-name">MAYA G.</p>
-      <p class="pixel-label start-sub">Illustration · Branding · UX/UI</p>
+      <p class="pixel-label start-sub">UX/UI · Visual design · Illustration</p>
       <div class="start-bar" aria-hidden="true">${"<span></span>".repeat(SEGMENTS)}</div>
       <p class="pixel-label start-percent" aria-hidden="true"><span>0</span>%</p>
       <button type="button" class="start-button pixel-label" disabled>Press start</button>

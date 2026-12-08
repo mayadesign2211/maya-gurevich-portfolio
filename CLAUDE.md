@@ -30,7 +30,7 @@ The site must prove, in this order:
 
 ## MVP: must be live by graduation
 - [x] Work page fixes: the "MAYA G." logo stays on one line (`white-space: nowrap`), project tiles are larger and fill the empty space, the category filters are removed while there are only 4 projects, and the empty circle next to the logo is filled or removed
-- [ ] Hero and loader copy reflect the positioning (UX/UI first, then visual design, then illustration)
+- [x] Hero and loader copy reflect the positioning (UX/UI first, then visual design, then illustration)
 - [ ] Project order: UI projects first (EcoOcean, PetNet), then the visual work
 - [ ] Case study: PetNet
 - [ ] Case study: EcoOcean
