@@ -1303,3 +1303,11 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
 
 /* the ▶ ◀ arrows inside labels and buttons: a bit bigger than the text around them */
 .arrow { display: inline-block; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; }
+
+/* Work: bigger tiles on desktop, so the grid fills the screen (taller pictures, roomier frames) */
+@media (min-width: 861px) {
+  .look-grid .list-names { gap: 26px 20px; }
+  .look-grid .list-row { padding: 10px 10px 14px; row-gap: 12px; }
+  .look-grid .list-thumb { aspect-ratio: 4 / 5; }
+  .look-grid .list-title { font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+}
