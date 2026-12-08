@@ -273,7 +273,7 @@ a { color: inherit; }
 .press-start:hover { transform: translateY(-1px); box-shadow: 0 4px 0 rgba(43, 45, 92, 0.25); }
 .press-start:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(43, 45, 92, 0.25); }
 /* blinks slowly, like a title screen */
-.press-start::after { content: "▶"; display: inline-block; margin-left: 0.6em; font-size: 0.85em; animation: blink 1.2s steps(2, start) infinite; }
+.press-start::after { content: "▶"; display: inline-block; margin-left: 0.5em; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; animation: blink 1.2s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
 
 .copied-pop {
@@ -383,7 +383,7 @@ html.has-start { overflow: hidden; }
   transform: translateY(10px) scale(0.9);
   transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.12s ease;
 }
-.start-button::after { content: "▶"; display: inline-block; margin-left: 0.6em; animation: blink 1.2s steps(2, start) infinite; }
+.start-button::after { content: "▶"; display: inline-block; margin-left: 0.5em; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; animation: blink 1.2s steps(2, start) infinite; }
 .start-screen.is-ready .start-button { opacity: 1; transform: none; }
 .start-screen.is-ready .start-button:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 7px 0 rgba(43, 45, 92, 0.3); }
 .start-screen.is-ready .start-button:active { transform: translateY(5px); box-shadow: 0 0 0 rgba(43, 45, 92, 0.3); }
@@ -609,7 +609,7 @@ html.has-start { overflow: hidden; }
   list-style: none;
   font-size: 0.8rem;
 }
-.skills li::before { content: "▸ "; }
+.skills li::before { content: "▸"; display: inline-block; margin-right: 0.35em; font-size: 1.3em; line-height: 0; }
 
 /* ----- Work: list + preview ----- */
 .filters {
@@ -628,7 +628,7 @@ html.has-start { overflow: hidden; }
   font-size: 0.8rem;
   cursor: pointer;
 }
-.filters button::before { content: "▶ "; visibility: hidden; }
+.filters button::before { content: "▶"; display: inline-block; margin-right: 0.4em; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; visibility: hidden; }
 .filters button:hover { color: var(--ink); }
 .filters button[aria-pressed="true"] { color: var(--ink); }
 .filters button[aria-pressed="true"]::before { visibility: visible; animation: blink 1.2s steps(2, start) infinite; }
@@ -950,7 +950,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   border-radius: 14px;
 }
 .level .project-facts dt { font-family: var(--pixel); font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); }
-.level .project-facts dt::before { content: "▸ "; }
+.level .project-facts dt::before { content: "▸"; display: inline-block; margin-right: 0.35em; font-size: 1.3em; line-height: 0; }
 .level .project-facts dd { margin: 4px 0 0; font-size: 0.95rem; }
 
 /* ----- sections: numbered like stages 1-1, 1-2… ----- */
@@ -1173,11 +1173,11 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .look-grid .list-item::before {
   content: "▼";
   position: absolute;
-  top: -16px;
+  top: -20px;
   left: 50%;
   z-index: 2;
   font-family: var(--pixel);
-  font-size: 0.8rem;
+  font-size: 1.1rem;
   transform: translateX(-50%);
   visibility: hidden;
 }
@@ -1242,7 +1242,7 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .look-grid .preview-picture { display: none; }
 .look-grid .preview-foot { margin: 0; padding: 0; }
 .look-grid .preview-title { font-size: clamp(1.3rem, 2vw, 1.6rem); }
-.look-grid .preview-title::before { content: "▶ "; font-family: var(--pixel); font-size: 0.6em; vertical-align: 0.2em; }
+.look-grid .preview-title::before { content: "▶ "; font-family: var(--pixel); font-size: 0.85em; vertical-align: 0.05em; }
 @media (max-width: 860px) {
   .look-grid .list-names { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .look-grid .list-row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "thumb" "title"; }
@@ -1299,3 +1299,6 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
   .hud-tag { font-size: 0.64rem; padding: 3px 6px 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .hud { transition: none; } }
+
+/* the ▶ ◀ arrows inside labels and buttons: a bit bigger than the text around them */
+.arrow { display: inline-block; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; }
