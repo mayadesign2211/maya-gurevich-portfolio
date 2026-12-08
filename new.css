@@ -13,8 +13,8 @@
   --pop: #ff8fa3;        /* the "game" accent: buttons, active menu (candy pink) */
   --star: #ffd84d;       /* stars (star yellow) */
 
-  --display: "DM Sans", "Helvetica Neue", Arial, sans-serif;  /* headlines, the name (bold DM Sans) */
-  --text: "DM Sans", "Helvetica Neue", Arial, sans-serif;   /* text you read */
+  --display: "Outfit", "Helvetica Neue", Arial, sans-serif;  /* headlines, the name */
+  --text: "Outfit", "Helvetica Neue", Arial, sans-serif;     /* text you read: the same font, lighter */
   --pixel: "Silkscreen", "Courier New", monospace;     /* small game labels */
 
   --radius: 28px;
@@ -197,11 +197,12 @@ a { color: inherit; }
 .player-hello {
   margin: 28px 0 0;
   font-family: var(--display);
-  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
+.name-bang { white-space: nowrap; }   /* "Maya" and its "!" stay on one line */
 .player-intro {
   margin: 14px 0 0;
   max-width: 36ch;
@@ -210,24 +211,8 @@ a { color: inherit; }
 }
 
 
-/* the name's letters: scattered like fridge magnets; click to tidy, click again to scatter */
-.name-letters {
-  all: unset;
-  display: inline-flex;
-  cursor: pointer;
-  border-radius: 8px;
-}
-.name-letters:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
-.name-letter {
-  display: inline-block;
-  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg));
-  transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-.name-letter:nth-child(2) { transition-delay: 0.04s; }
-.name-letter:nth-child(3) { transition-delay: 0.08s; }
-.name-letter:nth-child(4) { transition-delay: 0.12s; }
 @media (prefers-reduced-motion: reduce) {
-  .name-letter, .avatar, .avatar-hi { transition: none; }
+  .avatar, .avatar-hi { transition: none; }
 }
 
 
