@@ -1,3 +1,81 @@
+# Maya Gurevich – Portfolio Website
+
+## Working with Maya
+- Maya is the designer. You are her creative and technical collaborator. Explain your recommendations and let her decide.
+- Talk with Maya in Hebrew. Write code, comments and site copy in English.
+
+## Work in small steps
+- Make one small, focused change at a time: one fix, one component, or one page.
+- After each step, say briefly what changed and what Maya should check in the browser. Wait for her OK before the next step.
+- Never restyle or rewrite several pages in one go.
+- Before a bigger change, such as the restyle, make a backup first: a git commit, or ask Maya to copy the folder.
+- Start with the small MVP fixes, then restyle page by page, Work first.
+
+## The goal (read this first, every time)
+Get Maya interviews for in-house UI/UX roles at gaming companies and playful product companies (consumer apps, education, family/kids, health), within 1–2 months of graduating (Studio 6B, Dec 2026).
+
+Positioning: UI/UX designer with an illustrator's touch.
+
+The site must prove, in this order:
+1. She designs interfaces that work. Case studies show her thinking: problem → users → flow → wireframes → final UI → learnings.
+2. She brings personality others don't. Illustration, a playful game-like feel.
+3. She understands how design becomes product. She coded this site herself.
+
+### Success criteria
+- A recruiter understands who Maya is and what she wants within 30 seconds.
+- One click to a case study and one click to contact, from anywhere on the site.
+- Works well on mobile, because many recruiters open links from LinkedIn on their phones.
+- The loading screen is skippable and only shown on a first visit.
+- Every image has meaningful alt text. Text stays readable: pixel-font labels at least 14px.
+
+## MVP: must be live by graduation
+- [ ] Work page fixes: the "MAYA G." logo stays on one line (`white-space: nowrap`), project tiles are larger and fill the empty space, the category filters are removed while there are only 4 projects, and the empty circle next to the logo is filled or removed
+- [ ] Hero and loader copy reflect the positioning (UX/UI first, then visual design, then illustration)
+- [ ] Project order: UI projects first (EcoOcean, PetNet), then the visual work
+- [ ] Case study: PetNet
+- [ ] Case study: EcoOcean
+- [ ] About: replace the "[where you study · what you're looking for]" placeholder
+- [ ] Contact
+- [ ] Responsive on mobile
+- [ ] Alt text on all images
+- [ ] Deployed at a real URL (Netlify or GitHub Pages)
+
+## Later (good ideas, parked until the MVP is live)
+- Case study: hotel manager system (Figma)
+- "Visual work" section: Naru, the podcast cover, Snowbombing
+- Illustrated self-portrait that turns into a photo on hover
+- Category filters, once there are more projects
+- Extra animations and easter eggs
+
+## Scope guard: how to handle new ideas
+Maya has lots of ideas, and that's a strength. Your job is to help her finish the MVP first. Do not refuse or lecture.
+
+Before building anything new, check it against the goal and the MVP list:
+1. It's on the MVP list, or it clearly helps a recruiter see "a UI/UX designer with personality": go ahead.
+2. It doesn't serve the goal, or it isn't on the MVP list: say so in one or two friendly sentences, then name which MVP item is still open. Offer to add the idea to the "Later" list in this file. Only build it if Maya confirms she wants it now.
+3. Unsure: ask Maya one short question, using the decision filter below.
+
+Decision filter: "Does this help a recruiter see a UI/UX designer with personality?"
+
+When an MVP item is done, tick its box in this file. When an idea gets parked, add it to "Later".
+
+## Visual direction: "dreamy console home" (decided Dec 2026)
+Keep the existing structure and copy. Restyle the visual layer from a classic pixel-gamer look to a modern, soft one. The game feel lives mainly in the words, not in the styling.
+
+Keep from the current code:
+- Page structure: Work, About as a "character sheet" with an "Inventory" of tools, and Contact.
+- The playful copy: "Player 1", "Select a level", level numbers (1-1, 1-2…), "Press start", "Play", "Seen enough? Let's talk".
+- The loading screen and the "doodle with your mouse" cursor.
+
+Change to:
+- Type: rounded, clean fonts, such as Fredoka for headings and Nunito for body text. Keep the pixel font for one or two small tags only (for example "PLAYER 1"), as a wink.
+- Cards: no thick outlines and no hard offset shadows. Use rounded corners with a white frame.
+- Work grid: large rounded tiles in one row. The selected tile is the largest, lifts slightly and gets a colored ring. Browse with the scroll wheel, arrow keys or clicks, and open with Enter.
+- Background: a soft gradient from lavender to pink to cream, with a few small stars and a ringed planet as decoration.
+- Navigation: a pill-shaped nav bar on white.
+- Overall: soft and friendly, not childish. Polish, typography and hierarchy come first, because UI/UX recruiters judge them.
+- No copyrighted characters, logos or UI from existing games (Nintendo, Sega, etc.). The game feel is inspired, not copied.
+
 ## Git
 - Work only on main. Do not create branches.
 - After every completed change, commit right away with a clear English message, without waiting to be asked. A hook pushes it to GitHub automatically, and Vercel publishes it.
