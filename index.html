@@ -17,6 +17,13 @@
   <!-- fonts: Caveat (handwriting), Bricolage Grotesque (the name), DM Sans (text) -->
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- first visit in this tab: hide the page behind a plain cover until playful.js puts up the real one -->
+  <script>
+    try {
+      if (sessionStorage.getItem("cover-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("cover-pending");
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <!-- ===== Top: name + logo on moving dots (above the notebook) ===== -->
@@ -256,5 +263,6 @@
     <div class="project-window-body"></div>
   </dialog>
   <script src="project-window.js" defer></script>
+  <script src="playful.js" defer></script>
 </body>
 </html>
