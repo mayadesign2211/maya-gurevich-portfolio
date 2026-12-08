@@ -561,3 +561,122 @@ a { color: inherit; }
   .press-start::after { animation: none; }
   .copied-pop.is-on { animation: none; opacity: 1; transform: translate(-50%, -6px); }
 }
+
+/* ===== Start screen (first visit in a tab) ===== */
+html.start-pending::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--cream);
+}
+html.start-pending,
+html.has-start { overflow: hidden; }
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--cream);
+  cursor: crosshair;
+  touch-action: none;     /* a finger draws instead of scrolling */
+}
+.start-pencil { position: absolute; inset: 0; width: 100%; height: 100%; }
+.start-content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  pointer-events: none;   /* the pencil keeps drawing over the words */
+}
+.start-content .pill { padding: 5px 12px; }
+.start-name {
+  margin: 4px 0 0;
+  font-family: var(--round);
+  font-size: clamp(3.5rem, 12vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+}
+.start-sub { font-size: 0.72rem; color: var(--plum-soft); }
+
+/* the loading bar: chunky blocks that fill in, like an old game */
+.start-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 5px;
+  border: 3px solid var(--plum);
+  border-radius: 10px;
+}
+.start-bar span {
+  width: clamp(14px, 2.6vw, 22px);
+  height: 18px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background-color 0.1s steps(1);
+}
+.start-bar span.is-on { background: var(--lime); box-shadow: inset 0 -4px 0 rgba(74, 56, 72, 0.15); }
+.start-percent { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+
+.start-button {
+  pointer-events: auto;
+  margin-top: 8px;
+  padding: 14px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--plum);
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(74, 56, 72, 0.3);
+  opacity: 0;
+  transform: translateY(10px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.12s ease;
+}
+.start-button::after { content: "▶"; display: inline-block; margin-left: 0.6em; animation: blink 1.2s steps(2, start) infinite; }
+.start-screen.is-ready .start-button { opacity: 1; transform: none; }
+.start-screen.is-ready .start-button:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 7px 0 rgba(74, 56, 72, 0.3); }
+.start-screen.is-ready .start-button:active { transform: translateY(5px); box-shadow: 0 0 0 rgba(74, 56, 72, 0.3); }
+
+.start-hint {
+  margin: 6px 0 0;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  color: var(--plum-soft);
+  transition: opacity 0.4s ease;
+}
+.start-screen.is-doodling .start-hint { opacity: 0; }
+
+.start-skip {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--plum-soft);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.start-skip:hover { background: var(--butter); color: var(--plum); }
+
+/* leaving: the start screen slides up like a game screen changing; skip just fades */
+.start-screen.is-leaving { animation: start-leave 0.7s cubic-bezier(0.6, 0, 0.3, 1) forwards; pointer-events: none; }
+.start-screen.is-skipping { animation: start-fade 0.3s ease forwards; pointer-events: none; }
+@keyframes start-leave {
+  0%   { transform: none; }
+  20%  { transform: translateY(12px); }
+  100% { transform: translateY(-105%); }
+}
+@keyframes start-fade { to { opacity: 0; } }
+
+@media (max-width: 560px) {
+  .start-hint { display: none; }
+  .start-bar { gap: 3px; }
+}

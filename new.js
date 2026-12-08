@@ -157,7 +157,7 @@
     // arrow keys, unless you're typing somewhere
     document.addEventListener("keydown", (e) => {
       if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
-      if (document.querySelector("dialog[open]")) return;
+      if (document.querySelector("dialog[open]") || document.documentElement.classList.contains("has-start")) return;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { next(); e.preventDefault(); }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { prev(); e.preventDefault(); }
     });
@@ -217,5 +217,121 @@
     });
 
     layout();
+  }
+
+  /* ---------- start screen: loading bar, a pencil to doodle with, then PRESS START ---------- */
+  const root = document.documentElement;
+  let seen = false;
+  try { seen = sessionStorage.getItem("start-seen") === "1"; } catch (e) {}
+  if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.remove("start-pending");
+    return;
+  }
+
+  const SEGMENTS = 12;
+  const screen = document.createElement("div");
+  screen.className = "start-screen";
+  screen.setAttribute("role", "dialog");
+  screen.setAttribute("aria-label", "Welcome");
+  screen.innerHTML = `
+    <canvas class="start-pencil" aria-hidden="true"></canvas>
+    <div class="start-content">
+      <p class="pill pill--butter pixel-label">Player 1</p>
+      <p class="start-name">MAYA G.</p>
+      <p class="pixel-label start-sub">Illustration · Branding · UX/UI</p>
+      <div class="start-bar" aria-hidden="true">${"<span></span>".repeat(SEGMENTS)}</div>
+      <p class="pixel-label start-percent" aria-hidden="true"><span>0</span>%</p>
+      <button type="button" class="start-button pixel-label" disabled>Press start</button>
+      <p class="start-hint" aria-hidden="true">psst, doodle with your mouse</p>
+    </div>
+    <button type="button" class="start-skip pixel-label">Skip</button>`;
+  document.body.appendChild(screen);
+  root.classList.add("has-start");
+  root.classList.remove("start-pending");
+
+  const percentEl = screen.querySelector(".start-percent span");
+  const segs = [...screen.querySelectorAll(".start-bar span")];
+  const startBtn = screen.querySelector(".start-button");
+
+  // the bar takes at least ~1.4s, and holds at 92% until the page (fonts, pictures) has loaded
+  let pageLoaded = document.readyState === "complete";
+  window.addEventListener("load", () => { pageLoaded = true; });
+  const t0 = performance.now();
+  const MIN = 1400;
+  function tick(now) {
+    let p = Math.min((now - t0) / MIN, 1);
+    p = 1 - Math.pow(1 - p, 2.4);
+    let n = Math.round(p * 100);
+    if (!pageLoaded) n = Math.min(n, 92);
+    percentEl.textContent = n;
+    const filled = Math.floor((n / 100) * SEGMENTS);
+    segs.forEach((s, i) => s.classList.toggle("is-on", i < filled));
+    if (n < 100) requestAnimationFrame(tick);
+    else {
+      screen.classList.add("is-ready");
+      startBtn.disabled = false;
+      startBtn.focus({ preventScroll: true });
+    }
+  }
+  requestAnimationFrame(tick);
+
+  let leaving = false;
+  function leave(how) {
+    if (leaving) return;
+    leaving = true;
+    try { sessionStorage.setItem("start-seen", "1"); } catch (e) {}
+    screen.classList.add(how === "start" ? "is-leaving" : "is-skipping");
+    const done = () => {
+      screen.remove();
+      root.classList.remove("has-start");
+      window.removeEventListener("keydown", onKey);
+    };
+    screen.addEventListener("animationend", (e) => { if (e.target === screen) done(); });
+    setTimeout(done, 1200);   // just in case
+  }
+  function onKey(e) {
+    if (e.key === "Escape") leave("skip");
+    if (e.key === "Enter" && !startBtn.disabled && document.activeElement !== startBtn) leave("start");
+  }
+  startBtn.addEventListener("click", () => leave("start"));
+  screen.querySelector(".start-skip").addEventListener("click", () => leave("skip"));
+  window.addEventListener("keydown", onKey);
+
+  /* the pencil: the line follows the mouse (or a finger) and fades away behind it */
+  const canvas = screen.querySelector(".start-pencil");
+  const ctx = canvas.getContext("2d");
+  const LIFE = 900;   // ms a bit of line stays
+  let points = [];
+  let raf = 0;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  screen.addEventListener("pointermove", (e) => {
+    points.push({ x: e.clientX + (Math.random() - 0.5) * 1.2, y: e.clientY + (Math.random() - 0.5) * 1.2, t: performance.now() });
+    screen.classList.add("is-doodling");
+    if (!raf) raf = requestAnimationFrame(draw);
+  });
+  function draw(now) {
+    raf = 0;
+    points = points.filter((p) => now - p.t < LIFE);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const life = 1 - (now - b.t) / LIFE;
+      ctx.strokeStyle = `rgba(74, 56, 72, ${(life * 0.85).toFixed(3)})`;
+      ctx.lineWidth = 1.4 + life * 2.4;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+    if (points.length && !leaving) raf = requestAnimationFrame(draw);
   }
 })();

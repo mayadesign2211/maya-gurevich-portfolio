@@ -15,6 +15,13 @@
   <!-- fonts: Fredoka (round headlines), DM Sans (text), Silkscreen (pixel game labels), Caveat (handwriting) -->
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400..700&family=Silkscreen&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="new.css">
+  <!-- first visit in this tab: hide the page behind a plain screen until new.js puts up the start screen -->
+  <script>
+    try {
+      if (sessionStorage.getItem("start-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("start-pending");
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#work">Skip to projects</a>
