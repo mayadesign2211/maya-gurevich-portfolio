@@ -46,12 +46,16 @@
   }
 
   /* ---------- PRESS START / the email: a click copies the address, and "+1 copied!" floats up ---------- */
-  const pop = document.querySelector(".copied-pop");
-  let popTimer;
   document.querySelectorAll("[data-copy]").forEach((link) => {
     const email = link.dataset.copy;
     link.title = "click to copy";
-    link.setAttribute("aria-label", link.classList.contains("email") ? email + ", click to copy" : "Press start: copy my email address");
+    link.setAttribute("aria-label", link.classList.contains("press-start") ? "Press start: copy my email address" : email + ", click to copy");
+    // each copy button gets its own little "+1 copied!" that floats up from it
+    const pop = document.createElement("span");
+    pop.className = "copied-pop pixel-label";
+    pop.setAttribute("role", "status");
+    link.appendChild(pop);
+    let popTimer;
     link.addEventListener("click", async (e) => {
       if (!navigator.clipboard) return;          // can't copy: the mail app opens as usual
       e.preventDefault();
@@ -61,12 +65,7 @@
         window.location.href = link.href;        // copying was blocked: open the mail app instead
         return;
       }
-      if (!pop) return;
       pop.textContent = "+1 copied!";
-      // float up from the thing that was clicked
-      const line = pop.parentElement.getBoundingClientRect();
-      const from = link.getBoundingClientRect();
-      pop.style.left = from.left - line.left + from.width / 2 + "px";
       pop.classList.remove("is-on");
       void pop.offsetWidth;                      // restart the animation on every click
       pop.classList.add("is-on");
@@ -74,6 +73,36 @@
       popTimer = setTimeout(() => { pop.classList.remove("is-on"); pop.textContent = ""; }, 1400);
     });
   });
+
+  /* ---------- the menu: WORK / ABOUT / CONTACT swap the screen on the right ---------- */
+  const screens = [...document.querySelectorAll(".screen")];
+  const menuLinks = [...document.querySelectorAll(".menu-link")];
+  const narrow = window.matchMedia("(max-width: 860px)");
+  function showScreen(id, { scroll = false } = {}) {
+    const target = screens.find((s) => s.id === id) || screens[0];
+    screens.forEach((s) => {
+      const on = s === target;
+      s.hidden = !on;
+      s.classList.toggle("is-entering", on);
+    });
+    menuLinks.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + target.id;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    // on a phone the screen sits under the player card, so bring it into view
+    if (scroll && narrow.matches) target.scrollIntoView({ block: "start" });
+  }
+  menuLinks.forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const id = a.getAttribute("href").slice(1);
+      if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+      showScreen(id, { scroll: true });
+    });
+  });
+  window.addEventListener("popstate", () => showScreen(location.hash.slice(1)));
+  showScreen(location.hash.slice(1));
 
   /* ---------- the levels: a pile of project cards you flip through ---------- */
   const deck = document.querySelector(".levels-deck");
@@ -158,6 +187,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable]")) return;
       if (document.querySelector("dialog[open]") || document.documentElement.classList.contains("has-start")) return;
+      if (deck.closest(".screen").hidden) return;   // only while the work screen is showing
       if (e.key === "ArrowRight" || e.key === "ArrowDown") { next(); e.preventDefault(); }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") { prev(); e.preventDefault(); }
     });

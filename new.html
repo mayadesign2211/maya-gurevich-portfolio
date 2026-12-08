@@ -67,8 +67,10 @@
     </section>
 
     <!-- ===== Right: the projects as levels (step 3) ===== -->
-    <section class="levels" id="work" aria-labelledby="levels-title">
-      <div class="levels-head">
+    <!-- ===== Right: one "screen" at a time — work, about or contact (the menu switches them) ===== -->
+    <div class="screens">
+    <section class="screen levels" id="work" aria-labelledby="levels-title">
+      <div class="screen-head levels-head">
         <h2 class="pixel-label" id="levels-title">Select a level</h2>
         <span class="pill pill--lilac pixel-label level-count" aria-hidden="true">LVL 01 / 06</span>
       </div>
@@ -170,17 +172,107 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== ABOUT: a character sheet ===== -->
+    <section class="screen about" id="about" aria-labelledby="about-title">
+      <div class="screen-head">
+        <h2 class="pixel-label" id="about-title">Character sheet</h2>
+        <span class="pill pill--blush pixel-label">Save 01</span>
+      </div>
+      <div class="sheet card">
+        <div class="sheet-block sheet-bio">
+          <h3 class="pixel-label sheet-label">Bio</h3>
+          <p class="sheet-big">I’m a designer and illustrator who loves turning ideas into little worlds full of character.</p>
+          <p>For me, design is a chance to bring creativity, thought and personality together, and to give every idea a world of its own: brands, posters and screens.</p>
+        </div>
+
+        <div class="sheet-block">
+          <h3 class="pixel-label sheet-label">Current quest</h3>
+          <!-- Fill in: where you're studying / what you're looking for, e.g.
+               "Studying visual communication at ___, open to internships and freelance work" -->
+          <p class="sheet-quest">[where you study · what you're looking for]</p>
+        </div>
+
+        <div class="sheet-block">
+          <h3 class="pixel-label sheet-label">Inventory</h3>
+          <!-- Tools: each slot is one tool. Replace an icon with your own drawing later; empty slots are just for the game look. -->
+          <ul class="inventory" aria-label="Tools I use">
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#1e1e1e"/>
+                <g transform="translate(14.5 9.75) scale(0.5)">
+                  <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                  <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                  <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                  <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                  <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+                </g>
+              </svg>
+              <span>Figma</span>
+            </li>
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#330000"/>
+                <text x="24" y="31.5" text-anchor="middle" fill="#FF9A00" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ai</text>
+              </svg>
+              <span>Illustrator</span>
+            </li>
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#001E36"/>
+                <text x="24" y="31.5" text-anchor="middle" fill="#31A8FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ps</text>
+              </svg>
+              <span>Photoshop</span>
+            </li>
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <defs>
+                  <linearGradient id="procreate-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#111113"/></linearGradient>
+                  <linearGradient id="procreate-stroke" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5e8a"/><stop offset="0.5" stop-color="#ffb347"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient>
+                </defs>
+                <rect width="48" height="48" rx="10" fill="url(#procreate-bg)"/>
+                <path d="M13 34c4-1 6-4 8-8s5-9 9-11c2-1 4 0 4 2 0 3-4 6-8 9s-7 6-9 9" fill="none" stroke="url(#procreate-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Procreate</span>
+            </li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT: player 2 wanted ===== -->
+    <section class="screen contact" id="contact" aria-labelledby="contact-title">
+      <div class="screen-head">
+        <p class="pixel-label">Multiplayer</p>
+        <span class="pill pill--lime pixel-label">Player 2?</span>
+      </div>
+      <div class="contact-card card">
+        <h2 class="contact-title" id="contact-title">Let’s play together!</h2>
+        <p class="contact-text">Got a project in mind, or just want to say hi? I’d love to hear about it.</p>
+        <a class="contact-email" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">
+          <span class="pixel-label contact-email-label">Copy my email</span>
+          <span class="contact-email-address">Mayag2211@gmail.com</span>
+        </a>
+        <ul class="contact-socials">
+          <li><a class="chip chip--lilac" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="chip chip--butter" href="#" target="_blank" rel="noopener">Behance</a></li>
+          <li><a class="chip chip--sage" href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+    </div>
   </main>
 
-  <!-- ===== Bottom: how to get in touch (step 4 adds copying the email) ===== -->
-  <footer class="bottombar" id="contact">
+  <!-- ===== Bottom: how to get in touch ===== -->
+  <footer class="bottombar">
     <!-- PRESS START and the address both copy the email (and show "+1 copied!");
          if copying isn't possible, they open the mail app instead -->
     <p class="start-line">
       <a class="pill pill--lime pixel-label press-start" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">Press start</a>
       <span>to work together:</span>
       <a class="email" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">Mayag2211@gmail.com</a>
-      <span class="copied-pop pixel-label" role="status"></span>
     </p>
     <ul class="socials">
       <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
