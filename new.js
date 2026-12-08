@@ -45,6 +45,36 @@
     button.addEventListener("click", () => (tidy ? scatter() : line_up()));
   }
 
+  /* ---------- PRESS START / the email: a click copies the address, and "+1 copied!" floats up ---------- */
+  const pop = document.querySelector(".copied-pop");
+  let popTimer;
+  document.querySelectorAll("[data-copy]").forEach((link) => {
+    const email = link.dataset.copy;
+    link.title = "click to copy";
+    link.setAttribute("aria-label", link.classList.contains("email") ? email + ", click to copy" : "Press start: copy my email address");
+    link.addEventListener("click", async (e) => {
+      if (!navigator.clipboard) return;          // can't copy: the mail app opens as usual
+      e.preventDefault();
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (err) {
+        window.location.href = link.href;        // copying was blocked: open the mail app instead
+        return;
+      }
+      if (!pop) return;
+      pop.textContent = "+1 copied!";
+      // float up from the thing that was clicked
+      const line = pop.parentElement.getBoundingClientRect();
+      const from = link.getBoundingClientRect();
+      pop.style.left = from.left - line.left + from.width / 2 + "px";
+      pop.classList.remove("is-on");
+      void pop.offsetWidth;                      // restart the animation on every click
+      pop.classList.add("is-on");
+      clearTimeout(popTimer);
+      popTimer = setTimeout(() => { pop.classList.remove("is-on"); pop.textContent = ""; }, 1400);
+    });
+  });
+
   /* ---------- the levels: a pile of project cards you flip through ---------- */
   const deck = document.querySelector(".levels-deck");
   if (deck) {

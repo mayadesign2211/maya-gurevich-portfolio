@@ -520,3 +520,44 @@ a { color: inherit; }
   .level-card, .level-card.is-flying, .level-card > * { transition: none; }
   .level-card.is-top .level-doodle path { animation: none; stroke-dashoffset: 0; }
 }
+
+/* ===== PRESS START: copying the email ===== */
+.start-line { position: relative; }
+.press-start {
+  text-decoration: none;
+  box-shadow: 0 3px 0 rgba(74, 56, 72, 0.25);   /* a chunky game button */
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.press-start:hover { transform: translateY(-1px); box-shadow: 0 4px 0 rgba(74, 56, 72, 0.25); }
+.press-start:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(74, 56, 72, 0.25); }
+/* blinks slowly, like a title screen */
+.press-start::after { content: "▶"; display: inline-block; margin-left: 0.6em; font-size: 0.85em; animation: blink 1.2s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+
+.copied-pop {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--plum);
+  color: var(--lime);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+.copied-pop:empty { padding: 0; }
+.copied-pop.is-on { animation: points-up 1.4s ease forwards; }
+@keyframes points-up {
+  0%   { opacity: 0; transform: translate(-50%, 8px) scale(0.8); }
+  15%  { opacity: 1; transform: translate(-50%, -4px) scale(1.08); }
+  25%  { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+  75%  { opacity: 1; transform: translate(-50%, -10px); }
+  100% { opacity: 0; transform: translate(-50%, -22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press-start::after { animation: none; }
+  .copied-pop.is-on { animation: none; opacity: 1; transform: translate(-50%, -6px); }
+}

@@ -167,10 +167,13 @@
 
   <!-- ===== Bottom: how to get in touch (step 4 adds copying the email) ===== -->
   <footer class="bottombar" id="contact">
+    <!-- PRESS START and the address both copy the email (and show "+1 copied!");
+         if copying isn't possible, they open the mail app instead -->
     <p class="start-line">
-      <span class="pill pill--lime pixel-label">Press start</span>
+      <a class="pill pill--lime pixel-label press-start" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">Press start</a>
       <span>to work together:</span>
-      <a class="email" href="mailto:Mayag2211@gmail.com">Mayag2211@gmail.com</a>
+      <a class="email" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">Mayag2211@gmail.com</a>
+      <span class="copied-pop pixel-label" role="status"></span>
     </p>
     <ul class="socials">
       <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
