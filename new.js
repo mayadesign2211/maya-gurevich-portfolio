@@ -146,8 +146,8 @@
       a.classList.toggle("is-active", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    // on a phone the screen sits under the player card, so bring it into view
-    if (scroll && narrow.matches) target.scrollIntoView({ block: "start" });
+    // on a phone the player card shrinks on WORK/CONTACT, so going to the top shows the menu, the card and the new screen
+    if (scroll && narrow.matches) window.scrollTo({ top: 0, behavior: "smooth" });
   }
   [...menuLinks, ...document.querySelectorAll(".go-screen")].forEach((a) => {
     a.addEventListener("click", (e) => {
@@ -160,7 +160,7 @@
   window.addEventListener("popstate", () => showScreen(location.hash.slice(1)));
   showScreen(location.hash.slice(1));
   // the screens are switched, not scrolled to: stay at the top when a link like #work is opened
-  if (location.hash && !narrow.matches) window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
+  if (location.hash) window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
 
   /* ---------- the work list: the row you're on shows big in the preview; filters fade the rest ---------- */
   const work = document.getElementById("work");
