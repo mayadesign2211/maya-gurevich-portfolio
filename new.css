@@ -13,8 +13,8 @@
   --pop: #ff8fa3;        /* the "game" accent: buttons, active menu (candy pink) */
   --star: #ffd84d;       /* stars (star yellow) */
 
-  --round: "Fredoka", "Helvetica Neue", Arial, sans-serif;   /* headlines, the name */
-  --text: "Fredoka", "Helvetica Neue", Arial, sans-serif;    /* text: the same round font, in a lighter weight */
+  --round: "Fredoka", "DM Sans", sans-serif;          /* headlines, the name, small friendly notes */
+  --text: "DM Sans", "Helvetica Neue", Arial, sans-serif;   /* text you read */
   --pixel: "Silkscreen", "Courier New", monospace;     /* small game labels */
 
   --radius: 28px;
