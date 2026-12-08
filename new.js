@@ -244,7 +244,7 @@
     show(rows[0]);
 
     // a star for every level played (remembered on this device)
-    const counter = work.querySelector(".star-count");
+    const counter = document.querySelector(".star-count");   // the stars in the player HUD (top bar)
     let played = [];
     try { played = JSON.parse(localStorage.getItem("levels-played") || "[]"); } catch (e) {}
     const keyOf = (row) => row.getAttribute("href");
@@ -258,8 +258,9 @@
     }
     function updateCounter() {
       const got = rows.filter((r) => played.includes(keyOf(r))).length;
-      counter.textContent = got === rows.length ? `★ ${got}/${rows.length} all clear!` : `★ ${got}/${rows.length}`;
-      counter.classList.toggle("is-clear", got === rows.length);
+      const clear = got === rows.length;
+      counter.querySelector(".hud-stars").textContent = clear ? `★ ${got}/${rows.length} all clear!` : `★ ${got}/${rows.length}`;
+      counter.classList.toggle("is-clear", clear);
     }
     rows.forEach((row) => { if (played.includes(keyOf(row))) giveStar(row, false); });
     updateCounter();
