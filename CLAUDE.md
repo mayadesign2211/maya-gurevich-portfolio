@@ -31,7 +31,7 @@ The site must prove, in this order:
 
 ## MVP: must be live by graduation
 - [x] Work page fixes: the "MAYA G." logo stays on one line (`white-space: nowrap`), project tiles are larger and fill the empty space, the category filters are removed while there are only 4 projects, and the empty circle next to the logo is filled or removed
-- [x] Hero and loader copy reflect the positioning (UX/UI first, then visual design, then illustration)
+- [x] Hero and loader copy reflect the positioning (UI/UX first, then visual design, then illustration)
 - [x] Project order: UI projects first (EcoOcean, PetNet), then the visual work
 - [ ] Case study: PetNet
 - [ ] Case study: EcoOcean
@@ -66,15 +66,17 @@ Keep the existing structure and copy. Restyle the visual layer from a classic pi
 Keep from the current code:
 - Page structure: Work, About as a "character sheet" with an "Inventory" of tools, and Contact.
 - The playful copy: "Player 1", "Select a level", level numbers (1-1, 1-2…), "Press start", "Play", "Seen enough? Let's talk".
-- The loading screen and the "doodle with your mouse" cursor.
+- The loading screen (decided: "MAYA G." with "Maya Gurevich · UI/UX Designer" under it, a white pill loading bar with a star riding the fill, and a trail of little stars behind the mouse instead of the pencil doodle; no hint text).
 
 Change to:
 - Type (decided): Baloo 2 for headings, names and buttons, Nunito for body text. Small game labels (level numbers 1-1, "P1 ★", "PLAYER 1") use the soft pixel font Pixelify Sans (600), not the sharp Silkscreen, as a wink.
 - Cards: no thick outlines and no hard offset shadows. Use rounded corners with a white frame.
-- Work grid: large rounded tiles in one row. The selected tile is the largest, lifts slightly and gets a colored ring. Browse with the scroll wheel, arrow keys or clicks, and open with Enter.
+- Work grid: large rounded tiles in one row. The selected tile is the largest, lifts slightly and gets a colored ring, and a dark blinking ▶ sits before its name (the Play cue; no badge on the picture). Browse with the mouse, arrow keys or clicks, and open with Enter. The star counter ("★ 2/4 played") sits in the panel next to "Select a level". Work fits one laptop screen (1366×768 and up) without scrolling.
 - Background (decided: lavender, not the warm cream palette): a soft gradient from lavender to pink to cream, with a few small stars and a ringed planet as decoration.
-- Reference feel (from Maya's references, inspired, not copied): each project tile in its own pastel colour, very rounded tiles with no outlines, one big cream panel, page dots, and a button-hint bar ("← → Choose · Esc Back · ↵ Play"; "Tap to play" on phones).
-- Navigation: a pill-shaped nav bar on white.
+- Reference feel (from Maya's references, inspired, not copied): each project tile in its own pastel colour, very rounded tiles with no outlines, one big cream panel, and page dots. (Decided: no button-hint bar; the "Choose" hint was removed because it looked like a button but did nothing.)
+- Navigation: a pill-shaped nav bar on white; the dark pill slides to the active link. No P1 HUD in the top bar.
+- Name (decided): "MAYA G." is the logo (loader and top bar). The full name "Maya Gurevich" goes where people look you up: the line under the loader logo, the tab and share title ("Maya Gurevich — UI/UX Designer") and the footer. About keeps "Hello, I'm Maya!".
+- Wording (decided): always "UI/UX", never "UX/UI".
 - Overall: soft and friendly, not childish. Polish, typography and hierarchy come first, because UI/UX recruiters judge them.
 - No copyrighted characters, logos or UI from existing games (Nintendo, Sega, etc.). The game feel is inspired, not copied.
 
