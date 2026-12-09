@@ -1251,53 +1251,6 @@ body:is([data-screen="work"], [data-screen="contact"]) .stage { grid-template-co
 body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; }
 #contact { width: min(100%, 760px); margin-inline: auto; }   /* a centred card, not stuck to the left */
 
-.hud {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-right: auto;            /* sits next to the name, the menu stays on the right */
-  margin-left: 6px;
-  padding: 4px 10px 4px 4px;
-  border-radius: 999px;
-  color: var(--ink);
-  text-decoration: none;
-  display: none;                 /* only on WORK and CONTACT */
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1), background-color 0.15s ease;
-}
-body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-flex; opacity: 1; transform: none; }
-@starting-style { body:is([data-screen="work"], [data-screen="contact"]) .hud { opacity: 0; transform: translateY(-4px); } }
-.hud:hover { background: var(--page-deep); }
-.hud-avatar {
-  position: relative;
-  width: 36px;
-  height: 36px;
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 52% 48% 46% 54% / 55% 50% 50% 45%;
-  display: grid;
-  place-items: center;
-  background: var(--pop);
-  color: var(--paper);
-  font-family: var(--display);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1;
-}
-.hud-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hud-tag { background: var(--paper); font-size: 0.72rem; }
-.hud-stars { margin-left: 4px; }
-
-@media (max-width: 560px) {
-  /* not enough room next to the menu on a phone: the HUD gets its own little line under the name */
-  .topbar { flex-wrap: wrap; row-gap: 8px; }
-  .hud { order: 3; flex-basis: 100%; width: fit-content; margin: 0; padding: 0; gap: 8px; }
-  .hud:hover { background: none; }
-  .hud-avatar { width: 30px; height: 30px; font-size: 0.9rem; }
-  .hud-tag { font-size: 0.64rem; padding: 3px 6px 2px; }
-}
-@media (prefers-reduced-motion: reduce) { .hud { transition: none; } }
 
 /* the ▶ ◀ arrows inside labels and buttons: a bit bigger than the text around them */
 .arrow { display: inline-block; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; }
@@ -1324,8 +1277,6 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
 @media (max-width: 560px) {
   /* social links and the email: a taller tap area without changing how they look */
   .socials a, .contact-socials a, .bottombar .email { display: inline-block; padding-block: 10px; }
-  /* the P1 ★ tag in the top bar was too small to read */
-  .hud-tag { font-size: 0.72rem; }
   /* app screens sit two by two instead of one huge screen per row */
   .level .gallery:has(.project-image--app) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -1553,3 +1504,22 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
 .menu-link.is-active:hover { background: none; }
 @media (max-width: 560px) { .menu-pill { top: 4px; bottom: 4px; } }
 @media (prefers-reduced-motion: reduce) { .menu.is-ready .menu-pill { transition: none; } }
+
+/* the star counter: sits in the top corner of the Work panel, next to "Select a level" */
+#work { position: relative; }
+.level-count {
+  position: absolute;
+  top: 30px;
+  right: clamp(18px, 3vw, 40px);
+  padding: 6px 14px 5px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(43, 45, 92, 0.1);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.level-count.is-clear { background: var(--pop); color: #fff; }
+@media (max-width: 860px) {
+  .level-count { position: static; display: inline-block; margin-top: 12px; }
+}

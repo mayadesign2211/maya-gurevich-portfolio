@@ -31,12 +31,6 @@
   <!-- ===== Top bar: name + menu ===== -->
   <header class="topbar">
     <a class="wordmark" href="#top" aria-label="Maya G., home">MAYA G.</a>
-    <!-- the player HUD: shows on WORK and CONTACT (on ABOUT the full player card is there).
-         For now it shows the initial M. When your illustration is ready, replace the M with <img src="images/maya-illustrated.png" alt=""> inside .hud-avatar -->
-    <a class="hud go-screen" href="#about" aria-label="Player 1: about me">
-      <span class="hud-avatar" aria-hidden="true">M</span>
-      <span class="frame pixel-label hud-tag star-count" title="A star for every level you play">P1 <span class="hud-stars">★ 0/4</span></span>
-    </a>
     <nav class="menu" aria-label="Main">
       <!-- the order a visitor goes through: about me, then the projects, then getting in touch -->
       <a class="menu-link is-active" href="#about" aria-current="page">About</a>
@@ -84,6 +78,8 @@
       <div class="screen-head">
         <h2 class="levels-title" id="levels-title">Select a level</h2>
         <p class="levels-sub">Four projects, four little worlds. Pick one to play.</p>
+        <!-- a star for every level played (new.js counts them; remembered on this device) -->
+        <p class="level-count pixel-label star-count" title="A star for every level you play">★ <span class="count-stars">0/4 played</span></p>
         <span class="head-frames">
           <span class="frame pixel-label">04 levels</span>
         </span>
