@@ -202,7 +202,30 @@
     });
     // clicking the preview opens the project that's showing
     preview.addEventListener("click", () => current && current.click());
+
+    // dots under the grid: one per level, the chosen one is long and pink
+    const dotBox = work.querySelector(".level-dots");
+    const dots = rows.map(() => dotBox.appendChild(document.createElement("span")));
+    rows.forEach((row) => row.addEventListener("pointerenter", () => markDot(row)));
+    rows.forEach((row) => row.addEventListener("focus", () => markDot(row)));
+    function markDot(row) { dots.forEach((d, k) => d.classList.toggle("is-on", rows[k] === row)); }
+
+    // ← → choose a level (like a game menu); Enter opens it, because the chosen tile is a focused link
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (document.body.dataset.screen !== "work" || document.querySelector("dialog[open]")) return;
+      if (e.target.closest && e.target.closest("input, textarea, select")) return;
+      const visible = rows.filter((r) => !r.closest(".is-out"));
+      const at = Math.max(0, visible.indexOf(current));
+      const next = visible[(at + (e.key === "ArrowRight" ? 1 : -1) + visible.length) % visible.length];
+      e.preventDefault();
+      show(next);
+      markDot(next);
+      next.focus();
+    });
+
     show(rows[0]);
+    markDot(rows[0]);
 
     // a star for every level played (remembered on this device)
     const counter = document.querySelector(".star-count");   // the stars in the player HUD (top bar)

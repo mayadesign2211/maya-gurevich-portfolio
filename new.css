@@ -15,7 +15,7 @@
 
   --display: "Baloo 2", "Helvetica Neue", Arial, sans-serif;  /* headlines, the name, buttons */
   --text: "Nunito", "Helvetica Neue", Arial, sans-serif;      /* text you read */
-  --pixel: "Silkscreen", "Courier New", monospace;     /* small game labels */
+  --pixel: "Pixelify Sans", "Courier New", monospace;   /* small game labels: soft pixels */
 
   --radius: 28px;
   --gutter: clamp(20px, 5vw, 70px);
@@ -67,8 +67,8 @@ a { color: inherit; }
   margin: 0;
   font-family: var(--pixel);
   font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -1338,4 +1338,101 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
   .hud-tag { font-size: 0.72rem; }
   /* app screens sit two by two instead of one huge screen per row */
   .level .gallery:has(.project-image--app) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ===== Work, "cozy console" style (from Maya's references: inspired, not copied) =====
+   One big cream panel; each level is a very rounded tile in its own pastel colour (set with --c on the <li>),
+   no outlines; the chosen tile lifts with a pink ring; dots and button hints under the grid. */
+#work {
+  padding: 30px clamp(18px, 3vw, 40px) 26px;
+  border-radius: 44px;
+  background: #fffdf8;
+  box-shadow: 0 24px 60px rgba(43, 45, 92, 0.12);
+}
+#work .screen-head { display: block; margin-bottom: 18px; text-align: center; }
+#work .head-frames { display: none; }
+.levels-title { margin: 0 0 2px; font: 700 2rem/1.1 var(--display); }
+.levels-sub { margin: 0; color: var(--ink-soft); }
+
+.look-grid .list-names { gap: clamp(14px, 2vw, 26px); padding-top: 14px; }
+.look-grid .list-item::before { display: none; }          /* the ▼ cursor: the ring does that job now */
+.look-grid .list-row,
+.look-grid .list-row.is-on,
+.look-grid .list-row:hover {
+  padding: 12px 12px 14px;
+  border: 0;
+  border-radius: 34px;
+  background: var(--c, var(--page-deep));
+  box-shadow: none;
+  transition: transform 0.25s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.25s ease;
+}
+.look-grid .list-row:hover { transform: translateY(-4px); }
+.look-grid .list-row.is-on {
+  z-index: 1;
+  transform: translateY(-10px) scale(1.04);
+  box-shadow: 0 0 0 5px #fffdf8, 0 0 0 9px var(--pop), 0 18px 34px rgba(43, 45, 92, 0.18);
+}
+.look-grid .list-row:active { transform: translateY(-6px) scale(1.02); box-shadow: 0 0 0 5px #fffdf8, 0 0 0 9px var(--pop); }
+.look-grid .list-row:focus-visible { outline: none; }
+.look-grid .list-thumb { border-radius: 24px; background: #fff; }
+.look-grid .list-title { margin-top: 2px; font-family: var(--display); font-weight: 700; }
+.look-grid .list-n {
+  top: 20px;
+  left: 20px;
+  padding: 3px 9px 2px;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+/* dots: where you are in the row */
+.level-dots { display: flex; justify-content: center; gap: 8px; margin: 6px 0 2px; }
+.level-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(110, 112, 150, 0.25); transition: width 0.2s ease, background 0.2s ease; }
+.level-dots span.is-on { width: 22px; border-radius: 99px; background: var(--pop); }
+
+/* the bar under the grid: the chosen level + button hints */
+.look-grid .list-preview { padding: 6px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.look-grid .preview-foot { gap: 12px; }
+.look-grid .preview-foot > div { margin-right: auto; }
+.look-grid .preview-title { font-family: var(--display); font-weight: 700; }
+.look-grid .preview-title::before { content: none; }
+.key-hint,
+.look-grid .play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px 5px 5px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(43, 45, 92, 0.08);
+  color: var(--ink);
+  font: 600 1rem/1 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.key-hint kbd,
+.look-grid .play kbd {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font: 700 0.85rem/1 var(--text);
+}
+.look-grid .play { background: var(--pop); color: #fff; }
+.look-grid .play kbd { background: #fff; color: var(--pop); }
+
+@media (max-width: 860px) {
+  #work { padding: 22px 14px 20px; border-radius: 34px; }
+  .look-grid .list-row.is-on { transform: translateY(-4px) scale(1.02); }
+  .level-dots, .key-hint--choose { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .look-grid .list-row, .level-dots span { transition: none; }
 }
