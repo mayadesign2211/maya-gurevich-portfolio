@@ -338,7 +338,7 @@ html.has-start { overflow: hidden; }
   line-height: 0.95;
   letter-spacing: 0.02em;
 }
-.start-sub { font-size: 0.78rem; color: var(--ink-soft); }
+.start-sub { margin-top: 10px; font: 600 clamp(1rem, 2.2vw, 1.2rem)/1.3 var(--text); color: var(--ink-soft); }   /* full name and role, under the MAYA G. logo */
 
 /* the loading bar: chunky blocks that fill in, like an old game */
 .start-bar {
@@ -1612,6 +1612,5 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 }
 .start-skip:hover { background: var(--page-deep); }
 
-/* the loading screen shows the full name (the top bar keeps the short "MAYA G." logo) */
-.start-name { font-size: clamp(3rem, 10vw, 6.5rem); }
-.start-surname { white-space: nowrap; }
+/* the full name in the footer */
+.credit { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }   /* sits on the same row as the email and socials */
