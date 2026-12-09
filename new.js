@@ -476,7 +476,7 @@
     <canvas class="start-pencil" aria-hidden="true"></canvas>
     <div class="start-content">
       <p class="frame pixel-label">Player 1</p>
-      <p class="start-name">MAYA G.</p>
+      <p class="start-name">MAYA <span class="start-surname">GUREVICH</span></p>
       <p class="pixel-label start-sub">UX/UI · Visual design · Illustration</p>
       <div class="start-bar" aria-hidden="true"><span class="start-fill"></span><span class="start-star">★</span></div>
       <p class="pixel-label start-percent" aria-hidden="true"><span>0</span>%</p>

@@ -1611,3 +1611,7 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
   font-size: 0.9rem;
 }
 .start-skip:hover { background: var(--page-deep); }
+
+/* the loading screen shows the full name (the top bar keeps the short "MAYA G." logo) */
+.start-name { font-size: clamp(3rem, 10vw, 6.5rem); }
+.start-surname { white-space: nowrap; }
