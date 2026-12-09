@@ -481,7 +481,6 @@
       <div class="start-bar" aria-hidden="true"><span class="start-fill"></span><span class="start-star">★</span></div>
       <p class="pixel-label start-percent" aria-hidden="true"><span>0</span>%</p>
       <button type="button" class="start-button pixel-label" disabled>Press start</button>
-      <p class="start-hint" aria-hidden="true">psst, doodle with your mouse</p>
     </div>
     <button type="button" class="start-skip pixel-label">Skip</button>`;
   document.body.appendChild(screen);

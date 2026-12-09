@@ -379,14 +379,6 @@ html.has-start { overflow: hidden; }
 .start-screen.is-ready .start-button:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 7px 0 rgba(43, 45, 92, 0.3); }
 .start-screen.is-ready .start-button:active { transform: translateY(5px); box-shadow: 0 0 0 rgba(43, 45, 92, 0.3); }
 
-.start-hint {
-  margin: 6px 0 0;
-  font-family: var(--display);
-  font-size: 1rem;
-  color: var(--ink-soft);
-  transition: opacity 0.4s ease;
-}
-.start-screen.is-doodling .start-hint { opacity: 0; }
 
 .start-skip {
   position: absolute;
@@ -413,7 +405,6 @@ html.has-start { overflow: hidden; }
 @keyframes start-fade { to { opacity: 0; } }
 
 @media (max-width: 560px) {
-  .start-hint { display: none; }
   .start-bar { gap: 3px; }
 }
 
