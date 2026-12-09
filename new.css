@@ -1339,7 +1339,7 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 .look-grid .preview-foot > div { margin-right: auto; }
 .look-grid .preview-title { font-family: var(--display); font-weight: 700; }
 .look-grid .preview-title::before { content: none; }
-.key-hint,
+
 .look-grid .play {
   display: inline-flex;
   align-items: center;
@@ -1354,7 +1354,7 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
   letter-spacing: 0;
   text-transform: none;
 }
-.key-hint kbd,
+
 .look-grid .play kbd {
   display: grid;
   place-items: center;
@@ -1372,7 +1372,7 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 @media (max-width: 860px) {
   #work { padding: 22px 14px 20px; border-radius: 34px; }
   .look-grid .list-row.is-on { transform: translateY(-4px) scale(1.02); }
-  .level-dots, .key-hint--choose { display: none; }
+  .level-dots { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .look-grid .list-row, .level-dots span { transition: none; }
