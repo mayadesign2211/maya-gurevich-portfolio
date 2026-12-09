@@ -1,4 +1,4 @@
-/* NEW DESIGN scripts (new.html) */
+/* Site scripts (index.html) */
 (function () {
   /* ---------- the dashed focus outline is only for keyboard users: a mouse click or tap hides it, a key press brings it back ---------- */
   const htmlEl = document.documentElement;
@@ -433,12 +433,12 @@
       }
       level.addEventListener("scroll", updateProgress, { passive: true });
 
-      // opened from a shared link like new.html#naru
+      // opened from a shared link like index.html#naru
       const startName = location.hash.slice(1);
       if (rowOf(startName)) open(startName, null);
     }
 
-    // filters (hidden for now in new.html): matching projects stay, the rest fade back (and can't be tabbed to)
+    // filters (hidden for now): matching projects stay, the rest fade back (and can't be tabbed to)
     const filters = work.querySelector(".filters");
     if (filters) filters.addEventListener("click", (e) => {
       const b = e.target.closest("button");

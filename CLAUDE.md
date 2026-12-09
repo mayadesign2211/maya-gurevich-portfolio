@@ -39,7 +39,7 @@ The site must prove, in this order:
 - [ ] Contact
 - [x] Responsive on mobile
 - [x] Alt text on all images
-- [ ] Deployed at a real URL (Netlify or GitHub Pages). The site already deploys through Vercel; the new design lives in new.html. Do not swap new.html in as index.html until Maya says so.
+- [x] Deployed at a real URL: the site deploys through Vercel, and since Dec 2026 the new design is the home page (index.html, with new.css and new.js). new.html only redirects there; the previous design is kept as old.html (not indexed).
 
 ## Later (good ideas, parked until the MVP is live)
 - Case study: hotel manager system (Figma)

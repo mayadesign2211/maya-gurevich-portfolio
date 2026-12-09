@@ -1,268 +1,294 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="look-polaroid"> <!-- look-polaroid: projects as taped polaroids; remove it to go back to folders -->
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maya Gurevich — Portfolio</title>
-  <meta name="description" content="Maya Gurevich, a graphic designer giving every idea a visual world of its own: brands, posters and screens full of character.">
-  <!-- How the link looks when shared (WhatsApp, LinkedIn...) -->
+  <title>Maya Gurevich — UI/UX Designer</title>
+  <meta name="description" content="Maya Gurevich, UI/UX designer and illustrator: friendly interfaces and little worlds with an illustrator’s touch.">
+  <!-- what shows when the link is shared (LinkedIn, WhatsApp). A picture (og:image) can be added later. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Maya Gurevich — Portfolio">
-  <meta property="og:description" content="Maya Gurevich, a graphic designer giving every idea a visual world of its own: brands, posters and screens full of character.">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#d8c8f1">
+  <meta property="og:title" content="Maya Gurevich — UI/UX Designer">
+  <meta property="og:description" content="Maya Gurevich, UI/UX designer and illustrator: friendly interfaces and little worlds with an illustrator’s touch.">
+  <meta name="theme-color" content="#eef0ff">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- fonts: Caveat (handwriting), Bricolage Grotesque (the name), DM Sans (text) -->
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <!-- first visit in this tab: hide the page behind a plain cover until playful.js puts up the real one -->
+  <!-- three fonts: Baloo 2 (headlines), Nunito (text you read) and Pixelify Sans (soft pixel game labels) -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..700&family=Nunito:wght@400..700&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="new.css">
+  <!-- first visit in this tab: hide the page behind a plain screen until new.js puts up the start screen -->
   <script>
     try {
-      if (sessionStorage.getItem("cover-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-        document.documentElement.classList.add("cover-pending");
+      // (a shared link straight to a project, like index.html#naru, skips the start screen)
+      if (sessionStorage.getItem("start-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches
+          && (!location.hash || /^#(about|work|contact)$/.test(location.hash)))
+        document.documentElement.classList.add("start-pending");
     } catch (e) {}
   </script>
 </head>
 <body>
-  <!-- ===== Top: name + logo on moving dots (above the notebook) ===== -->
-  <header class="site-header">
-    <!-- Notebook dots drifting diagonally, right to left, in an endless loop -->
-    <div class="hero-dots" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="brand">
-        <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
-        <div class="logo logo--placeholder" aria-hidden="true">logo</div>
-        <div class="brand-text">
-          <h1 class="name">Maya</h1>
-          <p class="role">Brand &amp; UX/UI designer · Illustrator</p>
-        </div>
-      </div>
-      <p class="intro">I'm a designer giving every idea a visual world of its own: brands, posters and screens full of character.</p>
-    </div>
+  <a class="skip-link" href="#work">Skip to projects</a>
+
+  <!-- ===== Top bar: name + menu ===== -->
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Maya G., home">MAYA G.</a>
+    <nav class="menu" aria-label="Main">
+      <!-- the order a visitor goes through: about me, then the projects, then getting in touch -->
+      <a class="menu-link is-active" href="#about" aria-current="page">About</a>
+      <a class="menu-link" href="#work">Work</a>
+      <a class="menu-link" href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <div class="notebook">
-  <!-- Tabs on the side of the notebook (big screens): switch pages without scrolling -->
-  <input class="tab-pick" type="radio" name="page" id="tab-projects" aria-label="Projects" checked>
-  <input class="tab-pick" type="radio" name="page" id="tab-about" aria-label="About me">
-  <input class="tab-pick" type="radio" name="page" id="tab-contact" aria-label="Contact">
-  <nav class="nb-tabs" aria-hidden="true">
-    <label class="nb-tab nb-tab--projects" for="tab-projects">projects</label>
-    <label class="nb-tab nb-tab--about" for="tab-about">about me</label>
-    <label class="nb-tab nb-tab--contact" for="tab-contact">contact</label>
-  </nav>
-
-  <main>
-    <!-- A blank sheet that turns over like a real page whenever you switch tabs.
-         It's made of 8 joined strips, each bending a little, so the page curves. -->
-    <div class="flip-sheet" aria-hidden="true"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"></div></div></div></div></div></div></div></div></div>
-    <!-- ===== Projects as a sketchbook ===== -->
-    <section class="sketchbook page" aria-labelledby="sketchbook-title">
-      <span class="page-number" aria-hidden="true">p. 1</span>
-      <!-- A margin doodle that draws itself. Replace with your own drawing later. -->
-      <div class="doodle-note" aria-hidden="true">
-        <span class="doodle-text">pick one!</span>
-        <svg class="doodle doodle--arrow" viewBox="0 0 120 90"><path pathLength="1" d="M8 12C52 0 96 22 74 46S36 70 62 84"/><path pathLength="1" d="M50.5 85.5L62 84L57 73.5"/></svg>
-        <!-- shown to mouse users until they drag a folder for the first time -->
-        <span class="drag-hint">psst… try dragging one</span>
-      </div>
-      <div class="sketchbook-page">
-        <h2 class="sketchbook-title" id="sketchbook-title"><span class="highlight">my sketchbook</span> <span>— selected projects</span></h2>
-
-        <!-- Each project is a folder: the image is a sheet tucked inside, the title is on the front flap.
-             The whole folder links to the project's page. -->
-        <div class="projects">
-          <article class="project folder">
-            <div class="folder-paper">
-              <img class="project-image" src="images/naru-logo.png" alt="Naru logo, stacked on two lines: N A over R U in heavy black letters, with a pink narutomaki swirl in the U, on a cream background">
-            </div>
-            <div class="folder-front">
-              <h3 class="project-title"><a href="projects/naru.html">Naru</a></h3>
-              <p class="project-year">2026</p>
-            </div>
-          </article>
-
-          <article class="project folder">
-            <div class="folder-paper">
-              <img class="project-image project-image--contain" src="images/ecoocean.png" alt="Ecoocean logo: a teal circle with two wave lines, next to the name in Hebrew and English">
-            </div>
-            <div class="folder-front">
-              <h3 class="project-title"><a href="projects/ecoocean.html">Ecoocean</a></h3>
-              <p class="project-year">2026</p>
-            </div>
-          </article>
-
-          <article class="project folder">
-            <div class="folder-paper">
-              <div class="project-image" role="img" aria-label="Reef Hotel project image placeholder"></div>
-            </div>
-            <div class="folder-front">
-              <h3 class="project-title"><a href="projects/reef-hotel.html">Reef Hotel</a></h3>
-              <p class="project-year">2026</p>
-            </div>
-          </article>
-
-          <article class="project folder">
-            <div class="folder-paper">
-              <img class="project-image" src="images/petnet.png" alt="PetNet logo: a paw print inside a heart drawn with a single line, on a turquoise background">
-            </div>
-            <div class="folder-front">
-              <h3 class="project-title"><a href="projects/petnet.html">PetNet</a></h3>
-              <p class="project-year">2026</p>
-            </div>
-          </article>
-
-          <article class="project folder">
-            <div class="folder-paper">
-              <img class="project-image project-image--top" src="images/snowbombing-illustration-1.jpg" alt="Snowbombing Festival: an illustration of snowy mountains, and the finished poster “Freeze the moment” with a snowboarding snowman">
-              <svg class="folder-reveal" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <mask id="reveal-snowbombing">
-                  <path class="reveal-stroke" pathLength="1" d="M-12 -6 L112 2 L-12 10 L112 18 L-12 26 L112 34 L-12 42 L112 50 L-12 58 L112 66 L-12 74 L112 82 L-12 90"/>
-                </mask>
-                <image href="images/snowbombing-poster-1.jpg" width="100" height="80" preserveAspectRatio="xMidYMin slice" mask="url(#reveal-snowbombing)"/>
-              </svg>
-            </div>
-            <div class="folder-front">
-              <h3 class="project-title"><a href="projects/snowbombing-festival.html">Snowbombing Festival</a></h3>
-              <p class="project-year">2026</p>
-            </div>
-          </article>
-
-          <article class="project folder">
-            <!-- Sketch first; on hover the final design is drawn over it.
-                 To use this on another folder: copy the <img> + <svg>, change both image paths,
-                 and give the mask a new id (reveal-...) in both places. -->
-            <div class="folder-paper">
-              <img class="project-image" src="images/podcast-sketch-1.png" alt="Cover for the podcast חור בהשכלה: first sketch of a brain in blue pencil, and the final cover with a yellow single-line brain on purple">
-              <svg class="folder-reveal" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <mask id="reveal-podcast">
-                  <path class="reveal-stroke" pathLength="1" d="M-12 -6 L112 2 L-12 10 L112 18 L-12 26 L112 34 L-12 42 L112 50 L-12 58 L112 66 L-12 74 L112 82 L-12 90"/>
-                </mask>
-                <image href="images/podcast-cover.jpg" width="100" height="80" preserveAspectRatio="xMidYMid slice" mask="url(#reveal-podcast)"/>
-              </svg>
-            </div>
-            <div class="folder-front">
-              <h3 class="project-title"><a href="projects/podcast-cover.html">Podcast Cover</a></h3>
-              <p class="project-year">2026</p>
-            </div>
-          </article>
+  <main id="top" class="stage">
+    <!-- ===== Left: the player card (step 2) ===== -->
+    <section class="player card" aria-labelledby="player-hello">
+      <div class="player-top">
+        <!-- Your illustrated self. When you have the files, replace the placeholder <span> with:
+             <img class="avatar-art" src="images/maya-illustrated.png" alt="">
+             <img class="avatar-photo" src="images/maya-photo.jpg" alt="">
+             (the photo shows when you hover) -->
+        <div class="avatar" role="img" aria-label="Illustration of Maya">
+          <span class="avatar-placeholder" aria-hidden="true">illustrated me<br><small>(photo on hover)</small></span>
+          <!-- a hand-written "hi!" with a little drawn arrow pointing at the portrait -->
+          <span class="avatar-hi" aria-hidden="true">hi!<svg viewBox="0 0 40 30"><path d="M36 4C26 6 16 12 10 24"/><path d="M8 15l2 10 9-4"/></svg></span>
+        </div>
+        <div class="player-stats">
+          <p class="frame pixel-label">Player 1</p>
+          <p class="pixel-label player-class">Class:<br>UI/UX<span class="class-dot"> · </span>Illustrator</p>
         </div>
       </div>
+
+      <h1 class="player-hello" id="player-hello">Hello, I'm <span class="name-bang"><span class="name">Maya</span>!</span></h1>
+      <p class="player-intro">I design friendly interfaces and little worlds with an illustrator’s touch.</p>
+
+      <!-- what I do, like a game's list of skills -->
+      <ul class="skills pixel-label" aria-label="What I do">
+        <li>UI/UX</li>
+        <li>Branding</li>
+        <li>Typography</li>
+        <li>Editorial</li>
+        <li>Illustration</li>
+      </ul>
     </section>
 
-    <!-- ===== About: photo + short text + tools ===== -->
-    <section class="about page" aria-labelledby="about-title">
-      <span class="page-number" aria-hidden="true">p. 2</span>
-      <figure class="about-photo">
-        <!-- Photo placeholder: replace with <img src="images/maya.jpg" alt="Maya Gurevich"> -->
-        <div class="about-photo-placeholder" role="img" aria-label="Photo of Maya placeholder"></div>
-      </figure>
+    <!-- ===== Right: the projects as levels (step 3) ===== -->
+    <!-- ===== Right: one "screen" at a time — work, about or contact (the menu switches them) ===== -->
+    <div class="screens">
+    <section class="screen levels" id="work" aria-labelledby="levels-title">
+      <div class="screen-head">
+        <h2 class="levels-title" id="levels-title">Select a level</h2>
+        <p class="levels-sub">Four projects, four little worlds. Pick one to play.</p>
+        <!-- a star for every level played (new.js counts them; remembered on this device) -->
+        <p class="level-count pixel-label star-count" title="A star for every level you play">★ <span class="count-stars">0/4 played</span></p>
+        <span class="head-frames">
+          <span class="frame pixel-label">04 levels</span>
+        </span>
+      </div>
 
-      <div class="about-text">
-        <h2 class="about-title" id="about-title"><span class="highlight highlight--pink">hi, I'm Maya!</span></h2>
-        <p>I’m a graphic designer who loves transforming ideas into visual worlds full of character.</p>
-        <p>For me, design is an opportunity to connect creativity, thought, and personality, and to give every idea its own unique world.</p>
+      <!-- Filters: hidden while there are only 4 projects. To bring them back, remove the comment marks around this block.
+           data-filter must match the words in each project's data-cats.
+      <div class="filters" role="group" aria-label="Show projects by type">
+        <button type="button" class="pixel-label" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="pixel-label" data-filter="branding" aria-pressed="false">Branding</button>
+        <button type="button" class="pixel-label" data-filter="illustration" aria-pressed="false">Illustration</button>
+        <button type="button" class="pixel-label" data-filter="ux" aria-pressed="false">UI/UX &amp; web</button>
+      </div>
+      -->
 
-        <h3 class="tools-title">Tools I use</h3>
-        <!-- Tool icons: replace each <svg> with your own drawn icon later -->
-        <ul class="tools" aria-label="Tools I use">
-          <li class="tool">
-            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <rect width="48" height="48" rx="10" fill="#1e1e1e"/>
-              <g transform="translate(14.5 9.75) scale(0.5)">
-                <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
-                <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
-                <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
-                <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
-                <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
-              </g>
-            </svg>
-            <span class="tool-name">Figma</span>
+      <!-- The projects. Hovering (or tabbing to) a row shows it big in the preview next to the list.
+           To add a project: copy one <li>, change the link, picture, number, title and kind.
+           data-cats = which filters it shows under: branding, illustration, ux (UI/UX & web), editorial.
+           On the picture: fit-contain = show the whole picture; fit-cover = fill the frame. -->
+      <div class="work-list look-grid">
+        <ol class="list-names">
+          <li class="list-item" data-cats="ux" style="--c: #9fe0d8">
+            <a class="list-row" href="projects/ecoocean.html">
+              <span class="pixel-label list-n">1-1</span>
+              <span class="list-thumb fit-contain"><img src="images/ecoocean.png" alt="" loading="lazy"></span>
+              <span class="list-title">Ecoocean</span>
+              <span class="list-kind">Website redesign</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
           </li>
-
-          <li class="tool">
-            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <rect width="48" height="48" rx="10" fill="#330000"/>
-              <text x="24" y="31.5" text-anchor="middle" fill="#FF9A00" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ai</text>
-            </svg>
-            <span class="tool-name">Illustrator</span>
+          <li class="list-item" data-cats="ux branding" style="--c: #c4ecc9">
+            <a class="list-row" href="projects/petnet.html">
+              <span class="pixel-label list-n">1-2</span>
+              <span class="list-thumb fit-contain"><img src="images/petnet.png" alt="" loading="lazy"></span>
+              <span class="list-title">PetNet</span>
+              <span class="list-kind">App concept · UI/UX &amp; branding</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
           </li>
-
-          <li class="tool">
-            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <rect width="48" height="48" rx="10" fill="#001E36"/>
-              <text x="24" y="31.5" text-anchor="middle" fill="#31A8FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ps</text>
-            </svg>
-            <span class="tool-name">Photoshop</span>
+          <li class="list-item" data-cats="branding" style="--c: #ffc8d6">
+            <a class="list-row" href="projects/naru.html">
+              <span class="pixel-label list-n">1-3</span>
+              <span class="list-thumb fit-cover"><img src="images/naru.png" alt="" loading="lazy"></span>
+              <span class="list-title">Naru</span>
+              <span class="list-kind">Brand identity</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
           </li>
-
-          <li class="tool">
-            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
-              <defs>
-                <linearGradient id="procreate-bg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#3a3a3c"/>
-                  <stop offset="1" stop-color="#111113"/>
-                </linearGradient>
-                <linearGradient id="procreate-stroke" x1="0" y1="1" x2="1" y2="0">
-                  <stop offset="0" stop-color="#ff5e8a"/>
-                  <stop offset="0.5" stop-color="#ffb347"/>
-                  <stop offset="1" stop-color="#5ac8fa"/>
-                </linearGradient>
-              </defs>
-              <rect width="48" height="48" rx="10" fill="url(#procreate-bg)"/>
-              <path d="M13 34c4-1 6-4 8-8s5-9 9-11c2-1 4 0 4 2 0 3-4 6-8 9s-7 6-9 9" fill="none" stroke="url(#procreate-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="tool-name">Procreate</span>
+          <li class="list-item" data-cats="illustration editorial" style="--c: #d9c8ff">
+            <a class="list-row" href="projects/podcast-cover.html">
+              <span class="pixel-label list-n">1-4</span>
+              <span class="list-thumb fit-contain"><img src="images/podcast-cover.jpg" alt="" loading="lazy"></span>
+              <span class="list-title">Podcast Cover</span>
+              <span class="list-kind">Editorial design · Illustration</span>
+              <span class="list-arrow" aria-hidden="true">▶</span>
+            </a>
           </li>
+          <!-- Snowbombing is set aside for now (its page is still in projects/snowbombing-festival.html).
+               To bring it back, add an <li> like the others with href="projects/snowbombing-festival.html",
+               picture images/snowbombing-series.jpg, title Snowbombing, kind Poster series · Illustration. -->
+          <!-- Reef Hotel is set aside for now, until it has pictures (its page is still in projects/reef-hotel.html).
+               To bring it back: data-cats="ux", href="projects/reef-hotel.html", kind UI/UX · management system;
+               with no picture yet, use <span class="list-thumb list-thumb--soon"></span>. -->
+        </ol>
+
+        <!-- dots: which level is chosen (new.js adds one per level) -->
+        <div class="level-dots" aria-hidden="true"></div>
+
+        <!-- the bar under the grid: the chosen level (new.js fills the name; a blinking ▶ marks the chosen tile) -->
+        <div class="list-preview card" aria-hidden="true">
+          <div class="preview-picture"></div>
+          <div class="preview-foot">
+            <div>
+              <p class="preview-title"></p>
+              <p class="preview-kind"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="go-next go-screen" href="#contact"><span>Seen enough?</span> <span class="pixel-label">Let’s talk <span class="arrow" aria-hidden="true">▶</span></span></a>
+    </section>
+
+    <!-- ===== ABOUT: a character sheet ===== -->
+    <section class="screen about" id="about" aria-labelledby="about-title">
+      <div class="screen-head">
+        <h2 class="screen-title" id="about-title">Character sheet</h2>
+        <span class="frame pixel-label">Save 01</span>
+      </div>
+      <div class="sheet card">
+        <div class="sheet-block sheet-bio">
+          <h3 class="pixel-label sheet-label">Bio</h3>
+          <p class="sheet-big">I started out drawing characters. Now I design the screens they live in.</p>
+          <p>For me, design is where clear thinking meets personality: I start from the people who’ll use it, and finish with the details that make it feel alive. Apps, websites and brands.</p>
+        </div>
+
+        <div class="sheet-block">
+          <h3 class="pixel-label sheet-label">Current quest</h3>
+          <p class="sheet-quest">Graphic design student at Studio 6B, graduating Dec 2026. Looking for an in-house UI/UX role at a game studio or a playful product company.</p>
+        </div>
+
+        <div class="sheet-block">
+          <h3 class="pixel-label sheet-label">Inventory</h3>
+          <!-- Tools: each slot is one tool. Replace an icon with your own drawing later; empty slots are just for the game look. -->
+          <ul class="inventory" aria-label="Tools I use">
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#1e1e1e"/>
+                <g transform="translate(14.5 9.75) scale(0.5)">
+                  <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                  <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                  <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                  <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                  <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+                </g>
+              </svg>
+              <span>Figma</span>
+            </li>
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#330000"/>
+                <text x="24" y="31.5" text-anchor="middle" fill="#FF9A00" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ai</text>
+              </svg>
+              <span>Illustrator</span>
+            </li>
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="10" fill="#001E36"/>
+                <text x="24" y="31.5" text-anchor="middle" fill="#31A8FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ps</text>
+              </svg>
+              <span>Photoshop</span>
+            </li>
+            <li class="slot">
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <defs>
+                  <linearGradient id="procreate-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a3c"/><stop offset="1" stop-color="#111113"/></linearGradient>
+                  <linearGradient id="procreate-stroke" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff5e8a"/><stop offset="0.5" stop-color="#ffb347"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient>
+                </defs>
+                <rect width="48" height="48" rx="10" fill="url(#procreate-bg)"/>
+                <path d="M13 34c4-1 6-4 8-8s5-9 9-11c2-1 4 0 4 2 0 3-4 6-8 9s-7 6-9 9" fill="none" stroke="url(#procreate-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Procreate</span>
+            </li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+            <li class="slot slot--empty" aria-hidden="true"></li>
+          </ul>
+        </div>
+      </div>
+      <a class="go-next go-screen" href="#work"><span>Ready to play?</span> <span class="pixel-label">Select a level <span class="arrow" aria-hidden="true">▶</span></span></a>
+    </section>
+
+    <!-- ===== CONTACT: player 2 wanted ===== -->
+    <section class="screen contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact-card card">
+        <h2 class="contact-title" id="contact-title">Let’s play together!</h2>
+        <p class="contact-text">Got a project in mind, or just want to say hi? I’d love to hear about it.</p>
+        <a class="contact-email" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">
+          <span class="pixel-label contact-email-label">Copy my email</span>
+          <span class="contact-email-address">Mayag2211@gmail.com</span>
+        </a>
+        <ul class="contact-socials">
+          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </section>
-
-    <!-- ===== Contact: email + LinkedIn ===== -->
-    <section class="contact page" aria-labelledby="contact-title">
-      <span class="page-number" aria-hidden="true">p. 3</span>
-      <h2 class="contact-title" id="contact-title"><span class="highlight highlight--blue">let's talk!</span></h2>
-      <p class="contact-text">Got a project in mind? I’d love to hear about it.</p>
-
-      <ul class="contact-links">
-        <li>
-          <!-- Email -->
-          <a class="contact-link" href="mailto:Mayag2211@gmail.com">
-            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span>Mayag2211@gmail.com</span>
-          </a>
-        </li>
-        <li>
-          <!-- LinkedIn placeholder: replace "#" with your profile URL, e.g. https://www.linkedin.com/in/your-name -->
-          <a class="contact-link" href="#" target="_blank" rel="noopener">
-            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.4 16 13v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <p>© 2026 Maya Gurevich</p>
+  <!-- ===== Bottom: how to get in touch ===== -->
+  <footer class="bottombar">
+    <!-- the address copies the email (and shows "+1 copied!");
+         if copying isn't possible, it opens the mail app instead -->
+    <p class="start-line">
+      <span>Let’s work together:</span>
+      <a class="email" href="mailto:Mayag2211@gmail.com" data-copy="Mayag2211@gmail.com">Mayag2211@gmail.com</a>
+    </p>
+    <ul class="socials">
+      <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="#" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    <p class="credit">© 2026 Maya Gurevich</p>
   </footer>
-  </div>
 
-  <!-- The window a project opens in: a sheet of paper over the sketchbook that you scroll through.
-       Its content comes from the project's own page (projects/...html), filled in by project-window.js. -->
-  <dialog class="project-window" aria-label="Project">
-    <button class="project-window-close" type="button" aria-label="Close project">close ×</button>
-    <div class="project-window-body"></div>
+  <!-- ===== A project opens as a "level" on top of the page.
+       Its content comes from the project's own page (projects/...html), filled in by new.js,
+       so each project is still edited in one place. ===== -->
+  <dialog class="level" aria-label="Project">
+    <div class="level-bar">
+      <p class="level-tag"><span class="frame pixel-label level-number">Level 01</span> <span class="level-got" aria-hidden="true">★ got it!</span></p>
+      <button class="level-exit pixel-label" type="button">✕ Exit <span class="level-esc" aria-hidden="true">esc</span></button>
+      <span class="level-progress" aria-hidden="true"><span></span></span>
+    </div>
+    <div class="level-body"></div>
+    <div class="level-end">
+      <p class="pixel-label level-clear">★ Level clear! ★</p>
+      <a class="level-next" href="#">
+        <span class="level-next-picture" aria-hidden="true"></span>
+        <span class="level-next-text">
+          <span class="pixel-label level-next-label">Next level <span class="arrow" aria-hidden="true">▶</span></span>
+          <span class="level-next-name"></span>
+        </span>
+      </a>
+      <button class="level-back go-next" type="button"><span>or</span> <span class="pixel-label"><span class="arrow" aria-hidden="true">◀</span> Level select</span></button>
+    </div>
   </dialog>
-  <script src="project-window.js" defer></script>
-  <script src="playful.js" defer></script>
+
+  <script src="new.js" defer></script>
 </body>
 </html>
