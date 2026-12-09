@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="look-polaroid"> <!-- look-polaroid: projects as taped polaroids; remove it to go back to folders -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The previous design, kept for reference. The live site is index.html. -->
+  <meta name="robots" content="noindex">
+  <title>Maya Gurevich — Portfolio</title>
+  <meta name="description" content="Maya Gurevich, a graphic designer giving every idea a visual world of its own: brands, posters and screens full of character.">
+  <!-- How the link looks when shared (WhatsApp, LinkedIn...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maya Gurevich — Portfolio">
+  <meta property="og:description" content="Maya Gurevich, a graphic designer giving every idea a visual world of its own: brands, posters and screens full of character.">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#d8c8f1">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- fonts: Caveat (handwriting), Bricolage Grotesque (the name), DM Sans (text) -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- first visit in this tab: hide the page behind a plain cover until playful.js puts up the real one -->
+  <script>
+    try {
+      if (sessionStorage.getItem("cover-seen") !== "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document.documentElement.classList.add("cover-pending");
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <!-- ===== Top: name + logo on moving dots (above the notebook) ===== -->
+  <header class="site-header">
+    <!-- Notebook dots drifting diagonally, right to left, in an endless loop -->
+    <div class="hero-dots" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="brand">
+        <!-- Logo placeholder: replace with <img class="logo" src="images/logo.png" alt="Maya Gurevich logo"> -->
+        <div class="logo logo--placeholder" aria-hidden="true">logo</div>
+        <div class="brand-text">
+          <h1 class="name">Maya</h1>
+          <p class="role">Brand &amp; UX/UI designer · Illustrator</p>
+        </div>
+      </div>
+      <p class="intro">I'm a designer giving every idea a visual world of its own: brands, posters and screens full of character.</p>
+    </div>
+  </header>
+
+  <div class="notebook">
+  <!-- Tabs on the side of the notebook (big screens): switch pages without scrolling -->
+  <input class="tab-pick" type="radio" name="page" id="tab-projects" aria-label="Projects" checked>
+  <input class="tab-pick" type="radio" name="page" id="tab-about" aria-label="About me">
+  <input class="tab-pick" type="radio" name="page" id="tab-contact" aria-label="Contact">
+  <nav class="nb-tabs" aria-hidden="true">
+    <label class="nb-tab nb-tab--projects" for="tab-projects">projects</label>
+    <label class="nb-tab nb-tab--about" for="tab-about">about me</label>
+    <label class="nb-tab nb-tab--contact" for="tab-contact">contact</label>
+  </nav>
+
+  <main>
+    <!-- A blank sheet that turns over like a real page whenever you switch tabs.
+         It's made of 8 joined strips, each bending a little, so the page curves. -->
+    <div class="flip-sheet" aria-hidden="true"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"><div class="flip-seg"></div></div></div></div></div></div></div></div></div>
+    <!-- ===== Projects as a sketchbook ===== -->
+    <section class="sketchbook page" aria-labelledby="sketchbook-title">
+      <span class="page-number" aria-hidden="true">p. 1</span>
+      <!-- A margin doodle that draws itself. Replace with your own drawing later. -->
+      <div class="doodle-note" aria-hidden="true">
+        <span class="doodle-text">pick one!</span>
+        <svg class="doodle doodle--arrow" viewBox="0 0 120 90"><path pathLength="1" d="M8 12C52 0 96 22 74 46S36 70 62 84"/><path pathLength="1" d="M50.5 85.5L62 84L57 73.5"/></svg>
+        <!-- shown to mouse users until they drag a folder for the first time -->
+        <span class="drag-hint">psst… try dragging one</span>
+      </div>
+      <div class="sketchbook-page">
+        <h2 class="sketchbook-title" id="sketchbook-title"><span class="highlight">my sketchbook</span> <span>— selected projects</span></h2>
+
+        <!-- Each project is a folder: the image is a sheet tucked inside, the title is on the front flap.
+             The whole folder links to the project's page. -->
+        <div class="projects">
+          <article class="project folder">
+            <div class="folder-paper">
+              <img class="project-image" src="images/naru-logo.png" alt="Naru logo, stacked on two lines: N A over R U in heavy black letters, with a pink narutomaki swirl in the U, on a cream background">
+            </div>
+            <div class="folder-front">
+              <h3 class="project-title"><a href="projects/naru.html">Naru</a></h3>
+              <p class="project-year">2026</p>
+            </div>
+          </article>
+
+          <article class="project folder">
+            <div class="folder-paper">
+              <img class="project-image project-image--contain" src="images/ecoocean.png" alt="Ecoocean logo: a teal circle with two wave lines, next to the name in Hebrew and English">
+            </div>
+            <div class="folder-front">
+              <h3 class="project-title"><a href="projects/ecoocean.html">Ecoocean</a></h3>
+              <p class="project-year">2026</p>
+            </div>
+          </article>
+
+          <article class="project folder">
+            <div class="folder-paper">
+              <div class="project-image" role="img" aria-label="Reef Hotel project image placeholder"></div>
+            </div>
+            <div class="folder-front">
+              <h3 class="project-title"><a href="projects/reef-hotel.html">Reef Hotel</a></h3>
+              <p class="project-year">2026</p>
+            </div>
+          </article>
+
+          <article class="project folder">
+            <div class="folder-paper">
+              <img class="project-image" src="images/petnet.png" alt="PetNet logo: a paw print inside a heart drawn with a single line, on a turquoise background">
+            </div>
+            <div class="folder-front">
+              <h3 class="project-title"><a href="projects/petnet.html">PetNet</a></h3>
+              <p class="project-year">2026</p>
+            </div>
+          </article>
+
+          <article class="project folder">
+            <div class="folder-paper">
+              <img class="project-image project-image--top" src="images/snowbombing-illustration-1.jpg" alt="Snowbombing Festival: an illustration of snowy mountains, and the finished poster “Freeze the moment” with a snowboarding snowman">
+              <svg class="folder-reveal" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <mask id="reveal-snowbombing">
+                  <path class="reveal-stroke" pathLength="1" d="M-12 -6 L112 2 L-12 10 L112 18 L-12 26 L112 34 L-12 42 L112 50 L-12 58 L112 66 L-12 74 L112 82 L-12 90"/>
+                </mask>
+                <image href="images/snowbombing-poster-1.jpg" width="100" height="80" preserveAspectRatio="xMidYMin slice" mask="url(#reveal-snowbombing)"/>
+              </svg>
+            </div>
+            <div class="folder-front">
+              <h3 class="project-title"><a href="projects/snowbombing-festival.html">Snowbombing Festival</a></h3>
+              <p class="project-year">2026</p>
+            </div>
+          </article>
+
+          <article class="project folder">
+            <!-- Sketch first; on hover the final design is drawn over it.
+                 To use this on another folder: copy the <img> + <svg>, change both image paths,
+                 and give the mask a new id (reveal-...) in both places. -->
+            <div class="folder-paper">
+              <img class="project-image" src="images/podcast-sketch-1.png" alt="Cover for the podcast חור בהשכלה: first sketch of a brain in blue pencil, and the final cover with a yellow single-line brain on purple">
+              <svg class="folder-reveal" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <mask id="reveal-podcast">
+                  <path class="reveal-stroke" pathLength="1" d="M-12 -6 L112 2 L-12 10 L112 18 L-12 26 L112 34 L-12 42 L112 50 L-12 58 L112 66 L-12 74 L112 82 L-12 90"/>
+                </mask>
+                <image href="images/podcast-cover.jpg" width="100" height="80" preserveAspectRatio="xMidYMid slice" mask="url(#reveal-podcast)"/>
+              </svg>
+            </div>
+            <div class="folder-front">
+              <h3 class="project-title"><a href="projects/podcast-cover.html">Podcast Cover</a></h3>
+              <p class="project-year">2026</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About: photo + short text + tools ===== -->
+    <section class="about page" aria-labelledby="about-title">
+      <span class="page-number" aria-hidden="true">p. 2</span>
+      <figure class="about-photo">
+        <!-- Photo placeholder: replace with <img src="images/maya.jpg" alt="Maya Gurevich"> -->
+        <div class="about-photo-placeholder" role="img" aria-label="Photo of Maya placeholder"></div>
+      </figure>
+
+      <div class="about-text">
+        <h2 class="about-title" id="about-title"><span class="highlight highlight--pink">hi, I'm Maya!</span></h2>
+        <p>I’m a graphic designer who loves transforming ideas into visual worlds full of character.</p>
+        <p>For me, design is an opportunity to connect creativity, thought, and personality, and to give every idea its own unique world.</p>
+
+        <h3 class="tools-title">Tools I use</h3>
+        <!-- Tool icons: replace each <svg> with your own drawn icon later -->
+        <ul class="tools" aria-label="Tools I use">
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="10" fill="#1e1e1e"/>
+              <g transform="translate(14.5 9.75) scale(0.5)">
+                <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+              </g>
+            </svg>
+            <span class="tool-name">Figma</span>
+          </li>
+
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="10" fill="#330000"/>
+              <text x="24" y="31.5" text-anchor="middle" fill="#FF9A00" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ai</text>
+            </svg>
+            <span class="tool-name">Illustrator</span>
+          </li>
+
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect width="48" height="48" rx="10" fill="#001E36"/>
+              <text x="24" y="31.5" text-anchor="middle" fill="#31A8FF" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Ps</text>
+            </svg>
+            <span class="tool-name">Photoshop</span>
+          </li>
+
+          <li class="tool">
+            <svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="procreate-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3a3a3c"/>
+                  <stop offset="1" stop-color="#111113"/>
+                </linearGradient>
+                <linearGradient id="procreate-stroke" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ff5e8a"/>
+                  <stop offset="0.5" stop-color="#ffb347"/>
+                  <stop offset="1" stop-color="#5ac8fa"/>
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="10" fill="url(#procreate-bg)"/>
+              <path d="M13 34c4-1 6-4 8-8s5-9 9-11c2-1 4 0 4 2 0 3-4 6-8 9s-7 6-9 9" fill="none" stroke="url(#procreate-stroke)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="tool-name">Procreate</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Contact: email + LinkedIn ===== -->
+    <section class="contact page" aria-labelledby="contact-title">
+      <span class="page-number" aria-hidden="true">p. 3</span>
+      <h2 class="contact-title" id="contact-title"><span class="highlight highlight--blue">let's talk!</span></h2>
+      <p class="contact-text">Got a project in mind? I’d love to hear about it.</p>
+
+      <ul class="contact-links">
+        <li>
+          <!-- Email -->
+          <a class="contact-link" href="mailto:Mayag2211@gmail.com">
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Mayag2211@gmail.com</span>
+          </a>
+        </li>
+        <li>
+          <!-- LinkedIn placeholder: replace "#" with your profile URL, e.g. https://www.linkedin.com/in/your-name -->
+          <a class="contact-link" href="#" target="_blank" rel="noopener">
+            <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M8 10.5V16M8 7.6v.1M11.5 16v-5.5M11.5 13c0-1.6 1-2.6 2.4-2.6S16 11.4 16 13v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Maya Gurevich</p>
+  </footer>
+  </div>
+
+  <!-- The window a project opens in: a sheet of paper over the sketchbook that you scroll through.
+       Its content comes from the project's own page (projects/...html), filled in by project-window.js. -->
+  <dialog class="project-window" aria-label="Project">
+    <button class="project-window-close" type="button" aria-label="Close project">close ×</button>
+    <div class="project-window-body"></div>
+  </dialog>
+  <script src="project-window.js" defer></script>
+  <script src="playful.js" defer></script>
+</body>
+</html>
