@@ -73,7 +73,7 @@ Change to:
 - Cards: no thick outlines and no hard offset shadows. Use rounded corners with a white frame.
 - Work grid: large rounded tiles in one row. The selected tile is the largest, lifts slightly and gets a colored ring. Browse with the scroll wheel, arrow keys or clicks, and open with Enter.
 - Background (decided: lavender, not the warm cream palette): a soft gradient from lavender to pink to cream, with a few small stars and a ringed planet as decoration.
-- Reference feel (from Maya's references, inspired, not copied): each project tile in its own pastel colour, very rounded tiles with no outlines, one big cream panel, page dots, and a button-hint bar ("← → Choose · Esc Back · ↵ Play"; "Tap to play" on phones). Trial: work-trial.html.
+- Reference feel (from Maya's references, inspired, not copied): each project tile in its own pastel colour, very rounded tiles with no outlines, one big cream panel, page dots, and a button-hint bar ("← → Choose · Esc Back · ↵ Play"; "Tap to play" on phones).
 - Navigation: a pill-shaped nav bar on white.
 - Overall: soft and friendly, not childish. Polish, typography and hierarchy come first, because UI/UX recruiters judge them.
 - No copyrighted characters, logos or UI from existing games (Nintendo, Sega, etc.). The game feel is inspired, not copied.
