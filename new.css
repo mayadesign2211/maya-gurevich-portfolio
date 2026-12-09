@@ -1324,3 +1324,18 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
 @media (max-width: 560px) {
   .class-dot { display: block; font-size: 0; }
 }
+
+/* Levels: picture frames still waiting for a picture stay hidden, and so does a stage with nothing in it yet.
+   They show up by themselves once the placeholder is swapped for a real <img>. */
+.level figure:has(> div.project-image[role="img"]) { display: none; }
+.level .project-section:not(:has(img)):not(:has(.project-prose)) { display: none; }
+
+/* Phone: easier to tap and read */
+@media (max-width: 560px) {
+  /* social links and the email: a taller tap area without changing how they look */
+  .socials a, .contact-socials a, .bottombar .email { display: inline-block; padding-block: 10px; }
+  /* the P1 ★ tag in the top bar was too small to read */
+  .hud-tag { font-size: 0.72rem; }
+  /* app screens sit two by two instead of one huge screen per row */
+  .level .gallery:has(.project-image--app) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
