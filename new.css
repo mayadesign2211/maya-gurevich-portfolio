@@ -1495,3 +1495,53 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
   .player, .sheet { border-radius: 34px; }
   .screen-title { font-size: 1.6rem; }
 }
+
+/* ===== Top menu: a pill-shaped bar on white (from the brief) ===== */
+.menu {
+  gap: 4px;
+  padding: 5px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(43, 45, 92, 0.08);
+}
+.menu-link {
+  padding: 7px 18px;
+  font: 600 1rem/1.2 var(--display);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.menu-link.is-active { background: var(--ink); color: #fffdf8; }
+
+/* ===== Contact, "cozy console" style: the cream panel, a soft pink email button, social pills ===== */
+.contact-card {
+  border-radius: 44px;
+  background: #fffdf8;
+  box-shadow: 0 24px 60px rgba(43, 45, 92, 0.12);
+}
+.contact-email {
+  border-radius: 28px;
+  box-shadow: 0 10px 24px rgba(255, 143, 163, 0.4);
+  transition: transform 0.25s cubic-bezier(.3, 1.6, .5, 1), box-shadow 0.25s ease;
+}
+.contact-email:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(255, 143, 163, 0.45); }
+.contact-email:active { transform: translateY(1px); box-shadow: 0 4px 10px rgba(255, 143, 163, 0.35); }
+.contact-socials { gap: 10px; }
+.contact-socials a {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: #efeaff;
+  font-family: var(--display);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.contact-socials a:hover { color: var(--ink); background: #e4d9ff; transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .contact-card { border-radius: 34px; }
+}
+@media (max-width: 560px) {
+  .menu { padding: 4px; gap: 2px; }
+  .menu-link { padding: 7px 11px; font-size: 0.92rem; }
+}
