@@ -1436,3 +1436,62 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
 @media (prefers-reduced-motion: reduce) {
   .look-grid .list-row, .level-dots span { transition: none; }
 }
+
+/* ===== About, "cozy console" style: the same soft language as Work =====
+   The player card is a pastel character card; the sheet is the big cream panel; no ink outlines, no hard shadows. */
+
+/* small game frames (Player 1, Save 01, P1 ★): soft white pills instead of outlined boxes */
+.frame {
+  padding: 5px 12px 4px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(43, 45, 92, 0.1);
+}
+
+/* the player card: a pink character card with a white portrait frame */
+.player {
+  border-radius: 44px;
+  background: linear-gradient(170deg, #ffe1ea 0%, #fff1f4 60%, #fffdf8 100%);
+  box-shadow: 0 24px 60px rgba(43, 45, 92, 0.12);
+}
+.avatar {
+  border: 0;
+  background: #fff;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), 0 10px 24px rgba(43, 45, 92, 0.12);
+}
+
+/* what I do: pastel chips instead of ▸ bullets */
+.skills { gap: 8px; }
+.skills li { padding: 6px 12px 5px; border-radius: 99px; background: #fff; }
+.skills li::before { content: none; }
+.skills li:nth-child(5n+1) { background: #c9eee8; }
+.skills li:nth-child(5n+2) { background: #d6f2da; }
+.skills li:nth-child(5n+3) { background: #ffd6e0; }
+.skills li:nth-child(5n+4) { background: #e4d9ff; }
+.skills li:nth-child(5n+5) { background: #ffeeb3; }
+
+/* the sheet: the big cream panel, with a Baloo title like "Select a level" */
+.screen-title { margin: 0; font: 700 2rem/1.1 var(--display); }
+.sheet {
+  border-radius: 44px;
+  background: #fffdf8;
+  box-shadow: 0 24px 60px rgba(43, 45, 92, 0.12);
+}
+.sheet-quest { border: 0; background: #efeaff; border-radius: 22px; }
+
+/* inventory: each tool sits on its own pastel tile, like the level tiles */
+.slot { border: 0; border-radius: 22px; background: #efeaff; }
+.slot:nth-child(2) { background: #ffe6cc; }
+.slot:nth-child(3) { background: #d7ecff; }
+.slot:nth-child(4) { background: #ffd6e0; }
+.slot--empty { border: 2px dashed var(--line); background: none; }
+
+/* "what's next" button: soft, no hard drop shadow */
+.go-next .pixel-label { box-shadow: 0 4px 12px rgba(255, 143, 163, 0.35); }
+.go-next:active .pixel-label { transform: translateY(2px); box-shadow: none; }
+
+@media (max-width: 860px) {
+  .player, .sheet { border-radius: 34px; }
+  .screen-title { font-size: 1.6rem; }
+}
