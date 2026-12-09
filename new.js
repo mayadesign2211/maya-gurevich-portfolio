@@ -6,11 +6,11 @@
   addEventListener("pointerdown", () => { htmlEl.dataset.input = "pointer"; }, true);
   addEventListener("keydown", (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) htmlEl.dataset.input = "keyboard"; }, true);
 
-  /* ---------- PRESS START / the email: a click copies the address, and "+1 copied!" floats up ---------- */
+  /* ---------- the email: a click copies the address, and "+1 copied!" floats up ---------- */
   document.querySelectorAll("[data-copy]").forEach((link) => {
     const email = link.dataset.copy;
     link.title = "click to copy";
-    link.setAttribute("aria-label", link.classList.contains("press-start") ? "Press start: copy my email address" : email + ", click to copy");
+    link.setAttribute("aria-label", email + ", click to copy");
     // each copy button gets its own little "+1 copied!" that floats up from it
     const pop = document.createElement("span");
     pop.className = "copied-pop pixel-label";

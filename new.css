@@ -264,17 +264,8 @@ a { color: inherit; }
   .socials { gap: 20px; }
 }
 
-/* ===== PRESS START: copying the email ===== */
+/* ===== Copying the email ===== */
 [data-copy] { position: relative; }
-.press-start {
-  text-decoration: none;
-  box-shadow: 0 3px 0 rgba(43, 45, 92, 0.25);   /* a chunky game button */
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-.press-start:hover { transform: translateY(-1px); box-shadow: 0 4px 0 rgba(43, 45, 92, 0.25); }
-.press-start:active { transform: translateY(3px); box-shadow: 0 0 0 rgba(43, 45, 92, 0.25); }
-/* blinks slowly, like a title screen */
-.press-start::after { content: "▶"; display: inline-block; margin-left: 0.5em; font-size: 1.35em; line-height: 0; vertical-align: -0.08em; animation: blink 1.2s steps(2, start) infinite; }
 @keyframes blink { to { visibility: hidden; } }
 
 .copied-pop {
@@ -304,7 +295,6 @@ a { color: inherit; }
   100% { opacity: 0; transform: translate(-50%, -22px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .press-start::after { animation: none; }
   .copied-pop.is-on { animation: none; opacity: 1; transform: translate(-50%, -6px); }
 }
 
