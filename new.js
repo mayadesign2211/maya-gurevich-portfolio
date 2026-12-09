@@ -91,6 +91,25 @@
   const screens = [...document.querySelectorAll(".screen")];
   const menuLinks = [...document.querySelectorAll(".menu-link")];
   const narrow = window.matchMedia("(max-width: 860px)");
+
+  // the dark pill behind the active menu link slides from link to link
+  const menu = document.querySelector(".menu");
+  const pill = document.createElement("span");
+  pill.className = "menu-pill";
+  pill.setAttribute("aria-hidden", "true");
+  menu.prepend(pill);
+  function movePill() {
+    const a = menuLinks.find((l) => l.classList.contains("is-active"));
+    if (!a) return;
+    pill.style.width = a.offsetWidth + "px";
+    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+  }
+  addEventListener("resize", movePill);
+  document.fonts.ready.then(() => {
+    movePill();
+    requestAnimationFrame(() => menu.classList.add("is-ready"));   // no slide on the first paint
+  });
+
   function showScreen(id, { scroll = false } = {}) {
     // a project address (#naru) belongs to WORK; no (or an unknown) #address: start with ABOUT, the first stop of the journey
     const isProject = id && document.querySelector(`.list-row[href="projects/${id}.html"]`);
@@ -107,6 +126,7 @@
       a.classList.toggle("is-active", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    movePill();
     // on a phone the player card shrinks on WORK/CONTACT, so going to the top shows the menu, the card and the new screen
     if (scroll && narrow.matches) window.scrollTo({ top: 0, behavior: "smooth" });
   }

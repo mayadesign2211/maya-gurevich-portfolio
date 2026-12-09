@@ -1545,3 +1545,21 @@ body:is([data-screen="work"], [data-screen="contact"]) .hud { display: inline-fl
   .menu { padding: 4px; gap: 2px; }
   .menu-link { padding: 7px 11px; font-size: 0.92rem; }
 }
+
+/* the menu's dark pill slides from link to link (new.js moves it) */
+.menu { position: relative; }
+.menu-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.menu.is-ready .menu-pill { transition: transform 0.4s cubic-bezier(.3, 1.4, .5, 1), width 0.4s cubic-bezier(.3, 1.4, .5, 1); }
+.menu-link { position: relative; z-index: 1; transition: color 0.25s ease, background-color 0.2s ease; }
+.menu-link.is-active { background: none; color: #fffdf8; }
+.menu-link.is-active:hover { background: none; }
+@media (max-width: 560px) { .menu-pill { top: 4px; bottom: 4px; } }
+@media (prefers-reduced-motion: reduce) { .menu.is-ready .menu-pill { transition: none; } }
