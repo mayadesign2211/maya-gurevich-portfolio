@@ -535,12 +535,13 @@
   screen.querySelector(".start-skip").addEventListener("click", () => leave("skip"));
   window.addEventListener("keydown", onKey);
 
-  /* the pencil: the line follows the mouse (or a finger) and fades away behind it */
+  /* the star trail: little yellow and pink stars pop out behind the mouse (or a finger) and float away */
   const canvas = screen.querySelector(".start-pencil");
   const ctx = canvas.getContext("2d");
-  const LIFE = 900;   // ms a bit of line stays
-  let points = [];
+  const COLORS = ["#ffd84d", "#ffd84d", "#ff8fa3"];   // mostly yellow, some pink
+  let stars = [];
   let raf = 0;
+  let last = 0;
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = innerWidth * dpr;
@@ -550,26 +551,41 @@
   resize();
   window.addEventListener("resize", resize);
   screen.addEventListener("pointermove", (e) => {
-    points.push({ x: e.clientX + (Math.random() - 0.5) * 1.2, y: e.clientY + (Math.random() - 0.5) * 1.2, t: performance.now() });
+    const now = performance.now();
+    if (now - last < 28) return;                     // a steady sprinkle, not a flood
+    last = now;
+    stars.push({
+      x: e.clientX, y: e.clientY,
+      vx: (Math.random() - 0.5) * 1.2, vy: -0.4 - Math.random() * 1.1,
+      size: 7 + Math.random() * 7,
+      turn: Math.random() * Math.PI, spin: (Math.random() - 0.5) * 0.08,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      life: 1
+    });
     screen.classList.add("is-doodling");
     if (!raf) raf = requestAnimationFrame(draw);
   });
-  function draw(now) {
-    raf = 0;
-    points = points.filter((p) => now - p.t < LIFE);
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1], b = points[i];
-      const life = 1 - (now - b.t) / LIFE;
-      ctx.strokeStyle = `rgba(43, 45, 92, ${(life * 0.85).toFixed(3)})`;
-      ctx.lineWidth = 1.4 + life * 2.4;
-      ctx.beginPath();
-      ctx.moveTo(a.x, a.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.stroke();
+  function starPath(x, y, r, turn) {
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = turn + (i * Math.PI) / 5 - Math.PI / 2;
+      const d = i % 2 ? r * 0.45 : r;
+      ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d);
     }
-    if (points.length && !leaving) raf = requestAnimationFrame(draw);
+    ctx.closePath();
+  }
+  function draw() {
+    raf = 0;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (const s of stars) {
+      s.x += s.vx; s.y += s.vy; s.turn += s.spin; s.life -= 0.02;
+      ctx.globalAlpha = Math.max(s.life, 0);
+      ctx.fillStyle = s.color;
+      starPath(s.x, s.y, 2 + s.size * s.life * 0.7, s.turn);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    stars = stars.filter((s) => s.life > 0);
+    if (stars.length && !leaving) raf = requestAnimationFrame(draw);
   }
 })();

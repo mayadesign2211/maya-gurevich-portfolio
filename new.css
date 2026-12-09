@@ -317,7 +317,7 @@ html.has-start { overflow: hidden; }
   place-items: center;
   padding: 24px;
   background: var(--page);
-  cursor: crosshair;
+  cursor: default;
   touch-action: none;     /* a finger draws instead of scrolling */
 }
 .start-pencil { position: absolute; inset: 0; width: 100%; height: 100%; }
