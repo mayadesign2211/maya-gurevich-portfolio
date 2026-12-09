@@ -37,7 +37,7 @@ The site must prove, in this order:
 - [ ] Case study: EcoOcean
 - [x] About: replace the "[where you study · what you're looking for]" placeholder
 - [ ] Contact
-- [ ] Responsive on mobile
+- [x] Responsive on mobile
 - [x] Alt text on all images
 - [ ] Deployed at a real URL (Netlify or GitHub Pages). The site already deploys through Vercel; the new design lives in new.html. Do not swap new.html in as index.html until Maya says so.
 
