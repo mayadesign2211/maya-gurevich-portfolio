@@ -1614,3 +1614,19 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 
 /* the full name in the footer */
 .credit { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }   /* sits on the same row as the email and socials */
+
+/* About: the player card enters like a character being selected: it slides in from the left with a little tilt,
+   then the portrait pops. (It is hidden on Work and Contact, so the animation replays every time About opens.) */
+body[data-screen="about"] .player { animation: player-in 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+body[data-screen="about"] .player .avatar { animation: avatar-pop 0.5s 0.2s cubic-bezier(0.3, 1.7, 0.5, 1) both; }
+@keyframes player-in {
+  from { opacity: 0; transform: translateX(-28px) rotate(-2.5deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes avatar-pop {
+  from { transform: scale(0.6); }
+  to   { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-screen="about"] .player, body[data-screen="about"] .player .avatar { animation: none; }
+}
