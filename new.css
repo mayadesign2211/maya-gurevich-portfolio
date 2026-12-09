@@ -1558,19 +1558,54 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 @media (prefers-reduced-motion: reduce) { .look-grid .list-row.is-on .list-title::before { animation: none; } }
 
 /* ===== Loading screen, soft style: no ink outline, no hard shadows ===== */
+/* the loading bar: a white pill, a smooth pink fill with a shine sweeping across, and a star riding the front edge */
 .start-bar {
-  gap: 5px;
-  padding: 6px;
+  position: relative;
+  display: block;
+  width: min(280px, 70vw);
+  height: 26px;
+  padding: 5px;
   border: 0;
   border-radius: 99px;
   background: #fff;
   box-shadow: 0 4px 14px rgba(43, 45, 92, 0.1);
 }
-.start-bar span { border-radius: 99px; background: var(--page); }
-.start-bar span:first-child { border-radius: 99px 6px 6px 99px; }
-.start-bar span:last-child { border-radius: 6px 99px 99px 6px; }
-.start-bar span:not(:first-child):not(:last-child) { border-radius: 6px; }
-.start-bar span.is-on { background: var(--pop); box-shadow: none; }
+.start-bar .start-fill {
+  position: relative;
+  display: block;
+  height: 100%;
+  width: calc(var(--p, 0) * 100%);
+  transition: none;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--pop);
+}
+.start-bar .start-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: start-shine 1.2s linear infinite;
+}
+@keyframes start-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+.start-bar .start-star {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  position: absolute;
+  top: 50%;
+  left: calc(5px + var(--p, 0) * (100% - 10px));
+  color: var(--star);
+  font-size: 1.6rem;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(43, 45, 92, 0.18);
+  transform: translate(-50%, -52%);
+}
+.start-screen.is-ready .start-star { animation: start-star-spin 0.6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes start-star-spin { from { transform: translate(-50%, -52%) rotate(-180deg) scale(0.6); } }
+@media (prefers-reduced-motion: reduce) { .start-bar .start-fill::after, .start-screen.is-ready .start-star { animation: none; } }
 
 .start-button { box-shadow: 0 10px 24px rgba(255, 143, 163, 0.45); }
 .start-screen.is-ready .start-button:hover { box-shadow: 0 14px 28px rgba(255, 143, 163, 0.5); }

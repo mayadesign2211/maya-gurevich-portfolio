@@ -468,7 +468,6 @@
     return;
   }
 
-  const SEGMENTS = 12;
   const screen = document.createElement("div");
   screen.className = "start-screen";
   screen.setAttribute("role", "dialog");
@@ -479,7 +478,7 @@
       <p class="frame pixel-label">Player 1</p>
       <p class="start-name">MAYA G.</p>
       <p class="pixel-label start-sub">UX/UI · Visual design · Illustration</p>
-      <div class="start-bar" aria-hidden="true">${"<span></span>".repeat(SEGMENTS)}</div>
+      <div class="start-bar" aria-hidden="true"><span class="start-fill"></span><span class="start-star">★</span></div>
       <p class="pixel-label start-percent" aria-hidden="true"><span>0</span>%</p>
       <button type="button" class="start-button pixel-label" disabled>Press start</button>
       <p class="start-hint" aria-hidden="true">psst, doodle with your mouse</p>
@@ -490,7 +489,7 @@
   root.classList.remove("start-pending");
 
   const percentEl = screen.querySelector(".start-percent span");
-  const segs = [...screen.querySelectorAll(".start-bar span")];
+  const barEl = screen.querySelector(".start-bar");   // the fill and the riding star follow --p (0 to 1)
   const startBtn = screen.querySelector(".start-button");
 
   // the bar takes at least ~1.4s, and holds at 92% until the page (fonts, pictures) has loaded
@@ -504,8 +503,7 @@
     let n = Math.round(p * 100);
     if (!pageLoaded) n = Math.min(n, 92);
     percentEl.textContent = n;
-    const filled = Math.floor((n / 100) * SEGMENTS);
-    segs.forEach((s, i) => s.classList.toggle("is-on", i < filled));
+    barEl.style.setProperty("--p", n / 100);
     if (n < 100) requestAnimationFrame(tick);
     else {
       screen.classList.add("is-ready");
