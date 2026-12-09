@@ -1556,3 +1556,32 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 }
 .look-grid .list-row.is-on .list-title::before { visibility: visible; animation: blink 1s steps(2, start) infinite; }
 @media (prefers-reduced-motion: reduce) { .look-grid .list-row.is-on .list-title::before { animation: none; } }
+
+/* ===== Loading screen, soft style: no ink outline, no hard shadows ===== */
+.start-bar {
+  gap: 5px;
+  padding: 6px;
+  border: 0;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(43, 45, 92, 0.1);
+}
+.start-bar span { border-radius: 99px; background: var(--page); }
+.start-bar span:first-child { border-radius: 99px 6px 6px 99px; }
+.start-bar span:last-child { border-radius: 6px 99px 99px 6px; }
+.start-bar span:not(:first-child):not(:last-child) { border-radius: 6px; }
+.start-bar span.is-on { background: var(--pop); box-shadow: none; }
+
+.start-button { box-shadow: 0 10px 24px rgba(255, 143, 163, 0.45); }
+.start-screen.is-ready .start-button:hover { box-shadow: 0 14px 28px rgba(255, 143, 163, 0.5); }
+.start-screen.is-ready .start-button:active { transform: translateY(2px); box-shadow: 0 4px 10px rgba(255, 143, 163, 0.35); }
+
+/* Skip: easy to find, so a recruiter can jump straight in */
+.start-skip {
+  padding: 9px 18px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(43, 45, 92, 0.1);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+.start-skip:hover { background: var(--page-deep); }
