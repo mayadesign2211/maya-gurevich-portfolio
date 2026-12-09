@@ -1533,13 +1533,13 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 }
 
 
-/* the chosen tile: a pink ▶ blinks before its name, like a game menu cursor.
+/* the chosen tile: a dark ▶ blinks before its name, like a game menu cursor.
    It hangs to the left (no width), so the name stays centred. */
 .look-grid .list-title::before {
   content: "▶";
   display: inline-block;
   width: 0;
-  color: var(--pop);
+  color: var(--ink);   /* dark, like the ▶ on Press start */
   font-size: 0.8em;
   vertical-align: 0.08em;
   transform: translateX(-1.3em);
