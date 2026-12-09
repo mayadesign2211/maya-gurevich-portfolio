@@ -1523,3 +1523,9 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 @media (max-width: 860px) {
   .level-count { position: static; display: inline-block; margin-top: 12px; }
 }
+
+/* Work fits one laptop screen (1440×900) without scrolling: a little less air above and below the panel */
+@media (min-width: 861px) {
+  body[data-screen="work"] .stage { padding-top: 32px; padding-bottom: 32px; }
+  #work .go-next { margin-top: 12px; }
+}
