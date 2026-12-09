@@ -69,7 +69,7 @@ Keep from the current code:
 - The loading screen and the "doodle with your mouse" cursor.
 
 Change to:
-- Type (decided): Baloo 2 for headings, names and buttons, Nunito for body text. Keep the pixel font (Silkscreen) for one or two small tags only (for example "PLAYER 1"), as a wink.
+- Type (decided): Baloo 2 for headings, names and buttons, Nunito for body text. Small game labels (level numbers 1-1, "P1 ★", "PLAYER 1") use the soft pixel font Pixelify Sans (600), not the sharp Silkscreen, as a wink.
 - Cards: no thick outlines and no hard offset shadows. Use rounded corners with a white frame.
 - Work grid: large rounded tiles in one row. The selected tile is the largest, lifts slightly and gets a colored ring. Browse with the scroll wheel, arrow keys or clicks, and open with Enter.
 - Background (decided: lavender, not the warm cream palette): a soft gradient from lavender to pink to cream, with a few small stars and a ringed planet as decoration.
