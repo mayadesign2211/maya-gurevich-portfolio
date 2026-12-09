@@ -1254,7 +1254,7 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
   .look-grid .list-title { font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
 }
 
-/* the player's class: "UX/UI · Illustrator" on one line; on a narrow card the dot becomes a line break */
+/* the player's class: "UI/UX · Illustrator" on one line; on a narrow card the dot becomes a line break */
 @media (max-width: 560px) {
   .class-dot { display: block; font-size: 0; }
 }
