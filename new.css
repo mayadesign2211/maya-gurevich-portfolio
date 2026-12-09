@@ -1541,39 +1541,18 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
   body[data-screen="work"] .bottombar { padding-top: 16px; padding-bottom: 18px; }
 }
 
-/* Play sits on the chosen tile, over the bottom of its picture (it pops in when a tile is chosen) */
-.look-grid .list-row .list-arrow {
-  position: relative;
-  z-index: 2;
-  display: inline-flex;
-  grid-area: thumb;
-  align-self: end;
-  justify-self: center;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding: 5px 16px 5px 5px;
-  border-radius: 99px;
-  background: var(--pop);
-  box-shadow: 0 6px 16px rgba(255, 143, 163, 0.45);
-  color: #fff;
-  font: 600 1rem/1 var(--display);
-  opacity: 0;
-  transform: translateY(8px) scale(0.9);
-  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(.3, 1.6, .5, 1);
-}
-.look-grid .list-row .list-arrow kbd {
-  display: grid;
-  place-items: center;
-  min-width: 26px;
-  height: 26px;
-  border-radius: 99px;
-  background: #fff;
+
+/* the chosen tile: a pink ▶ blinks before its name, like a game menu cursor.
+   It hangs to the left (no width), so the name stays centred. */
+.look-grid .list-title::before {
+  content: "▶";
+  display: inline-block;
+  width: 0;
   color: var(--pop);
-  font: 700 0.85rem/1 var(--text);
+  font-size: 0.8em;
+  vertical-align: 0.08em;
+  transform: translateX(-1.3em);
+  visibility: hidden;
 }
-.look-grid .list-row.is-on .list-arrow { opacity: 1; transform: none; }
-.look-grid .list-row:hover:not(.is-on) .list-arrow { opacity: 0; }
-/* phones: a tap opens the level straight away, so no Play badge is needed */
-@media (hover: none), (max-width: 860px) { .look-grid .list-row .list-arrow { display: none; } }
-@media (prefers-reduced-motion: reduce) { .look-grid .list-row .list-arrow { transition: none; } }
+.look-grid .list-row.is-on .list-title::before { visibility: visible; animation: blink 1s steps(2, start) infinite; }
+@media (prefers-reduced-motion: reduce) { .look-grid .list-row.is-on .list-title::before { animation: none; } }
