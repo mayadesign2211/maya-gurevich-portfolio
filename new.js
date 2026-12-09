@@ -104,7 +104,7 @@
     pill.style.width = a.offsetWidth + "px";
     pill.style.transform = `translateX(${a.offsetLeft}px)`;
   }
-  addEventListener("resize", movePill);
+  new ResizeObserver(movePill).observe(menu);   // the menu changes size (phone rotated, fonts loaded): the pill follows at once
   document.fonts.ready.then(() => {
     movePill();
     requestAnimationFrame(() => menu.classList.add("is-ready"));   // no slide on the first paint
