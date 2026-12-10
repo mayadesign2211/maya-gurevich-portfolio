@@ -39,7 +39,7 @@ The site must prove, in this order:
 - [ ] Contact
 - [x] Responsive on mobile
 - [x] Alt text on all images
-- [x] Deployed at a real URL: the site deploys through Vercel, and since Dec 2026 the new design is the home page (index.html, with new.css and new.js). new.html only redirects there; the previous design is kept as old.html (not indexed).
+- [x] Deployed at a real URL: https://mayadesign2211.github.io/maya-gurevich-portfolio/ (GitHub Pages from main; the repo is public, because Vercel sign-up was blocked). Since Dec 2026 the new design is the home page (index.html, with new.css and new.js). new.html only redirects there; the previous design is kept as old.html (not indexed).
 
 ## Later (good ideas, parked until the MVP is live)
 - Case study: hotel manager system (Figma)
@@ -82,5 +82,5 @@ Change to:
 
 ## Git
 - Work only on main. Do not create branches.
-- After every completed change, commit right away with a clear English message, without waiting to be asked. A hook pushes it to GitHub automatically, and Vercel publishes it.
+- After every completed change, commit right away with a clear English message, without waiting to be asked. A hook pushes it to GitHub automatically, and GitHub Pages publishes it within a minute or two.
 - If a change is only an experiment the student wants to check first, ask before committing.
