@@ -1639,3 +1639,9 @@ html body .level-esc,
 html body .level .project-page-meta,
 html body .level .project-facts dt,
 html body .level .palette code { font-size: 0.875rem; }
+
+/* About: the Bio gets more room (60/40), so its big line no longer breaks into six short lines */
+@media (min-width: 861px) {
+  .sheet { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+.slot:nth-child(5) { background: #d9f2e6; }
