@@ -1644,4 +1644,7 @@ html body .level .palette code { font-size: 0.875rem; }
 @media (min-width: 861px) {
   .sheet { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
-.slot:nth-child(5) { background: #d9f2e6; }
+/* Inventory: four tools in an even 2 x 2 grid; equal slots that stay inside their column */
+.inventory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.slot { min-width: 0; padding-left: 4px; padding-right: 4px; }
+.slot span { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
