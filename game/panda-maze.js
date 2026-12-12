@@ -10,6 +10,7 @@
   Options (data attributes on the container):
     data-assets="assets/"   folder that holds panda-default.svg, panda-squint.svg, panda-star.svg
     data-bugs="false"       turn the bugs off (step 1: maze and stars only)
+    data-email="you@site"   after a win, offer a "Copy my email" button
 */
 (function () {
   'use strict';
@@ -64,6 +65,7 @@
       this.root = root;
       this.assets = options.assets;
       this.bugsOn = options.bugs;
+      this.email = options.email || ''; // when set, a win offers "Copy my email"
       this.state = 'ready'; // ready | playing | hurt | won | lost
       this.images = {};
       this.confetti = [];
@@ -104,7 +106,10 @@
           <div class="pm-overlay">
             <p class="pm-title">Help the panda catch every star!</p>
             <p class="pm-hint">${touchScreen ? 'Swipe on the maze or use the buttons below.' : 'Use the arrow keys or WASD.'}</p>
-            <button type="button" class="pm-play">Play &#9654;</button>
+            <div class="pm-actions">
+              <button type="button" class="pm-email" hidden>Copy my email &#9993;</button>
+              <button type="button" class="pm-play">Play &#9654;</button>
+            </div>
           </div>
         </div>
         <div class="pm-pad" aria-label="Move the panda">
@@ -120,6 +125,7 @@
       this.titleEl = this.root.querySelector('.pm-title');
       this.hintEl = this.root.querySelector('.pm-hint');
       this.playBtn = this.root.querySelector('.pm-play');
+      this.emailBtn = this.root.querySelector('.pm-email');
       this.scoreEl = this.root.querySelector('.pm-score');
       this.livesEl = this.root.querySelector('.pm-lives');
       this.statusEl = this.root.querySelector('.pm-status');
@@ -164,6 +170,20 @@
 
     bindEvents() {
       this.playBtn.addEventListener('click', () => this.start_());
+
+      // After a win: copy the email (or open the mail app if copying isn't allowed)
+      this.emailBtn.addEventListener('click', () => {
+        const email = this.email;
+        const done = () => {
+          this.emailBtn.innerHTML = 'Copied! &#10003;';
+          this.status(`Email copied: ${email}`);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, () => { window.location.href = `mailto:${email}`; });
+        } else {
+          window.location.href = `mailto:${email}`;
+        }
+      });
 
       // Arrow keys only work while the game canvas has focus, so page scrolling is never hijacked
       this.canvas.addEventListener('keydown', (e) => {
@@ -318,16 +338,20 @@
       this.status('Player 2 joined! You collected every star.');
       if (!reducedMotion) this.burst();
       setTimeout(() => {
-        this.showOverlay('Player 2 joined! ★', 'Thanks for playing. Now let’s build something together.', 'Play again');
+        this.showOverlay('Player 2 joined! ★', 'Thanks for playing. Now let’s build something together.', 'Play again', true);
       }, reducedMotion ? 0 : 1200);
     }
 
-    showOverlay(title, hint, button) {
+    showOverlay(title, hint, button, won) {
       this.titleEl.textContent = title;
       this.hintEl.textContent = hint;
       this.playBtn.innerHTML = `${button} &#9654;`;
+      // a win leads to the email: "Copy my email" becomes the main button, "Play again" the quiet one
+      const offerEmail = !!(won && this.email);
+      this.emailBtn.hidden = !offerEmail;
+      this.emailBtn.innerHTML = 'Copy my email &#9993;';
       this.overlay.hidden = false;
-      this.playBtn.focus({ preventScroll: true });
+      (offerEmail ? this.emailBtn : this.playBtn).focus({ preventScroll: true });
     }
 
     status(text) { this.statusEl.textContent = text; }
@@ -514,6 +538,7 @@
       el.pandaMaze = new PandaMaze(el, {
         assets: el.dataset.assets || 'assets/',
         bugs: el.dataset.bugs !== 'false',
+        email: el.dataset.email || '',
       });
     });
   }
