@@ -52,6 +52,10 @@
   };
   const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
+  // the same test the CSS uses to show the on-screen arrows
+  const touchScreen = !!(window.matchMedia &&
+    window.matchMedia('(hover: none), (pointer: coarse)').matches);
+
   const reducedMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -99,7 +103,7 @@
             aria-label="Maze game: guide the panda with the arrow keys to collect every star"></canvas>
           <div class="pm-overlay">
             <p class="pm-title">Help the panda catch every star!</p>
-            <p class="pm-hint">Arrow keys or WASD. On a phone, swipe or use the buttons.</p>
+            <p class="pm-hint">${touchScreen ? 'Swipe on the maze or use the buttons below.' : 'Use the arrow keys or WASD.'}</p>
             <button type="button" class="pm-play">Play &#9654;</button>
           </div>
         </div>
