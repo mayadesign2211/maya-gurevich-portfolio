@@ -33,7 +33,7 @@ The site must prove, in this order:
 - [x] Work page fixes: the "MAYA G." logo stays on one line (`white-space: nowrap`), project tiles are larger and fill the empty space, the category filters are removed while there are only 4 projects, and the empty circle next to the logo is filled or removed
 - [x] Hero and loader copy reflect the positioning (UI/UX first, then visual design, then illustration)
 - [x] Project order: UI projects first (EcoOcean, PetNet), then the visual work
-- [ ] Case study: PetNet
+- [x] Case study: PetNet
 - [ ] Case study: EcoOcean
 - [x] About: replace the "[where you study · what you're looking for]" placeholder
 - [ ] Contact
