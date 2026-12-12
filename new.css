@@ -1691,3 +1691,7 @@ html body .level .palette code { font-size: 0.875rem; }
 @media (prefers-reduced-motion: reduce) {
   .level .motion-track, .level .motion-knob { transition: none; }
 }
+
+/* Naru: the three early logo attempts, as equal white tiles with the logo contained */
+.level .polaroid .naru-try { aspect-ratio: 4 / 3; object-fit: contain; height: auto; padding: 14% 12%; background: #fff; }
+@media (max-width: 860px) { .level .naru-tries { grid-template-columns: minmax(0, 1fr); } .level .polaroid .naru-try { aspect-ratio: 16 / 9; padding: 8% 14%; } }
