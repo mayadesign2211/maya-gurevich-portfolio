@@ -70,6 +70,19 @@
       this.resize();
       this.loop = this.loop.bind(this);
       this.last = 0;
+      this.running = false;
+      document.addEventListener('visibilitychange', () => this.wake());
+      this.wake();
+    }
+
+    // The loop runs only while the game can be seen: it sleeps when the game is closed,
+    // hidden or in a background tab, and wakes when it shows again (no battery drain).
+    visible() { return !document.hidden && this.canvas.clientWidth > 0; }
+
+    wake() {
+      if (this.running || !this.visible()) return;
+      this.running = true;
+      this.last = performance.now();
       requestAnimationFrame(this.loop);
     }
 
@@ -207,6 +220,7 @@
       this.canvas.height = Math.round(height * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.draw();
+      if (this.running !== undefined) this.wake(); // not before the constructor has set up the loop
     }
 
     // ---------- game logic ----------
@@ -338,6 +352,7 @@
     }
 
     loop(now) {
+      if (!this.visible()) { this.running = false; return; }
       const dt = Math.min((now - this.last) / 1000 || 0, 0.05);
       this.last = now;
       if (this.expressionUntil && now > this.expressionUntil) this.setExpression('default', 0);
