@@ -9,6 +9,7 @@
 
   Options (data attributes on the container):
     data-assets="assets/"   folder that holds panda-default.svg, panda-squint.svg, panda-star.svg
+                            and panda-blink.svg (the default face with the eyes closed, for a blink)
     data-bugs="false"       turn the bugs off (step 1: maze and stars only)
     data-email="you@site"   after a win, offer a "Copy my email" button
 */
@@ -130,7 +131,7 @@
     }
 
     loadImages() {
-      const names = ['default', 'squint', 'star'];
+      const names = ['default', 'squint', 'star', 'blink'];
       return Promise.all(names.map((n) => new Promise((resolve) => {
         const img = new Image();
         img.onload = () => { this.images[n] = img; resolve(); };
@@ -382,6 +383,15 @@
       const dt = Math.min((now - this.last) / 1000 || 0, 0.05);
       this.last = now;
       if (this.expressionUntil && now > this.expressionUntil) this.setExpression('default', 0);
+
+      // a blink every few seconds, only from the calm face (not mid-star or mid-ouch)
+      if (!reducedMotion && this.images.blink) {
+        if (!this.nextBlink) this.nextBlink = now + 2500 + Math.random() * 3000;
+        if (now > this.nextBlink) {
+          if (this.expression === 'default') this.setExpression('blink', 140);
+          this.nextBlink = now + 2500 + Math.random() * 3000;
+        }
+      }
 
       if (this.state === 'playing') {
         this.advance(this.panda, dt, () => this.choosePanda());
