@@ -81,6 +81,27 @@
           <figcaption class="project-title">the final logo</figcaption>
         </figure>
       </div>
+
+      <!-- The logo in motion, with a day / night switch (pure CSS: the checkbox swaps the two videos).
+           Click a video to pause it; with "reduce motion" on, they start paused (new.js). -->
+      <div class="motion">
+        <input class="motion-toggle visually-hidden" type="checkbox" id="naru-motion-day">
+        <label class="motion-switch" for="naru-motion-day">
+          <span class="motion-word motion-word--night">☾ Night</span>
+          <span class="motion-track" aria-hidden="true"><span class="motion-knob"></span></span>
+          <span class="motion-word motion-word--day">☀ Day</span>
+          <span class="visually-hidden"> (switch the animation to the light version)</span>
+        </label>
+        <figure class="polaroid motion-figure">
+          <video class="project-image motion-video motion-video--night" autoplay muted loop playsinline preload="auto" aria-label="The Naru logo animating in cream on a dark background">
+            <source src="../images/naru-logo-motion-night.mp4" type="video/mp4">
+          </video>
+          <video class="project-image motion-video motion-video--day" autoplay muted loop playsinline preload="auto" aria-label="The Naru logo animating in black on a light background">
+            <source src="../images/naru-logo-motion-day.mp4" type="video/mp4">
+          </video>
+          <figcaption class="project-title">the logo in motion</figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- ===== Process: replace the placeholder with <img class="project-image" src="../images/..." alt="..."> ===== -->

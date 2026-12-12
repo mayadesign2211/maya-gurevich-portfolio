@@ -338,6 +338,14 @@
         openRow = row;
         show(row);
         body.innerHTML = project.html;
+        // videos in a project (like Naru's logo in motion): play muted, unless "reduce motion" is on;
+        // a click pauses or plays them, so nothing has to keep moving
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        body.querySelectorAll("video").forEach(v => {
+          v.muted = true;
+          if (calm) { v.removeAttribute("autoplay"); v.pause(); } else v.play().catch(() => {});
+          v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
+        });
         const n = rows.indexOf(row);
         numberEl.textContent = "Level " + String(n + 1).padStart(2, "0");
         newStar = collect(row);

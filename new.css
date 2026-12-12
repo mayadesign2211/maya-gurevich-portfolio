@@ -1648,3 +1648,37 @@ html body .level .palette code { font-size: 0.875rem; }
 .inventory { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .slot { min-width: 0; padding-left: 4px; padding-right: 4px; }
 .slot span { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+
+/* Project pages: a video with a day / night switch (Naru's logo in motion).
+   The checkbox is visually hidden but still focusable; the label is the switch. */
+.level .motion { display: grid; justify-items: center; gap: 16px; margin-top: 28px; }
+.level .motion-switch {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px; border-radius: 999px; background: #fff;
+  box-shadow: 0 6px 18px rgba(43, 45, 92, 0.1);
+  font: 600 0.95rem/1 var(--text); color: var(--ink-soft);
+  cursor: pointer; user-select: none;
+}
+.level .motion-track {
+  position: relative; width: 46px; height: 26px; border-radius: 999px;
+  background: #2b2d5c; transition: background 0.3s ease;
+}
+.level .motion-knob {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #f4eadc; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.level .motion-word--night { color: var(--ink); }
+.level .motion-toggle:checked + .motion-switch .motion-track { background: #ffd84d; }
+.level .motion-toggle:checked + .motion-switch .motion-knob { transform: translateX(20px); background: #fff; }
+.level .motion-toggle:checked + .motion-switch .motion-word--night { color: var(--ink-soft); }
+.level .motion-toggle:checked + .motion-switch .motion-word--day { color: var(--ink); }
+.level .motion-toggle:focus-visible + .motion-switch { outline: 3px solid var(--pop); outline-offset: 3px; }
+
+.level .motion-figure { width: min(100%, 760px); }
+.level .motion-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; cursor: pointer; }
+.level .motion-video--day { display: none; }
+.level .motion-toggle:checked ~ .motion-figure .motion-video--night { display: none; }
+.level .motion-toggle:checked ~ .motion-figure .motion-video--day { display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .level .motion-track, .level .motion-knob { transition: none; }
+}
