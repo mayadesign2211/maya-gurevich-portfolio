@@ -1698,3 +1698,8 @@ html body .level .palette code { font-size: 0.875rem; }
 
 /* Slide images (PetNet survey and persona) are cleaned onto white: show them whole, on white */
 .level img.project-image--slide { object-fit: contain; background: #fff; }
+
+/* PetNet brand row: the square logo and the 16:9 moodboard share one height (columns in the ratio 1 : 16/9) */
+@media (min-width: 861px) {
+  .level .petnet-brand { grid-template-columns: minmax(0, 1fr) minmax(0, 1.778fr); align-items: start; }
+}
