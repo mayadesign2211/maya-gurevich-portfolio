@@ -1703,3 +1703,6 @@ html body .level .palette code { font-size: 0.875rem; }
 @media (min-width: 861px) {
   .level .petnet-brand { grid-template-columns: minmax(0, 1fr) minmax(0, 1.778fr); align-items: start; }
 }
+
+/* Work: the podcast tile keeps its title (top right) when a wider tile crops it */
+.preview-picture img[src*="podcast-tile"], .list-thumb img[src*="podcast-tile"] { object-position: 70% top; }
