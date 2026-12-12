@@ -29,8 +29,8 @@
 
   const COLORS = {
     floor: '#FFFDF7',
-    wall: '#DED9EF',
-    wallEdge: '#C9C1E8',
+    wall: '#CFC7EE',
+    wallEdge: '#A89DDB', // a soft outline, so the paths read clearly on a phone
     navy: '#2B2D5C',
     pink: '#FF8FA3',
     star: '#FFD86B',
@@ -392,8 +392,11 @@
       this.walls.forEach((k) => {
         const [x, y] = k.split(',').map(Number);
         ctx.fillStyle = COLORS.wall;
-        this.roundRect(x * cell + 1.5, y * cell + 1.5, cell - 3, cell - 3, cell * 0.28);
+        this.roundRect(x * cell + 2, y * cell + 2, cell - 4, cell - 4, cell * 0.28);
         ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = COLORS.wallEdge;
+        ctx.stroke();
       });
 
       // stars
