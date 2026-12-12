@@ -16,6 +16,7 @@
   <!-- three fonts: Baloo 2 (headlines), Nunito (text you read) and Pixelify Sans (soft pixel game labels) -->
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500..700&family=Nunito:wght@400..700&family=Pixelify+Sans:wght@500..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="new.css">
+  <link rel="stylesheet" href="game/panda-maze.css">
   <!-- first visit in this tab: hide the page behind a plain screen until new.js puts up the start screen -->
   <script>
     try {
@@ -241,6 +242,13 @@
           <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
+        <!-- a mini-game under the email, opened on demand (game/panda-maze.js, started in new.js) -->
+        <div class="contact-play">
+          <button type="button" class="contact-play-btn" aria-expanded="false" aria-controls="panda-maze">
+            <span>Waiting for a reply?</span> <span class="pixel-label contact-play-label">Play a quick level <span aria-hidden="true">▶</span></span>
+          </button>
+          <div class="contact-game" id="panda-maze" data-assets="game/assets/" hidden></div>
+        </div>
       </div>
     </section>
     </div>
@@ -284,6 +292,7 @@
     </div>
   </dialog>
 
+  <script src="game/panda-maze.js" defer></script>
   <script src="new.js" defer></script>
 </body>
 </html>

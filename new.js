@@ -596,3 +596,24 @@
     if (stars.length && !leaving) raf = requestAnimationFrame(draw);
   }
 })();
+
+/* Contact: the panda maze opens under the email on demand. The game (game/panda-maze.js) starts on the first open. */
+(function () {
+  const btn = document.querySelector(".contact-play-btn");
+  const box = document.getElementById("panda-maze");
+  if (!btn || !box) return;
+  const label = btn.querySelector(".contact-play-label");
+  btn.addEventListener("click", () => {
+    const open = box.hidden;
+    box.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    label.innerHTML = open ? 'Close the level <span aria-hidden="true">▲</span>' : 'Play a quick level <span aria-hidden="true">▶</span>';
+    if (!open) return;
+    if (!box.pandaMaze && window.PandaMaze) {
+      box.pandaMaze = new window.PandaMaze(box, { assets: box.dataset.assets || "game/assets/", bugs: true });
+    }
+    const play = box.querySelector(".pm-play");
+    if (play) play.focus({ preventScroll: true });
+    box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  });
+})();

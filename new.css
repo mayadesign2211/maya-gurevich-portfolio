@@ -1479,6 +1479,32 @@ body:is([data-screen="work"], [data-screen="contact"]) .player { display: none; 
 }
 .contact-socials a:hover { color: var(--ink); background: #e4d9ff; transform: translateY(-2px); }
 
+/* the panda maze: a quiet lavender button under the socials (the email stays the main pink button) */
+.contact-play { margin-top: 30px; padding-top: 22px; border-top: 2px dashed var(--line); }
+.contact-play-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.contact-play-label {
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #efeaff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.contact-play-btn:hover .contact-play-label { background: #e4d9ff; transform: translateY(-2px); }
+.contact-game { margin-top: 18px; }
+
 @media (max-width: 860px) {
   .contact-card { border-radius: 34px; }
 }
