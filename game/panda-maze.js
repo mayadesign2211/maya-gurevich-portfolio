@@ -359,7 +359,7 @@
       const got = this.total - this.stars.size;
       this.scoreEl.textContent = `★ ${got}/${this.total}`;
       this.livesEl.textContent = '♥'.repeat(Math.max(this.lives, 0)) + '♡'.repeat(LIVES - Math.max(this.lives, 0));
-      this.livesEl.setAttribute('aria-label', `${this.lives} lives left`);
+      this.livesEl.setAttribute('aria-label', `${this.lives} ${this.lives === 1 ? 'life' : 'lives'} left`);
     }
 
     burst() {
