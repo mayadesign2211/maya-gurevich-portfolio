@@ -47,12 +47,10 @@
     <!-- ===== Left: the player card (step 2) ===== -->
     <section class="player card" aria-labelledby="player-hello">
       <div class="player-top">
-        <!-- For now: Maya's photo. When the illustrated self is ready, replace the photo with:
-             <img class="avatar-art" src="images/maya-illustrated.png" alt="">
-             <img class="avatar-photo" src="images/maya-photo.jpg" alt="">
-             (the photo shows when you hover) -->
-        <div class="avatar">
+        <!-- Maya's photo; her drawing of herself fades in on hover, keyboard focus or a tap (new.js) -->
+        <div class="avatar" tabindex="0">
           <img class="avatar-me" src="images/maya-photo.jpg" alt="Maya with long dark wavy hair and round gold glasses, smiling outdoors among green trees">
+          <img class="avatar-art" src="images/maya-illustrated.webp" alt="" aria-hidden="true" loading="lazy">
           <!-- a hand-written "hi!" with a little drawn arrow pointing at the portrait -->
           <span class="avatar-hi" aria-hidden="true">hi!<svg viewBox="0 0 40 30"><path d="M36 4C26 6 16 12 10 24"/><path d="M8 15l2 10 9-4"/></svg></span>
         </div>

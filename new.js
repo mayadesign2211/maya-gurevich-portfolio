@@ -617,3 +617,13 @@
     box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
   });
 })();
+
+/* About: a tap on the portrait swaps Maya's photo for her drawing and back (on a phone there is no hover) */
+(function () {
+  const avatar = document.querySelector(".player .avatar");
+  if (!avatar) return;
+  avatar.addEventListener("click", () => avatar.classList.toggle("is-drawn"));
+  avatar.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); avatar.classList.toggle("is-drawn"); }
+  });
+})();

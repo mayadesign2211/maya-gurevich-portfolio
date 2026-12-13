@@ -1830,3 +1830,12 @@ html body .level .palette code { font-size: 0.875rem; }
 @media (max-width: 520px) {
   .contact-rocket { top: -30px; right: 92px; width: 40px; }
 }
+
+/* the portrait: Maya's photo, and her drawing of herself fades in over it
+   (hover or keyboard focus on a computer, a tap on a phone: new.js toggles .is-drawn) */
+.avatar { cursor: pointer; }
+.avatar .avatar-art { opacity: 0; transform: scale(1.04); transition: opacity 0.35s ease, transform 0.35s ease; }
+.avatar:hover .avatar-art,
+.avatar:focus-visible .avatar-art,
+.avatar.is-drawn .avatar-art { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .avatar .avatar-art { transition: opacity 0.2s linear; transform: none; } }
