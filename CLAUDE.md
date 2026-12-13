@@ -44,7 +44,6 @@ The site must prove, in this order:
 ## Later (good ideas, parked until the MVP is live)
 - Case study: hotel manager system (Figma)
 - "Visual work" section: Naru, the podcast cover, Snowbombing
-- Illustrated self-portrait that turns into a photo on hover
 - Category filters, once there are more projects
 - Extra animations and easter eggs
 
@@ -77,7 +76,7 @@ Change to:
 - Navigation: a pill-shaped nav bar on white; the dark pill slides to the active link. No P1 HUD in the top bar.
 - Name (decided): "MAYA G." is the logo (loader and top bar). The full name "Maya Gurevich" goes where people look you up: the line under the loader logo, the tab and share title ("Maya Gurevich — UI/UX Designer") and the footer. About keeps "Hello, I'm Maya!".
 - Wording (decided): always "UI/UX", never "UX/UI".
-- About (decided): Bio column wider (60/40); class line "UI/UX Designer"; Current quest opens with the role ("UI/UX designer graduating from Studio 6B (Dec 2026)…"); tags UI/UX, Branding, Typography, Web & App, Illustration; Inventory has exactly four tools (Figma, Illustrator, Photoshop, Procreate) in a 2 x 2 grid, no empty slots; no "Save 01" tag; Maya's photo in the portrait circle until the illustrated self exists.
+- About (decided): Bio column wider (60/40); class line "UI/UX Designer"; Current quest opens with the role ("UI/UX designer graduating from Studio 6B (Dec 2026)…"); tags UI/UX, Branding, Typography, Web & App, Illustration; Inventory has exactly four tools (Figma, Illustrator, Photoshop, Procreate) in a 2 x 2 grid, no empty slots; no "Save 01" tag; Maya's photo in the portrait circle; her drawing of herself (images/maya-illustrated.webp, lined up with the photo) fades in on hover, focus or a tap.
 - Contact (decided): "Ready for Player 2?" with "I'm looking for an in-house UI/UX role, and I'd love to hear about your team." (speaks to recruiters, not freelance clients). Under the email and socials: Maya's panda maze mini-game (game/), closed by default behind a quiet lavender "Waiting for a reply? Play a quick level" button, so the pink email button stays the main action. No Behance link.
 - Naru page (decided): the dark version (cream logo on black with the pink tagline) is the hero image and the Work tile (images/naru-hero.png, tall tile version images/naru-tile.png); "the logo" shows three early attempts with short notes (in the order Maya made them), then the final logo, horizontal and stacked side by side, and the animation with a day/night switch; icon set in the pink colourway only (4 x 2); the menu spread full width under "in use"; takeaway bag (square, centred), chopsticks and apron mockups. Image files from Maya: PDFs can't be rendered here, so ask for SVG exports.
 - Overall: soft and friendly, not childish. Polish, typography and hierarchy come first, because UI/UX recruiters judge them.
