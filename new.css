@@ -1842,3 +1842,10 @@ html body .level .palette code { font-size: 0.875rem; }
 
 /* Inventory: a fifth tool (Claude Code) sits centred under the 2 x 2 grid, the same size as the others */
 .slot:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); background: #d6f2da; }
+
+/* Netlify's free plan puts a "Powered by Netlify" badge (about 200 x 64px) in the bottom-right corner (new.js adds .host-badge there):
+   room under the page so the last lines scroll clear of it, and on a laptop the bottom-right buttons step left of it */
+.host-badge body { padding-bottom: 72px; }
+@media (min-width: 861px) {
+  .host-badge .go-next { padding-right: max(0px, calc(215px - (100vw - min(100vw, var(--max))) / 2 - var(--gutter))); }
+}

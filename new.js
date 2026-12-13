@@ -1,6 +1,8 @@
 /* Site scripts (index.html) */
 // a project link may read "projects/naru.html" (GitHub Pages) or "/projects/naru" (Netlify rewrites links to pretty URLs): both give "naru"
 const projectName = (href) => (href || "").replace(/^.*projects\//, "").replace(/\.html$/, "");
+// on Netlify's free plan a "Powered by Netlify" badge sits in the bottom-right corner: new.css keeps buttons clear of it
+if (location.hostname.endsWith(".netlify.app")) document.documentElement.classList.add("host-badge");
 (function () {
   /* ---------- the dashed focus outline is only for keyboard users: a mouse click or tap hides it, a key press brings it back ---------- */
   const htmlEl = document.documentElement;
