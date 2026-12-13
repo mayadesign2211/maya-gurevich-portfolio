@@ -1127,7 +1127,17 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 /* Naru: the tall apron photo sits next to the wide chopsticks photo and takes its height (cropped a little) */
 .level .naru-apron { aspect-ratio: 2 / 3; }
 .level .naru-span-2, .level .span-2 { grid-column: span 2; }
-@media (max-width: 520px) { .level .naru-span-2, .level .span-2 { grid-column: auto; } }
+@media (max-width: 520px) {
+  .level .naru-span-2, .level .span-2 { grid-column: auto; }
+  /* phone galleries keep two columns, so a wide picture there takes the whole row */
+  .level .gallery:has(.project-image--app) > .span-2 { grid-column: 1 / -1; }
+}
+/* a wide picture next to a tall phone: the wide one takes the row's height and shows more of the page from the top */
+@media (min-width: 861px) {
+  .level .fill-row { display: flex; flex-direction: column; }
+  .level .fill-row > a { position: relative; flex: 1 1 0; min-height: 0; display: block; }
+  .level .fill-row > a > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
 @media (min-width: 861px) {
   .level .polaroid:has(> .naru-apron) { display: flex; flex-direction: column; }
   .level .naru-apron { flex: 1 1 auto; height: 0; aspect-ratio: auto; }
