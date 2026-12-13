@@ -1776,3 +1776,31 @@ html body .level .palette code { font-size: 0.875rem; }
 
 /* Work: the podcast tile keeps its title (top right) when a wider tile crops it */
 .preview-picture img[src*="podcast-tile"], .list-thumb img[src*="podcast-tile"] { object-position: 70% top; }
+
+/* ===== Maya's drawings (images/deco-*.webp, cut from her Procreate set) ===== */
+/* Saturn floats in the sky behind everything, top right, peeking out from behind the cards */
+.sky-saturn {
+  position: fixed;
+  z-index: -1;
+  top: clamp(96px, 15vh, 130px);
+  right: clamp(-30px, 1vw, 24px);
+  width: clamp(96px, 12vw, 170px);
+  height: auto;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  user-select: none;
+}
+/* the alien is Player 2, waving from the top corner of the Contact card */
+.contact-card { position: relative; }
+.contact-alien {
+  position: absolute;
+  top: clamp(-46px, -3vw, -28px);
+  right: clamp(18px, 4vw, 56px);
+  width: clamp(72px, 9vw, 110px);
+  height: auto;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .contact-title { padding-right: 70px; }
+}
