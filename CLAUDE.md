@@ -36,7 +36,7 @@ The site must prove, in this order:
 - [x] Case study: PetNet
 - [x] Case study: EcoOcean
 - [x] About: replace the "[where you study · what you're looking for]" placeholder
-- [ ] Contact
+- [x] Contact
 - [x] Responsive on mobile
 - [x] Alt text on all images
 - [x] Deployed at a real URL: https://mayadesign2211.github.io/maya-gurevich-portfolio/ (GitHub Pages from main; the repo is public, because Vercel sign-up was blocked). Since Dec 2026 the new design is the home page (index.html, with new.css and new.js). new.html only redirects there; the previous design is kept as old.html (not indexed).
