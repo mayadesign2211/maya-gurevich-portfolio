@@ -1839,3 +1839,6 @@ html body .level .palette code { font-size: 0.875rem; }
 .avatar:focus-visible .avatar-art,
 .avatar.is-drawn .avatar-art { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .avatar .avatar-art { transition: opacity 0.2s linear; transform: none; } }
+
+/* Inventory: a fifth tool (Claude Code) sits centred under the 2 x 2 grid, the same size as the others */
+.slot:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); background: #d6f2da; }
