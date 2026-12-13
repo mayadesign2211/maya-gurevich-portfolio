@@ -1804,3 +1804,16 @@ html body .level .palette code { font-size: 0.875rem; }
 @media (max-width: 520px) {
   .contact-title { padding-right: 70px; }
 }
+/* the rocket flies the visitor to Contact: it sits after "Let's talk" and takes off a little on hover */
+.go-next { align-items: center; }
+.go-rocket {
+  width: 34px;
+  height: auto;
+  margin-left: 6px;
+  transform: rotate(18deg);
+  transition: transform 0.35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.go-next:hover .go-rocket { transform: translate(5px, -6px) rotate(28deg); }
+/* Maya's star with a face rides the loading bar (it was a ★ character) */
+.start-bar .start-star img { display: block; width: 44px; height: auto; filter: drop-shadow(0 2px 3px rgba(43, 45, 92, 0.18)); }
+@media (prefers-reduced-motion: reduce) { .go-rocket, .go-next:hover .go-rocket { transition: none; transform: rotate(18deg); } }

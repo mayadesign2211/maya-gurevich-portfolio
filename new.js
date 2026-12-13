@@ -486,7 +486,7 @@
       <p class="frame pixel-label">Player 1</p>
       <p class="start-name">MAYA G.</p>
       <p class="start-sub">Maya Gurevich · UI/UX Designer</p>
-      <div class="start-bar" aria-hidden="true"><span class="start-fill"></span><span class="start-star">★</span></div>
+      <div class="start-bar" aria-hidden="true"><span class="start-fill"></span><span class="start-star"><img src="images/deco-star.webp" alt="" width="150" height="140"></span></div>
       <p class="pixel-label start-percent" aria-hidden="true"><span>0</span>%</p>
       <button type="button" class="start-button pixel-label" disabled>Press start</button>
     </div>
@@ -505,7 +505,7 @@
   const t0 = performance.now();
   const MIN = 1400;
   function tick(now) {
-    let p = Math.min((now - t0) / MIN, 1);
+    let p = Math.min(Math.max(now - t0, 0) / MIN, 1);   // the first frame can be stamped a hair before t0
     p = 1 - Math.pow(1 - p, 2.4);
     let n = Math.round(p * 100);
     if (!pageLoaded) n = Math.min(n, 92);
