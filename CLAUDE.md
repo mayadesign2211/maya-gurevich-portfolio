@@ -34,7 +34,7 @@ The site must prove, in this order:
 - [x] Hero and loader copy reflect the positioning (UI/UX first, then visual design, then illustration)
 - [x] Project order: UI projects first (EcoOcean, PetNet), then the visual work
 - [x] Case study: PetNet
-- [ ] Case study: EcoOcean
+- [x] Case study: EcoOcean
 - [x] About: replace the "[where you study · what you're looking for]" placeholder
 - [ ] Contact
 - [x] Responsive on mobile
