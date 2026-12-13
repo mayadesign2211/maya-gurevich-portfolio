@@ -39,7 +39,7 @@ The site must prove, in this order:
 - [x] Contact
 - [x] Responsive on mobile
 - [x] Alt text on all images
-- [x] Deployed at a real URL: https://mayadesign2211.github.io/maya-gurevich-portfolio/ (GitHub Pages from main; the repo is public, because Vercel sign-up was blocked). Since Dec 2026 the new design is the home page (index.html, with new.css and new.js). new.html only redirects there; the previous design is kept as old.html (not indexed).
+- [x] Deployed at a real URL: https://maya-gurevich.netlify.app (main address, chosen Dec 2026; Netlify free plan, auto-deploys from main, shows a "Powered by Netlify" badge that new.js/new.css keep buttons clear of). The same files are also served on GitHub Pages: https://mayadesign2211.github.io/maya-gurevich-portfolio/ (the repo is public, because Vercel sign-up was blocked). Since Dec 2026 the new design is the home page (index.html, with new.css and new.js). new.html only redirects there; the previous design is kept as old.html (not indexed).
 
 ## Later (good ideas, parked until the MVP is live)
 - Case study: hotel manager system (Figma)
