@@ -1,4 +1,6 @@
 /* Site scripts (index.html) */
+// a project link may read "projects/naru.html" (GitHub Pages) or "/projects/naru" (Netlify rewrites links to pretty URLs): both give "naru"
+const projectName = (href) => (href || "").replace(/^.*projects\//, "").replace(/\.html$/, "");
 (function () {
   /* ---------- the dashed focus outline is only for keyboard users: a mouse click or tap hides it, a key press brings it back ---------- */
   const htmlEl = document.documentElement;
@@ -112,7 +114,7 @@
 
   function showScreen(id, { scroll = false } = {}) {
     // a project address (#naru) belongs to WORK; no (or an unknown) #address: start with ABOUT, the first stop of the journey
-    const isProject = id && document.querySelector(`.list-row[href="projects/${id}.html"]`);
+    const isProject = id && [...document.querySelectorAll(".list-row")].some((r) => projectName(r.getAttribute("href")) === id);
     const target = screens.find((s) => s.id === id) || screens.find((s) => s.id === (isProject ? "work" : "about"));
     // the page knows which screen is open (the footer hides on CONTACT, which already has the email)
     document.body.dataset.screen = target.id;
@@ -251,7 +253,7 @@
     const counter = work.querySelector(".star-count");   // the counter next to "Select a level"
     let played = [];
     try { played = JSON.parse(localStorage.getItem("levels-played") || "[]"); } catch (e) {}
-    const keyOf = (row) => row.getAttribute("href");
+    const keyOf = (row) => "projects/" + projectName(row.getAttribute("href")) + ".html";   // the same key on every host
     function giveStar(row, fresh) {
       const title = row.querySelector(".list-n");   // the star sits under the level number
       if (title.querySelector(".list-star")) return;
@@ -291,7 +293,7 @@
       let fromRow = null;               // the row it was opened from (focus returns there)
       let newStar = false;              // did this visit earn a star?
 
-      const nameOf = (row) => row.getAttribute("href").replace(/^projects\/|\.html$/g, "");
+      const nameOf = (row) => projectName(row.getAttribute("href"));
       const rowOf = (name) => rows.find((r) => nameOf(r) === name);
 
       async function load(name) {
@@ -420,7 +422,7 @@
       next.addEventListener("click", (e) => {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        open(next.getAttribute("href").replace(/^projects\/|\.html$/g, ""), "replace");
+        open(projectName(next.getAttribute("href")), "replace");
       });
       level.querySelector(".level-exit").addEventListener("click", exit);
       level.querySelector(".level-back").addEventListener("click", exit);
