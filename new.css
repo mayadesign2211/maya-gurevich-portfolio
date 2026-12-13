@@ -935,6 +935,17 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
 .level .project-facts dt { font-family: var(--pixel); font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); }
 .level .project-facts dt::before { content: "▸"; display: inline-block; margin-right: 0.35em; font-size: 1.3em; line-height: 0; }
 .level .project-facts dd { margin: 4px 0 0; font-size: 0.95rem; }
+/* "at a glance": problem, what I did, result, on a soft lavender card above the facts */
+.level .project-glance {
+  display: grid;
+  gap: 8px;
+  max-width: 52ch;
+  margin: 0 0 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #efeaff;
+}
+.level .project-glance p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
 
 /* ----- sections: numbered like stages 1-1, 1-2… ----- */
 .level-body { counter-reset: stage; }
