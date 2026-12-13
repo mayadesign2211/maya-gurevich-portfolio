@@ -610,7 +610,7 @@
     label.innerHTML = open ? 'Close the level <span aria-hidden="true">▲</span>' : 'Play a quick level <span aria-hidden="true">▶</span>';
     if (!open) return;
     if (!box.pandaMaze && window.PandaMaze) {
-      box.pandaMaze = new window.PandaMaze(box, { assets: box.dataset.assets || "game/assets/", bugs: true, email: box.dataset.email || "" });
+      box.pandaMaze = new window.PandaMaze(box, { assets: box.dataset.assets || "game/assets/", sprite: "alien", ext: ".webp", hero: "the alien", bugs: true, email: box.dataset.email || "" });
     }
     const play = box.querySelector(".pm-play");
     if (play) play.focus({ preventScroll: true });

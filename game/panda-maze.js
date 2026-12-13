@@ -65,6 +65,10 @@
       this.assets = options.assets;
       this.bugsOn = options.bugs;
       this.email = options.email || ''; // when set, a win offers "Copy my email"
+      // the hero: picture files {sprite}-default/-squint/-star/-blink{ext} in the assets folder
+      this.sprite = options.sprite || 'panda';
+      this.ext = options.ext || '.svg';
+      this.hero = options.hero || 'the panda';   // used in the title and the screen-reader labels
       this.state = 'ready'; // ready | playing | hurt | won | lost
       this.images = {};
       this.confetti = [];
@@ -101,9 +105,9 @@
         </div>
         <div class="pm-stage">
           <canvas class="pm-canvas" tabindex="0" role="img"
-            aria-label="Maze game: guide the panda with the arrow keys to collect every star"></canvas>
+            aria-label="Maze game: guide ${this.hero} with the arrow keys to collect every star"></canvas>
           <div class="pm-overlay">
-            <p class="pm-title">Help the panda catch every star!</p>
+            <p class="pm-title">Help ${this.hero} catch every star!</p>
             <p class="pm-hint">${touchScreen ? 'Swipe on the maze or use the buttons below.' : 'Use the arrow keys or WASD.'}</p>
             <div class="pm-actions">
               <button type="button" class="pm-email" hidden>Copy my email &#9993;</button>
@@ -111,7 +115,7 @@
             </div>
           </div>
         </div>
-        <div class="pm-pad" aria-label="Move the panda">
+        <div class="pm-pad" aria-label="Move ${this.hero}">
           <button type="button" data-dir="up" aria-label="Move up">&#9650;</button>
           <button type="button" data-dir="left" aria-label="Move left">&#9664;</button>
           <button type="button" data-dir="down" aria-label="Move down">&#9660;</button>
@@ -136,7 +140,7 @@
         const img = new Image();
         img.onload = () => { this.images[n] = img; resolve(); };
         img.onerror = () => resolve(); // fall back to a drawn panda
-        img.src = `${this.assets}panda-${n}.svg`;
+        img.src = `${this.assets}${this.sprite}-${n}${this.ext}`;
       })));
     }
 
@@ -521,7 +525,7 @@
       const img = this.images[this.expression] || this.images.default;
       if (img) {
         const w = size;
-        const hgt = size * (508 / 728);
+        const hgt = size * (img.naturalHeight / img.naturalWidth || 508 / 728);
         ctx.save();
         ctx.translate(cx, cy);
         if (flip) ctx.scale(-1, 1);
