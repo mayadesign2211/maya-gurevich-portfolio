@@ -1817,3 +1817,16 @@ html body .level .palette code { font-size: 0.875rem; }
 /* Maya's star with a face rides the loading bar (it was a ★ character) */
 .start-bar .start-star img { display: block; width: 44px; height: auto; filter: drop-shadow(0 2px 3px rgba(43, 45, 92, 0.18)); }
 @media (prefers-reduced-motion: reduce) { .go-rocket, .go-next:hover .go-rocket { transition: none; transform: rotate(18deg); } }
+/* the alien's rocket, parked just left of it on the Contact card, nose up and to the right */
+.contact-rocket {
+  position: absolute;
+  top: clamp(-14px, -1vw, -6px);
+  right: clamp(96px, 13vw, 176px);
+  width: clamp(44px, 5vw, 64px);
+  height: auto;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .contact-rocket { top: -30px; right: 92px; width: 40px; }
+}
