@@ -946,6 +946,29 @@ html:has(.level[open]) { overflow: hidden; }   /* the page behind stays still */
   background: #efeaff;
 }
 .level .project-glance p { margin: 0; font-size: 0.98rem; line-height: 1.5; }
+/* "Try the prototype": a pink pill under the facts, with a small note on where it opens */
+.level .project-play {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 18px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.level .project-play-label {
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--pop);
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(255, 143, 163, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.level .project-play:hover .project-play-label { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(255, 143, 163, 0.45); }
+.level .project-play-note { font-size: 0.875rem; color: var(--ink-soft); }
+@media (prefers-reduced-motion: reduce) { .level .project-play:hover .project-play-label { transform: none; } }
 
 /* ----- sections: numbered like stages 1-1, 1-2… ----- */
 .level-body { counter-reset: stage; }
