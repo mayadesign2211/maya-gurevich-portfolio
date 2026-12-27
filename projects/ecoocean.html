@@ -67,45 +67,87 @@
       </div>
     </article>
 
+    <!-- the map: every step of the process at a glance; a click jumps there (new.js).
+         Sections with project-section--sub have no "Stage" tag, so the tags and the map show the same numbers -->
+    <nav class="step-map" aria-label="The process, step by step">
+      <ol>
+        <li><a href="#problem-title">Problem</a></li>
+        <li><a href="#users-title">Users</a></li>
+        <li><a href="#structure-title">Structure</a></li>
+        <li><a href="#process-title">Wireframes</a></li>
+        <li><a href="#final-title">New site</a></li>
+        <li><a href="#flows-title">Key flows</a></li>
+        <li><a href="#learned-title">Learnings</a></li>
+      </ol>
+    </nav>
+
     <!-- ===== The client ===== -->
-    <section class="project-section page" aria-labelledby="client-title">
-      <h2 class="section-title" id="client-title">the client</h2>
-      <div class="project-prose">
-        <p>Ecoocean is an Israeli non-profit that works to protect the sea and the coast. Its work covers five areas:</p>
-        <p><strong>Marine research.</strong> A research vessel and an underwater robot that help scientists study the Mediterranean, its animals and its ecosystems.</p>
-        <p><strong>Education.</strong> School programmes, beach tours, talks and workshops about the sea, pollution and sustainability.</p>
-        <p><strong>Community.</strong> Recruiting and training volunteers for beach clean-ups, protecting the marine environment and responding to pollution events.</p>
-        <p><strong>Protecting marine nature.</strong> Promoting marine reserves and protecting wildlife and natural habitats.</p>
-        <p><strong>Policy.</strong> Working with local authorities, government ministries and organisations on environmental policy, responsible beach management and standards like the Blue Flag.</p>
+    <section class="project-section page project-section--sub" aria-labelledby="client-title">
+      <div class="split section-head">
+        <h2 class="section-title" id="client-title">the client</h2>
+        <div class="project-prose">
+          <p>Ecoocean is an Israeli non-profit that works to protect the sea and the coast. Its work covers five areas.</p>
+        </div>
       </div>
+      <ul class="cards cards--five">
+        <li><h3>Marine research</h3><p>A research vessel and an underwater robot that help scientists study the Mediterranean.</p></li>
+        <li><h3>Education</h3><p>School programmes, beach tours, talks and workshops about the sea.</p></li>
+        <li><h3>Community</h3><p>Volunteers for beach clean-ups and for responding to pollution events.</p></li>
+        <li><h3>Marine nature</h3><p>Promoting marine reserves and protecting wildlife and habitats.</p></li>
+        <li><h3>Policy</h3><p>Working with authorities on beach management and standards like the Blue Flag.</p></li>
+      </ul>
     </section>
 
     <!-- ===== The problem ===== -->
     <section class="project-section page" aria-labelledby="problem-title">
-      <h2 class="section-title" id="problem-title">the problem</h2>
-      <div class="project-prose">
-        <p>The brief was a course exercise: pick any existing non-profit and redesign its website. I chose Ecoocean because its site holds a lot of information that isn’t always organised the way it should be, and I wanted to challenge myself.</p>
-        <p>The existing site has a lot to say, but it’s hard to find your way. A pop-up covers the page as soon as you arrive. The menu holds about 30 links in six groups, sorted by the organisation’s departments rather than by what visitors came to do. The home page is very long, with more than 120 links: seven areas of work followed by long news posts. And the content for volunteers and for teachers is spread across different sections.</p>
-        <p><strong>My goal:</strong> an easy experience, where people land on the site and get straight to where they need to go.</p>
+      <div class="split split--middle">
+        <div>
+          <h2 class="section-title" id="problem-title">the problem</h2>
+          <div class="project-prose">
+            <p>The brief was a course exercise: pick any existing non-profit and redesign its website. I chose Ecoocean because its site holds a lot of information that isn’t always organised the way it should be, and I wanted to challenge myself.</p>
+            <p>The existing site has a lot to say, but it’s hard to find your way. A pop-up covers the page as soon as you arrive, the menu follows the organisation’s departments rather than what visitors came to do, and the content for volunteers and for teachers is spread across different sections.</p>
+          </div>
+        </div>
+        <figure class="polaroid">
+          <a href="../images/ecoocean-before-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-before.webp" alt="The existing Ecoocean home page: a crowded header with many menu links, a sea photo with a long block of text, and an about section below" loading="lazy"></a>
+          <figcaption class="project-title">the existing site</figcaption>
+        </figure>
       </div>
+      <ul class="stats">
+        <li><strong>~30</strong> links in the menu</li>
+        <li><strong>6</strong> menu groups, sorted by department</li>
+        <li><strong>120+</strong> links on one very long home page</li>
+      </ul>
+      <p class="goal"><strong>My goal:</strong> an easy experience, where people land on the site and get straight to where they need to go.</p>
     </section>
 
     <!-- ===== The users ===== -->
     <section class="project-section page" aria-labelledby="users-title">
-      <h2 class="section-title" id="users-title">the users</h2>
-      <div class="project-prose">
-        <p>Because Ecoocean does so many things, its site speaks to many audiences. The two that matter most are <strong>volunteers</strong>, who want to find an activity and sign up, and <strong>education</strong>: schools and teachers looking for programmes, tours and workshops.</p>
-        <p>I didn’t interview users for this project. Instead, I wrote down the questions each audience would arrive with, and built personas around them with Gemini: a volunteer, a teacher, a donor and a researcher. They were working assumptions rather than research, so testing them with real people is the first thing I’d do next.</p>
+      <div class="split section-head">
+        <h2 class="section-title" id="users-title">the users</h2>
+        <div class="project-prose">
+          <p>I didn’t interview users for this project. Instead, I wrote down the questions each audience would arrive with, and built four personas around them with Gemini. They were working assumptions rather than research, so testing them with real people is the first thing I’d do next.</p>
+        </div>
       </div>
+      <ul class="cards cards--four">
+        <li><h3>The volunteer</h3><p>Wants to find an activity and sign up.</p><span class="card-tag">Main audience</span></li>
+        <li><h3>The teacher</h3><p>Looks for programmes, tours and workshops for the class.</p><span class="card-tag">Main audience</span></li>
+        <li><h3>The donor</h3><p>Wants to give, and to see what the money pays for.</p></li>
+        <li><h3>The researcher</h3><p>Looks for the marine research and the people behind it.</p></li>
+      </ul>
     </section>
 
     <!-- ===== The structure: the sitemap ===== -->
     <section class="project-section page" aria-labelledby="structure-title">
-      <h2 class="section-title" id="structure-title">the structure</h2>
-      <div class="project-prose">
-        <p>Before drawing anything, I mapped the site. I went through the existing pages and grouped them into five sections: About, Marine research, Education, Environmental management and Sea emergencies. Volunteering and donating became two fixed buttons in the header, one click away from every page. Later, Sea emergencies moved under Volunteer, since that’s where people sign up for it.</p>
-      </div>
-      <div class="gallery gallery--one">
+      <div class="split split--middle split--wide-right">
+        <div>
+          <h2 class="section-title" id="structure-title">the structure</h2>
+          <div class="project-prose">
+            <p>Before drawing anything, I mapped the site and grouped the existing pages into five sections: About, Marine research, Education, Environmental management and Sea emergencies.</p>
+            <p>Volunteering and donating became two fixed buttons in the header, one click away from every page.</p>
+            <p>Later, Sea emergencies moved under Volunteer, since that’s where people sign up for it.</p>
+          </div>
+        </div>
         <figure class="polaroid">
           <img class="project-image" style="aspect-ratio: 924 / 879; object-fit: contain; height: auto; background: #fff" src="../images/ecoocean-sitemap.webp" alt="The new sitemap, in Hebrew: the home page at the top with two round buttons beside it, Volunteer and Donate, and below it five sections with their pages: About, Marine research, Education, Environmental management and Sea emergencies" loading="lazy">
           <figcaption class="project-title">sitemap</figcaption>
@@ -113,27 +155,13 @@
       </div>
     </section>
 
-    <!-- ===== Before & after. Each screenshot shows the top of the page; a click opens the full page (the *-full.webp file) ===== -->
-    <section class="project-section page" aria-labelledby="compare-title">
-      <h2 class="section-title" id="compare-title">before &amp; after</h2>
-      <p class="section-note">Click any screenshot to see the full page.</p>
-      <div class="gallery gallery--two">
-        <figure class="polaroid">
-          <a href="../images/ecoocean-before-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-before.webp" alt="The existing Ecoocean home page: a crowded header with many menu links, a sea photo with a long block of text, and an about section below" loading="lazy"></a>
-          <figcaption class="project-title">the existing site</figcaption>
-        </figure>
-        <figure class="polaroid">
-          <a href="../images/ecoocean-final-home-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-final-home.webp" alt="My redesigned home page: a short menu, the headline “25 years of impact on our sea” over a wide photo of the coast, and two buttons, Donate in coral and Volunteer in outline" loading="lazy"></a>
-          <figcaption class="project-title">my redesign</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- ===== Wireframes ===== -->
     <section class="project-section page" aria-labelledby="process-title">
-      <h2 class="section-title" id="process-title">wireframes</h2>
-      <div class="project-prose">
-        <p>I started with wireframes for the home page, on desktop and on mobile. The main decision was already there: a short opening line, then Volunteer and Donate, before anything else.</p>
+      <div class="split section-head">
+        <h2 class="section-title" id="process-title">wireframes</h2>
+        <div class="project-prose">
+          <p>I started with wireframes for the home page, on desktop and on mobile. The main decision was already there: a short opening line, then Volunteer and Donate, before anything else.</p>
+        </div>
       </div>
       <div class="gallery">
         <figure class="polaroid span-2 fill-row">
@@ -148,12 +176,15 @@
     </section>
 
     <!-- ===== First attempt ===== -->
-    <section class="project-section page" aria-labelledby="first-title">
-      <h2 class="section-title" id="first-title">first attempt</h2>
-      <div class="project-prose">
-        <p>My first visual design took a long time, and it still looked like an old website: too much text, too many styles, and no clear place for the eye to start. So I changed my approach. I set a simpler system with more white space, and in the end I used Claude to help me balance my work, keeping spacing, colours and components consistent across the pages. I checked and corrected every page by hand.</p>
-      </div>
-      <div class="gallery gallery--one">
+    <section class="project-section page project-section--sub" aria-labelledby="first-title">
+      <div class="split split--middle">
+        <div>
+          <h2 class="section-title" id="first-title">first attempt</h2>
+          <div class="project-prose">
+            <p>My first visual design took a long time, and it still looked like an old website: too much text, too many styles, and no clear place for the eye to start.</p>
+            <p>So I changed my approach. I set a simpler system with more white space, and in the end I used Claude to help me balance my work, keeping spacing, colours and components consistent across the pages. I checked and corrected every page by hand.</p>
+          </div>
+        </div>
         <figure class="polaroid">
           <a href="../images/ecoocean-first-home-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-first-home.webp" alt="My first home page design: a Tel Aviv beach photo cut by a large turquoise wave shape, the headline “25 Years of Impact” and a long paragraph of text" loading="lazy"></a>
           <figcaption class="project-title">first home page</figcaption>
@@ -163,9 +194,11 @@
 
     <!-- ===== The new site ===== -->
     <section class="project-section page" aria-labelledby="final-title">
-      <h2 class="section-title" id="final-title">the new site</h2>
-      <div class="project-prose">
-        <p>The home page now opens with one line and two actions, volunteer or donate. Below them come the four areas of work, the impact in numbers and the partners. Coral is kept for donating only, and teal is for every other action. One navigation, built from the sitemap, runs across all 15 pages.</p>
+      <div class="split section-head">
+        <h2 class="section-title" id="final-title">the new site</h2>
+        <div class="project-prose">
+          <p>The home page now opens with one line and two actions, volunteer or donate. Below them come the four areas of work, the impact in numbers and the partners. Coral is kept for donating only, and teal is for every other action. One navigation, built from the sitemap, runs across all 15 pages.</p>
+        </div>
       </div>
       <div class="gallery gallery--two">
         <figure class="polaroid">
@@ -179,11 +212,33 @@
       </div>
     </section>
 
+    <!-- ===== Before & after. Each screenshot shows the top of the page; a click opens the full page (the *-full.webp file) ===== -->
+    <section class="project-section page project-section--sub" aria-labelledby="compare-title">
+      <div class="split section-head">
+        <h2 class="section-title" id="compare-title">before &amp; after</h2>
+        <div class="project-prose">
+          <p>Click any screenshot to see the full page.</p>
+        </div>
+      </div>
+      <div class="gallery gallery--two">
+        <figure class="polaroid">
+          <a href="../images/ecoocean-before-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-before.webp" alt="The existing Ecoocean home page: a crowded header with many menu links, a sea photo with a long block of text, and an about section below" loading="lazy"></a>
+          <figcaption class="project-title">the existing site</figcaption>
+        </figure>
+        <figure class="polaroid">
+          <a href="../images/ecoocean-final-home-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-final-home.webp" alt="My redesigned home page: a short menu, the headline “25 years of impact on our sea” over a wide photo of the coast, and two buttons, Donate in coral and Volunteer in outline" loading="lazy"></a>
+          <figcaption class="project-title">my redesign</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- ===== Key flows: volunteer sign-up (with its error state) and donating ===== -->
     <section class="project-section page" aria-labelledby="flows-title">
-      <h2 class="section-title" id="flows-title">key flows</h2>
-      <div class="project-prose">
-        <p>Signing up as a volunteer takes one form. I designed the error state too, because that’s where forms usually lose people: the message sits right under the field, in plain words. The confirmation tells you what happens next, in three steps. Donating works the same way: choose an amount, see what it pays for, give.</p>
+      <div class="split section-head">
+        <h2 class="section-title" id="flows-title">key flows</h2>
+        <div class="project-prose">
+          <p>Signing up as a volunteer takes one form. I designed the error state too, because that’s where forms usually lose people: the message sits right under the field, in plain words. The confirmation tells you what happens next, in three steps. Donating works the same way: choose an amount, see what it pays for, give.</p>
+        </div>
       </div>
       <div class="gallery">
         <figure class="polaroid">
@@ -202,12 +257,15 @@
     </section>
 
     <!-- ===== On mobile: the volunteer flow on a phone ===== -->
-    <section class="project-section page" aria-labelledby="mobile-title">
-      <h2 class="section-title" id="mobile-title">on mobile</h2>
-      <div class="project-prose">
-        <p>The same volunteer flow on a phone, where many people will meet it first.</p>
-      </div>
-      <div class="gallery">
+    <section class="project-section page project-section--sub" aria-labelledby="mobile-title">
+      <div class="split split--middle split--phones">
+        <div>
+          <h2 class="section-title" id="mobile-title">on mobile</h2>
+          <div class="project-prose">
+            <p>The same volunteer flow on a phone, where many people will meet it first.</p>
+          </div>
+        </div>
+        <div class="gallery">
         <figure class="polaroid">
           <a href="../images/ecoocean-mobile-home-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--app" src="../images/ecoocean-mobile-home.webp" alt="The home page on a phone: the logo and a menu icon, the headline “25 years of impact on our sea” over the coast, a coral Donate button and an outlined Volunteer button" loading="lazy"></a>
           <figcaption class="project-title">home</figcaption>
@@ -220,16 +278,19 @@
           <a href="../images/ecoocean-mobile-confirmed-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--app" src="../images/ecoocean-mobile-confirmed.webp" alt="The confirmation on a phone: a check mark, “How great that you joined, Tomer!”, and three numbered next steps: a confirmation email, an invitation to training, and the first activity" loading="lazy"></a>
           <figcaption class="project-title">you’re in!</figcaption>
         </figure>
+        </div>
       </div>
     </section>
 
     <!-- ===== Design system ===== -->
-    <section class="project-section page" aria-labelledby="system-title">
-      <h2 class="section-title" id="system-title">design system</h2>
-      <div class="project-prose">
-        <p>One small system for the whole site: colours, type, buttons, form fields and tags.</p>
-      </div>
-      <div class="gallery gallery--one">
+    <section class="project-section page project-section--sub" aria-labelledby="system-title">
+      <div class="split split--middle split--wide-right">
+        <div>
+          <h2 class="section-title" id="system-title">design system</h2>
+          <div class="project-prose">
+            <p>One small system for the whole site: colours, type, buttons, form fields and tags.</p>
+          </div>
+        </div>
         <figure class="polaroid">
           <a href="../images/ecoocean-style-guide-full.webp" target="_blank" rel="noopener"><img class="project-image project-image--screen project-image--top" src="../images/ecoocean-style-guide.webp" alt="The Ecoocean style guide: seven colour swatches from deep navy and teal to sand and coral, each with its name and code, and the type scale for headings and body text" loading="lazy"></a>
           <figcaption class="project-title">style guide</figcaption>
@@ -240,8 +301,10 @@
     <!-- ===== What I learned ===== -->
     <section class="project-section page" aria-labelledby="learned-title">
       <h2 class="section-title" id="learned-title">what I learned</h2>
-      <div class="project-prose">
-        <p>Cutting and sorting the content was the real design work, more than the visuals. Working with AI is fast, but it needs a careful eye: I went through every page and checked the navigation, the button colours and the footer. Next, I’d test the volunteer flow with three to five real volunteers.</p>
+      <div class="project-prose project-prose--two project-prose--cards project-prose--three">
+        <p>Cutting and sorting the content was the real design work, more than the visuals.</p>
+        <p>Working with AI is fast, but it needs a careful eye: I went through every page and checked the navigation, the button colours and the footer.</p>
+        <p><strong>Next,</strong> I’d test the volunteer flow with three to five real volunteers.</p>
       </div>
     </section>
 
