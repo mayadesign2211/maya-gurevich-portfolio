@@ -80,8 +80,8 @@
       <div class="screen-head">
         <h2 class="levels-title" id="levels-title">Select a level</h2>
         <p class="levels-sub">Four projects, four little worlds. Pick one to play.</p>
-        <!-- a star for every level played (new.js counts them; remembered on this device) -->
-        <p class="level-count pixel-label star-count" title="A star for every level you play">★ <span class="count-stars">0/4 played</span></p>
+        <!-- a star for every level played to its end (new.js counts them; remembered on this device) -->
+        <p class="level-count pixel-label star-count" title="A star for every level you play"><span class="count-stars">0/4 played</span></p>
         <span class="head-frames">
           <span class="frame pixel-label">04 levels</span>
         </span>
@@ -291,7 +291,8 @@
     </div>
     <div class="level-body"></div>
     <div class="level-end">
-      <p class="pixel-label level-clear">★ Level clear! ★</p>
+      <span class="level-star" aria-hidden="true"></span>
+      <p class="pixel-label level-clear">Level clear!</p>
       <a class="level-next" href="#">
         <span class="level-next-picture" aria-hidden="true"></span>
         <span class="level-next-text">

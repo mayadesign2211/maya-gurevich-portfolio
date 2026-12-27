@@ -257,17 +257,19 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
     try { played = JSON.parse(localStorage.getItem("levels-played") || "[]"); } catch (e) {}
     const keyOf = (row) => "projects/" + projectName(row.getAttribute("href")) + ".html";   // the same key on every host
     function giveStar(row, fresh) {
-      const title = row.querySelector(".list-n");   // the star sits under the level number
-      if (title.querySelector(".list-star")) return;
+      if (row.querySelector(".list-star")) return;
       const s = document.createElement("span");
       s.className = "list-star" + (fresh ? " is-fresh" : "");
       s.innerHTML = STAR + '<span class="visually-hidden"> (played)</span>';
-      title.appendChild(s);
+      row.appendChild(s);   // sits on the tile's top-right corner
     }
     function updateCounter() {
       const got = rows.filter((r) => played.includes(keyOf(r))).length;
       const clear = got === rows.length;
-      counter.querySelector(".count-stars").textContent = clear ? `${got}/${rows.length} all clear!` : `${got}/${rows.length} played`;
+      // one little star per level: the played ones are filled in
+      counter.querySelector(".count-stars").innerHTML =
+        rows.map((r, i) => `<span class="count-star${i < got ? " is-on" : ""}">${STAR}</span>`).join("") +
+        (clear ? "<span>all clear!</span>" : "") + `<span class="visually-hidden">${got} of ${rows.length} played</span>`;
       counter.classList.toggle("is-clear", clear);
     }
     rows.forEach((row) => { if (played.includes(keyOf(row))) giveStar(row, false); });
@@ -289,6 +291,9 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
       const numberEl = level.querySelector(".level-number");
       const next = level.querySelector(".level-next");
       const progress = level.querySelector(".level-progress span");
+      const endStar = level.querySelector(".level-star");   // the big star at the end of every level
+      endStar.innerHTML = STAR;
+      let armed = false;                // true once the level was seen from its start (so "next level" can't win on the way up)
       const homeTitle = document.title;
       const cache = new Map();          // project name -> { title, html }
       let openRow = null;               // the row of the open level
@@ -352,8 +357,10 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
         });
         const n = rows.indexOf(row);
         numberEl.textContent = "Level " + String(n + 1).padStart(2, "0");
-        newStar = collect(row);
-        level.classList.toggle("is-new-star", newStar);
+        // the star is earned at the END of the level (see checkEnd); a level played before already has it
+        newStar = armed = false;
+        level.classList.remove("is-new-star");
+        level.classList.toggle("is-earned", played.includes(keyOf(row)));
 
         // "next level": the next project in the list (after the last, back to the first)
         const nextRow = rows[(n + 1) % rows.length];
@@ -379,7 +386,7 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
           level.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
         }
         updateProgress();
-        if (newStar) setTimeout(() => burst(...middleOf(level.querySelector(".level-got")), 7), calm.matches ? 0 : 600);
+        setTimeout(checkEnd, 1500);     // a level short enough to fit the screen never scrolls
       }
 
       function finishClose(clearAddress) {
@@ -394,7 +401,7 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
             back.focus({ preventScroll: true });
             // the star you just earned pops on the list, with a burst
             const star = back.querySelector(".list-star.is-fresh");
-            if (star) {
+            if (star && newStar) {
               star.classList.remove("is-fresh");
               void star.offsetWidth;
               star.classList.add("is-fresh");
@@ -442,8 +449,17 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
         const max = level.scrollHeight - level.clientHeight;
         progress.style.transform = `scaleX(${max > 0 ? Math.min(level.scrollTop / max, 1) : 1})`;
         bar.classList.toggle("is-scrolled", level.scrollTop > 8);
+        if (level.scrollTop < 200) armed = true;
       }
-      level.addEventListener("scroll", updateProgress, { passive: true });
+      // reached the big star at the end: it fills in, pops, and is added to the counter
+      function checkEnd() {
+        if (!level.open || !openRow || !armed || level.classList.contains("is-earned")) return;
+        if (endStar.getBoundingClientRect().bottom > level.clientHeight) return;
+        newStar = collect(openRow);
+        level.classList.add("is-earned", "is-new-star");
+        setTimeout(() => burst(...middleOf(endStar), 12), calm.matches ? 0 : 350);
+      }
+      level.addEventListener("scroll", () => { updateProgress(); checkEnd(); }, { passive: true });
 
       // opened from a shared link like index.html#naru
       const startName = location.hash.slice(1);
