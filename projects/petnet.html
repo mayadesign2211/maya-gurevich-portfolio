@@ -64,42 +64,101 @@
 
     <!-- ===== Case study, in order: problem → users → flow → (wireframes) → final UI → brand → (learnings) ===== -->
 
+    <!-- the map: every step of the process at a glance; a click jumps there (new.js) -->
+    <nav class="step-map" aria-label="The process, step by step">
+      <ol>
+        <li><a href="#problem-title">Problem</a></li>
+        <li><a href="#users-title">Users</a></li>
+        <li><a href="#flow-title">Flow</a></li>
+        <li><a href="#wireframes-title">Wireframes</a></li>
+        <li><a href="#final-title">The app</a></li>
+        <li><a href="#brand-title">Brand</a></li>
+        <li><a href="#learned-title">Learnings</a></li>
+      </ol>
+    </nav>
+
     <!-- ===== 1. The problem ===== -->
     <section class="project-section page" aria-labelledby="problem-title">
-      <h2 class="section-title" id="problem-title">the problem</h2>
-      <div class="project-prose">
-        <p>Every trip starts with the same question: who’s going to look after the dog? Pet owners lean on family and friends, or post in local Facebook groups and hope for the best. There was no simple, trusted place to find someone nearby.</p>
+      <div class="split split--middle">
+        <div>
+          <h2 class="section-title" id="problem-title">the problem</h2>
+          <div class="project-prose">
+            <p>Every trip starts with the same question: who’s going to look after the dog? Pet owners lean on family and friends, or post in local Facebook groups and hope for the best. There was no simple, trusted place to find someone nearby.</p>
+          </div>
+        </div>
+        <figure class="polaroid polaroid--small">
+          <img class="project-image" style="aspect-ratio: 345 / 310" src="../images/petnet-persona-phone.webp" alt="Our persona, Chiyush, looking worried at her phone, with three dots in a speech bubble: still waiting for an answer" loading="lazy">
+        </figure>
       </div>
     </section>
 
     <!-- ===== 2. The users: persona + survey ===== -->
     <section class="project-section page" aria-labelledby="users-title">
       <h2 class="section-title" id="users-title">the users</h2>
-      <div class="project-prose">
-        <p>Shira built our persona, Chiyush, who loves to travel but has two schnauzers waiting at home, and a phone full of friends she’s already asked too many times.</p>
-        <p>To check it wasn’t just her, we wrote a short survey together and shared it in friends and family groups. 23 pet owners answered. Most of them (70%) leave their pet with family or friends, only 13% use a boarding kennel, and about half rated how comfortable they feel doing it at 3 out of 5 or lower. We also looked at what’s already out there, like DogMen, PetBacker and local Facebook groups.</p>
-      </div>
-      <div class="gallery gallery--two">
+      <div class="split split--middle">
         <figure class="polaroid">
           <img class="project-image project-image--slide" src="../images/petnet-persona.jpg" alt="The persona, Chiyush: a cartoon avatar of a woman with two schnauzers, next to a suitcase and cheap flight tickets" loading="lazy">
           <figcaption class="project-title">the persona</figcaption>
         </figure>
-        <figure class="polaroid">
-          <img class="project-image project-image--slide" src="../images/petnet-survey.jpg" alt="Survey results from 23 pet owners: which pets they have, who looks after them today, and how comfortable they feel leaving them with someone" loading="lazy">
-          <figcaption class="project-title">the survey</figcaption>
-        </figure>
+        <div class="project-prose">
+          <p>Shira built our persona, Chiyush, who loves to travel but has two schnauzers waiting at home, and a phone full of friends she’s already asked too many times.</p>
+          <p>To check it wasn’t just her, we wrote a short survey together and shared it in friends and family groups. 23 pet owners answered.</p>
+        </div>
       </div>
+      <!-- the survey, as live charts: --v is the number of people (out of 23); all three share one scale.
+           The columns rise when they scroll into view (new.js). Data: images/petnet-survey.jpg -->
+      <ul class="survey">
+        <li class="survey-card">
+          <h3 class="survey-q">Which pets do you have?</h3>
+          <p class="survey-answer"><strong>14 of 23</strong> have a dog</p>
+          <ol class="columns">
+            <li style="--v: 14" class="is-key"><span class="column-label">Dog</span><span class="column"><span class="column-value">14</span><span class="column-tip">61%</span></span></li>
+            <li style="--v: 10"><span class="column-label">Cat</span><span class="column"><span class="column-value">10</span><span class="column-tip">43%</span></span></li>
+            <li style="--v: 1"><span class="column-label">Rodent</span><span class="column"><span class="column-value">1</span><span class="column-tip">4%</span></span></li>
+            <li style="--v: 1"><span class="column-label">Bird</span><span class="column"><span class="column-value">1</span><span class="column-tip">4%</span></span></li>
+          </ol>
+        </li>
+        <li class="survey-card">
+          <h3 class="survey-q">Who looks after them today?</h3>
+          <p class="survey-answer"><strong>70%</strong> leave them with family or friends</p>
+          <ol class="columns">
+            <li style="--v: 16" class="is-key"><span class="column-label">Family or friends</span><span class="column"><span class="column-value">16</span><span class="column-tip">70%</span></span></li>
+            <li style="--v: 3"><span class="column-label">Boarding kennel</span><span class="column"><span class="column-value">3</span><span class="column-tip">13%</span></span></li>
+            <li style="--v: 4"><span class="column-label">Other</span><span class="column"><span class="column-value">4</span><span class="column-tip">17%</span></span></li>
+          </ol>
+        </li>
+        <li class="survey-card">
+          <h3 class="survey-q">How comfortable do you feel leaving them with a neighbour or relative?</h3>
+          <p class="survey-answer"><strong>12 of 23</strong> said 3 out of 5 or lower</p>
+          <ol class="columns">
+            <li style="--v: 2" class="is-key"><span class="column-label">1</span><span class="column"><span class="column-value">2</span><span class="column-tip">9%</span></span></li>
+            <li style="--v: 3" class="is-key"><span class="column-label">2</span><span class="column"><span class="column-value">3</span><span class="column-tip">13%</span></span></li>
+            <li style="--v: 7" class="is-key"><span class="column-label">3</span><span class="column"><span class="column-value">7</span><span class="column-tip">30%</span></span></li>
+            <li style="--v: 5"><span class="column-label">4</span><span class="column"><span class="column-value">5</span><span class="column-tip">22%</span></span></li>
+            <li style="--v: 6"><span class="column-label">5</span><span class="column"><span class="column-value">6</span><span class="column-tip">26%</span></span></li>
+          </ol>
+        </li>
+      </ul>
+      <p class="section-foot">Number of people, out of 23 who answered. Some have more than one kind of pet. We also looked at what’s already out there, like DogMen, PetBacker and local Facebook groups.</p>
     </section>
 
     <!-- ===== 3. The flow ===== -->
     <section class="project-section page" aria-labelledby="flow-title">
-      <h2 class="section-title" id="flow-title">the flow</h2>
-      <div class="project-prose">
-        <p>One path, from opening the app to agreeing on the details: sign up as an owner or as a sitter, browse sitters near you, open a profile, and chat.</p>
-      </div>
-      <div class="gallery gallery--one">
+      <div class="split split--wide-right split--middle">
+        <div>
+          <h2 class="section-title" id="flow-title">the flow</h2>
+          <div class="project-prose">
+            <p>One path, from opening the app to agreeing on the details:</p>
+          </div>
+          <ol class="path">
+            <li>Sign up as an owner or as a sitter</li>
+            <li>Browse sitters near you</li>
+            <li>Open a profile</li>
+            <li>Chat</li>
+          </ol>
+        </div>
         <figure class="polaroid">
-          <img class="project-image project-image--slide" src="../images/petnet-user-flow.jpg" alt="Hand-drawn user flow: phone screens for opening the app, signing up, the sitter list, a profile and the chat, joined by arrows" loading="lazy">
+          <img class="project-image" style="aspect-ratio: 1260 / 830; object-fit: contain; background: #fff" src="../images/petnet-user-flow.jpg" alt="Hand-drawn user flow: phone screens for opening the app, signing up, the sitter list, a profile and the chat, joined by arrows" loading="lazy">
           <figcaption class="project-title">user flow</figcaption>
         </figure>
       </div>
@@ -107,28 +166,56 @@
 
     <!-- ===== 4. Wireframes: the hand-drawn screens with notes, and what changed on the way to the final UI ===== -->
     <section class="project-section page" aria-labelledby="wireframes-title">
-      <h2 class="section-title" id="wireframes-title">wireframes</h2>
-      <div class="project-prose">
-        <p>I sketched the main screens by hand, with notes on what each one needed. A few things changed on the way to the final screens.</p>
-        <p>The sitter list got richer: in the sketch each sitter was just a photo and a name, and in the app every card also shows the city, the services and a paw-print rating, so you can compare sitters without opening every profile.</p>
-        <p>Sign-up got shorter: I’d planned for users to pick tags for their services and animals, but we weren’t sure about them and left them out. Looking back, tags are the simplest way to let people say what they’re here for, without another questionnaire after sign-up, so I’d bring them back.</p>
-        <p>And one idea stayed on paper: ratings based on recommendations, which is the first thing I’d build next.</p>
-      </div>
-      <div class="gallery gallery--one">
+      <div class="split split--wide-right split--middle">
+        <div>
+          <h2 class="section-title" id="wireframes-title">wireframes</h2>
+          <div class="project-prose">
+            <p>I sketched the main screens by hand, with notes on what each one needed. A few things changed on the way to the final screens.</p>
+          </div>
+        </div>
         <figure class="polaroid">
           <img class="project-image" style="aspect-ratio: 2000 / 1390; object-fit: contain; height: auto; background: #fff" src="../images/petnet-wireframes.webp" alt="Hand-drawn wireframes in teal, in Hebrew: the welcome screen with log in and sign up, a log in screen with paw-print doodles, a create account screen where you choose owner or sitter, a home screen with search, filter and a list of sitters, a sitter profile with a talk to me button and paw ratings, and a chat. Notes beside them ask for a settings button, filters by location or role, a chat icon, service and animal tags at sign-up, and ratings based on recommendations." loading="lazy">
           <figcaption class="project-title">wireframes</figcaption>
         </figure>
       </div>
+      <!-- sketch → final, one card per change -->
+      <ul class="changes">
+        <li>
+          <div class="change-pair">
+            <img src="../images/petnet-sketch-list.webp" alt="Sketch of the sitter list: a round photo and a line for each sitter" loading="lazy">
+            <span aria-hidden="true">▶</span>
+            <img style="object-position: 50% 62%" src="../images/petnet-screen-4-home.jpg" alt="The final sitter list, with city, services and paw rating on every card" loading="lazy">
+          </div>
+          <h3>The sitter list got richer</h3>
+          <p>In the sketch, each sitter was just a photo and a name. In the app, every card also shows the city, the services and a paw-print rating, so you can compare sitters without opening every profile.</p>
+        </li>
+        <li>
+          <div class="change-pair">
+            <img src="../images/petnet-sketch-signup.webp" alt="Sketch of the sign-up screen: email, password, and a choice between owner and sitter" loading="lazy">
+            <span aria-hidden="true">▶</span>
+            <img style="object-position: 50% 32%" src="../images/petnet-screen-3-signup.jpg" alt="The final sign-up screen: email, password and the choice between pet owner and pet sitter" loading="lazy">
+          </div>
+          <h3>Sign-up got shorter</h3>
+          <p>I’d planned tags for services and animals, but we weren’t sure about them and left them out. Looking back, tags are the simplest way to let people say what they’re here for, so I’d bring them back.</p>
+        </li>
+        <li>
+          <div class="change-pair">
+            <img src="../images/petnet-sketch-profile.webp" alt="Sketch of a sitter's profile: photo, name, a talk to me button and paw ratings" loading="lazy">
+            <span aria-hidden="true">▶</span>
+            <img style="object-position: 50% 50%" src="../images/petnet-screen-5-profile.jpg" alt="The final sitter profile, with a bio, a talk to me button and a paw rating" loading="lazy">
+          </div>
+          <h3>One idea stayed on paper</h3>
+          <p>Ratings based on recommendations. It’s the first thing I’d build next.</p>
+        </li>
+      </ul>
     </section>
 
     <!-- ===== 5. Final UI: the app screens, in the order you'd move through them (from the PetNet Figma file) ===== -->
     <section class="project-section page" aria-labelledby="final-title">
       <h2 class="section-title" id="final-title">the app</h2>
-      <div class="project-prose">
-        <p>PetNet brings it all into one place. You sign up as an owner or as a sitter, browse sitters near you with their services and paw-print ratings, open a profile, and chat to set the details. Or, as the tagline says: caring for them, even when you can’t.</p>
+      <div class="project-prose project-prose--two">
+        <p>PetNet brings it all into one place. You sign up as an owner or as a sitter, browse sitters near you with their services and paw-print ratings, open a profile, and chat to set the details. Or, as the tagline says: caring for them, even when you can’t. We designed the screens together, starting from my wireframes.</p>
         <p><strong>Paws instead of stars.</strong> Sitters are rated in paw prints, so even the ratings say “this is about pets”. It was a shared idea: I drew the paws, and Shira set them into the screens.</p>
-        <p>We designed the screens together, starting from my wireframes.</p>
       </div>
       <div class="gallery">
         <figure class="polaroid">
@@ -176,7 +263,7 @@
     <!-- ===== 7. What I learned ===== -->
     <section class="project-section page" aria-labelledby="learned-title">
       <h2 class="section-title" id="learned-title">what I learned</h2>
-      <div class="project-prose">
+      <div class="project-prose project-prose--two project-prose--cards">
         <p>What users need most from an app like this is trust, and good communication between all three sides: the owner, the sitter and the pet. Profiles, ratings and the chat aren’t extras. They’re where that trust is built.</p>
         <p><strong>With more time,</strong> we’d put the prototype in front of real owners and sitters and watch where they get stuck. We’d also go further on trust: when people need a favour, they ask someone they know, so sitters could be rated by recommendations from people you already trust, not only by strangers. And I’d draw more animal illustrations into the app, to make it feel warmer.</p>
       </div>

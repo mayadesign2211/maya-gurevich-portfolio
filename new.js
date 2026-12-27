@@ -298,6 +298,7 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
       const cache = new Map();          // project name -> { title, html }
       let openRow = null;               // the row of the open level
       let fromRow = null;               // the row it was opened from (focus returns there)
+      let risers = null;                // watches the survey columns of the open level
       let newStar = false;              // did this visit earn a star?
 
       const nameOf = (row) => projectName(row.getAttribute("href"));
@@ -355,6 +356,15 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
           if (calm) { v.removeAttribute("autoplay"); v.pause(); } else v.play().catch(() => {});
           v.addEventListener("click", () => (v.paused ? v.play() : v.pause()));
         });
+        // survey columns wait flat, then rise when they scroll into view
+        if (risers) risers.disconnect();
+        risers = calm ? null : new IntersectionObserver((seen) => seen.forEach((s) => {
+          if (!s.isIntersecting) return;
+          s.target.classList.remove("is-flat");
+          risers.unobserve(s.target);
+        }), { root: level, threshold: 0.5 });
+        if (risers) body.querySelectorAll(".columns").forEach((c) => { c.classList.add("is-flat"); risers.observe(c); });
+
         const n = rows.indexOf(row);
         numberEl.textContent = "Level " + String(n + 1).padStart(2, "0");
         // the star is earned at the END of the level (see checkEnd); a level played before already has it
@@ -432,6 +442,16 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         open(projectName(next.getAttribute("href")), "replace");
+      });
+      // the step map in a case study: scroll inside the level (a real #jump would change the address and close it)
+      body.addEventListener("click", (e) => {
+        const step = e.target.closest(".step-map a");
+        const stop = step && body.querySelector(step.getAttribute("href"));
+        if (!stop) return;
+        e.preventDefault();
+        stop.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+        stop.tabIndex = -1;
+        stop.focus({ preventScroll: true });
       });
       level.querySelector(".level-exit").addEventListener("click", exit);
       level.querySelector(".level-back").addEventListener("click", exit);
