@@ -313,6 +313,7 @@ if (location.hostname.endsWith(".netlify.app")) document.documentElement.classLi
         const main = page.querySelector("main");
         // the project file lives in /projects/, so its paths start with "../": fix them
         main.querySelectorAll("[src]").forEach((el) => el.setAttribute("src", new URL(el.getAttribute("src"), url).href));
+        main.querySelectorAll('a[href^="../"]').forEach((el) => { el.href = new URL(el.getAttribute("href"), url).href; });   // the full-size screenshots
         main.querySelectorAll(".project-nav").forEach((el) => el.remove());   // the level has its own "next"
         const project = { title: page.title, html: main.innerHTML };
         cache.set(name, project);
